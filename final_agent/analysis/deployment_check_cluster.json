@@ -1,0 +1,74 @@
+{
+  "host": "mgmt-3",
+  "python": "3.12.16",
+  "cpu_count": 64,
+  "checks": [
+    {
+      "rule": "every third-party import resolves",
+      "passed": true,
+      "modules": {
+        "PIL": "13.0.0",
+        "joblib": "1.6.0",
+        "numpy": "2.5.5",
+        "psutil": "7.2.2",
+        "requests": "2.34.2",
+        "scipy": "1.18.1",
+        "sentence_transformers": "4.1.0",
+        "sklearn": "1.9.1",
+        "threadpoolctl": "3.8.0",
+        "torch": "2.15.0+cpu",
+        "torchvision": "0.29.1+cpu"
+      },
+      "missing": []
+    },
+    {
+      "rule": "main.py --help succeeds",
+      "passed": true,
+      "exit_code": 0,
+      "stdout_head": "usage: main.py [-h] [--config CONFIG] [--runs-dir RUNS_DIR]\n               [--resume-run RESUME_RUN]\n               [--final-evaluate-run FINAL_EVALUATE_RUN]\n               [--predict-run PREDICT_RUN] [--input-data INPUT_DATA]\n               [--prediction-output-dir PREDICTION_OUTPUT_DIR]\n\nRun or resume the budgeted autonomous SuperAgent pipeline.\n\noptions:\n  -h, --help            show this help m",
+      "stderr_tail": ""
+    },
+    {
+      "rule": "task root readable",
+      "passed": true,
+      "root": "/hpc2hdd/home/dsaa2012_065/unc_full/try_1",
+      "entries": [
+        "Released_Task1-In_Vehicle_Coupon_Recommendation",
+        "Released_Task2-Headlines_CTR",
+        "superagent_project"
+      ]
+    },
+    {
+      "rule": "run directory writable",
+      "passed": true,
+      "path": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/final_agent/runs"
+    },
+    {
+      "rule": "every allowed encoder loads offline and returns normalised finite vectors",
+      "passed": true,
+      "encoders": [
+        {
+          "model": "sentence-transformers/all-mpnet-base-v2",
+          "loaded": true,
+          "dimension": 768,
+          "finite": true,
+          "norm": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "model": "BAAI/bge-large-en-v1.5",
+          "loaded": true,
+          "dimension": 1024,
+          "finite": true,
+          "norm": [
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    }
+  ],
+  "all_passed": true
+}

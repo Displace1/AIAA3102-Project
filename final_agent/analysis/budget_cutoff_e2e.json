@@ -1,0 +1,5 @@
+{
+  "aborted": true,
+  "reason": "LLM endpoint unreachable: gaierror: [Errno 11001] getaddrinfo failed",
+  "note": "a network failure cannot be reported as a budget result, so the probe stops here"
+}

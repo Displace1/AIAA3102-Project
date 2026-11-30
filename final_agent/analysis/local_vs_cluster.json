@@ -1,0 +1,204 @@
+{
+  "source": {
+    "digest_of_current_checkout": "3e6a9c17d96de8220e5be54c24932a983e3a5674f9f242e8eb7f4ddefb4a82e0",
+    "digest_recorded_by_local_run": "879ab8af330f629aba8f1f4b774408f874ece1c751ee30b4dd8562c055a21f13",
+    "digest_recorded_by_cluster_run": "3e6a9c17d96de8220e5be54c24932a983e3a5674f9f242e8eb7f4ddefb4a82e0",
+    "current_checkout_matches_cluster_run": true,
+    "current_checkout_matches_local_run": false,
+    "files_edited_after_local_run": [
+      "adapters/text_embedding_logistic.py",
+      "superagent/experiment_registry.py",
+      "superagent/image_inspector.py",
+      "superagent/plan_validator.py",
+      "superagent/refit.py"
+    ],
+    "explanation": "The cluster run and the current checkout are the same source. The local frozen run predates the edits listed above, so its embedding experiments still used the withdrawn 'full' pair form."
+  },
+  "task_definition": {
+    "difference": "resource limits only",
+    "task1_and_task2": {
+      "experiment_timeout_seconds": {
+        "local": 3600,
+        "cluster": 7200
+      },
+      "max_runtime_minutes": {
+        "local": 120,
+        "cluster": 300
+      },
+      "maximum_cpu_threads": {
+        "local": 8,
+        "cluster": 16
+      },
+      "maximum_memory_mb": {
+        "local": 8192,
+        "cluster": 16384
+      }
+    },
+    "note": "Data, target, metric, seed and experiment list are identical; only how much time/CPU/memory is permitted differs, which cannot change what is computed."
+  },
+  "environment": {
+    "local": {
+      "python": "3.12.5",
+      "numpy": "2.1.2",
+      "sklearn": "1.5.2",
+      "scipy": "1.14.1",
+      "torch": "2.5.1+cpu"
+    },
+    "cluster": {
+      "python": "3.12.16",
+      "numpy": "2.5.5",
+      "sklearn": "1.9.1",
+      "scipy": "1.18.1",
+      "torch": "2.15.0+cpu"
+    },
+    "cluster_equals_requirements_pin": {
+      "numpy": true,
+      "sklearn": true,
+      "scipy": true,
+      "torch": true
+    }
+  },
+  "results": {
+    "task1": {
+      "experiments": [
+        {
+          "experiment": "exp_001",
+          "local_validation": 0.6640394088669951,
+          "cluster_validation": 0.6640394088669951,
+          "local_form": null,
+          "cluster_form": null,
+          "local_features": 106,
+          "cluster_features": 106,
+          "local_train": null,
+          "cluster_train": null,
+          "local_threshold": null,
+          "cluster_threshold": null
+        },
+        {
+          "experiment": "exp_002",
+          "local_validation": 0.7482758620689656,
+          "cluster_validation": 0.7482758620689656,
+          "local_form": null,
+          "cluster_form": null,
+          "local_features": 106,
+          "cluster_features": 106,
+          "local_train": null,
+          "cluster_train": null,
+          "local_threshold": null,
+          "cluster_threshold": null
+        }
+      ],
+      "local_test": 0.7564052029956642,
+      "cluster_test": 0.7564052029956642
+    },
+    "task2": {
+      "experiments": [
+        {
+          "experiment": "exp_001",
+          "local_validation": 0.6829787234042554,
+          "cluster_validation": 0.6829787234042554,
+          "local_form": null,
+          "cluster_form": null,
+          "local_features": null,
+          "cluster_features": null,
+          "local_train": 0.9225394530779424,
+          "cluster_train": 0.9225394530779424,
+          "local_threshold": 0.53,
+          "cluster_threshold": 0.53
+        },
+        {
+          "experiment": "exp_002",
+          "local_validation": 0.6925531914893617,
+          "cluster_validation": 0.6925531914893617,
+          "local_form": null,
+          "cluster_form": null,
+          "local_features": null,
+          "cluster_features": null,
+          "local_train": 0.8438742320202385,
+          "cluster_train": 0.8438742320202385,
+          "local_threshold": 0.53,
+          "cluster_threshold": 0.53
+        },
+        {
+          "experiment": "exp_003",
+          "local_validation": 0.7361702127659574,
+          "cluster_validation": 0.7212765957446808,
+          "local_form": "full",
+          "cluster_form": "diff",
+          "local_features": 39399,
+          "cluster_features": 37863,
+          "local_train": 0.9914468136369112,
+          "cluster_train": 0.985664377785809,
+          "local_threshold": 0.49,
+          "cluster_threshold": 0.49
+        },
+        {
+          "experiment": "exp_004",
+          "local_validation": 0.7382978723404255,
+          "cluster_validation": 0.7436170212765958,
+          "local_form": "full",
+          "cluster_form": "diff",
+          "local_features": 22304,
+          "cluster_features": 20768,
+          "local_train": 0.7890615588483315,
+          "cluster_train": 0.7864112757499097,
+          "local_threshold": 0.46,
+          "cluster_threshold": null
+        },
+        {
+          "experiment": "exp_005",
+          "local_validation": 0.7659574468085106,
+          "cluster_validation": 0.7670212765957447,
+          "local_form": "diff",
+          "cluster_form": "diff",
+          "local_features": 21024,
+          "cluster_features": 21024,
+          "local_train": 0.8150825201782917,
+          "cluster_train": 0.8158053246596796,
+          "local_threshold": 0.54,
+          "cluster_threshold": 0.54
+        }
+      ],
+      "local_test": 0.7438118811881188,
+      "cluster_test": 0.7431930693069307
+    }
+  },
+  "authoritative": {
+    "run": "cluster (job 14219881)",
+    "reason": "It is the only run that executed the current source. Its environment also matches the versions pinned in requirements.txt, so it is the reproducible one.",
+    "task1_test": {
+      "accuracy": 0.7564052029956642,
+      "samples": 2537,
+      "ci": {
+        "method": "wilson_score",
+        "confidence": 0.95,
+        "samples": 2537,
+        "correct": 1919,
+        "accuracy": 0.7564052029956642,
+        "ci_low": 0.7393224998972094,
+        "ci_high": 0.7727125959894288,
+        "half_width_pp": 1.6695048046109662
+      },
+      "pr_ap": 0.8598003872866127,
+      "roc_auc": 0.835889714311047,
+      "f1_macro": 0.7525417148052046
+    },
+    "task2_test": {
+      "accuracy": 0.7431930693069307,
+      "samples": 3232,
+      "ci": {
+        "method": "wilson_score",
+        "confidence": 0.95,
+        "samples": 3232,
+        "correct": 2402,
+        "accuracy": 0.7431930693069307,
+        "ci_low": 0.7278490907938899,
+        "ci_high": 0.7579596300613394,
+        "half_width_pp": 1.5055269633724722
+      },
+      "pr_ap": 0.8197447214654309,
+      "roc_auc": 0.8257282358515463,
+      "f1_macro": 0.7420833621770466
+    }
+  }
+}

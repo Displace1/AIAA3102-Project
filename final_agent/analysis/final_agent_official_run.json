@@ -1,0 +1,167 @@
+{
+  "planner_mode": "deterministic",
+  "tasks": {
+    "task1": {
+      "agent_exit_code": 0,
+      "agent_seconds": 26.2,
+      "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_official_final\\task1\\runs\\final_agent_task1_20261130_130730_913721",
+      "experiments": [
+        {
+          "experiment": "exp_001",
+          "adapter": "tabular_one_hot_logistic",
+          "hyperparameters": {
+            "max_iter": 2000,
+            "C": 1.0,
+            "numeric_preprocessing": "standard",
+            "categorical_preprocessing": "onehot",
+            "ordinal_preprocessing": "ordinal",
+            "class_weight": null
+          },
+          "validation_accuracy": 0.6640394088669951,
+          "feature_count": 106,
+          "status": "success"
+        },
+        {
+          "experiment": "exp_002",
+          "adapter": "tabular_extra_trees",
+          "hyperparameters": {
+            "n_estimators": 400,
+            "max_features": "sqrt",
+            "min_samples_leaf": 2,
+            "class_weight": null,
+            "numeric_preprocessing": "none",
+            "categorical_preprocessing": "onehot",
+            "ordinal_preprocessing": "ordinal"
+          },
+          "validation_accuracy": 0.7482758620689656,
+          "feature_count": 106,
+          "status": "success"
+        }
+      ],
+      "selected_experiment": "exp_002",
+      "selected_model": "one_hot_extra_trees",
+      "validation_accuracy": 0.7482758620689656,
+      "test_used_for_selection": false,
+      "test_exit_code": 0,
+      "test_seconds": 5.4,
+      "completed": true,
+      "test_accuracy": 0.7564052029956642,
+      "test_samples": 2537,
+      "test_accuracy_ci": {
+        "method": "wilson_score",
+        "confidence": 0.95,
+        "samples": 2537,
+        "correct": 1919,
+        "accuracy": 0.7564052029956642,
+        "ci_low": 0.7393224998972094,
+        "ci_high": 0.7727125959894288,
+        "half_width_pp": 1.6695048046109662
+      },
+      "test_pr_ap": 0.8598003872866127
+    },
+    "task2": {
+      "agent_exit_code": 0,
+      "agent_seconds": 1324.2,
+      "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_official_final\\task2\\runs\\final_agent_task2_20261130_130802_297814",
+      "experiments": [
+        {
+          "experiment": "exp_001",
+          "adapter": "text_pair_word_tfidf_logistic",
+          "hyperparameters": {
+            "ngram_min": 1,
+            "ngram_max": 2,
+            "min_df": 2,
+            "max_df": 0.98,
+            "max_features": 50000,
+            "sublinear_tf": true,
+            "C": 1.0,
+            "max_iter": 2000
+          },
+          "validation_accuracy": 0.6829787234042554,
+          "feature_count": null,
+          "status": "success"
+        },
+        {
+          "experiment": "exp_002",
+          "adapter": "text_pair_char_tfidf_logistic",
+          "hyperparameters": {
+            "ngram_min": 3,
+            "ngram_max": 5,
+            "min_df": 2,
+            "max_features": 80000,
+            "sublinear_tf": true,
+            "C": 1.0,
+            "max_iter": 2000
+          },
+          "validation_accuracy": 0.6925531914893617,
+          "feature_count": null,
+          "status": "success"
+        },
+        {
+          "experiment": "exp_003",
+          "adapter": "text_pair_embedding_logistic",
+          "hyperparameters": {
+            "C": 10.0,
+            "max_iter": 5000,
+            "concat_tfidf": true,
+            "tfidf_max_features": 200000,
+            "embedding_cache_dir": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_official_final\\task2\\runs\\final_agent_task2_20261130_130802_297814\\embedding_cache"
+          },
+          "validation_accuracy": 0.7361702127659574,
+          "feature_count": 39399,
+          "status": "success"
+        },
+        {
+          "experiment": "exp_004",
+          "adapter": "text_pair_embedding_logistic",
+          "hyperparameters": {
+            "C": 0.25,
+            "max_iter": 5000,
+            "concat_char_tfidf": true,
+            "char_tfidf_max_features": 20000,
+            "embedding_cache_dir": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_official_final\\task2\\runs\\final_agent_task2_20261130_130802_297814\\embedding_cache"
+          },
+          "validation_accuracy": 0.7382978723404255,
+          "feature_count": 22304,
+          "status": "success"
+        },
+        {
+          "experiment": "exp_005",
+          "adapter": "text_pair_embedding_logistic",
+          "hyperparameters": {
+            "C": 0.5,
+            "max_iter": 5000,
+            "embedding_model": "BAAI/bge-large-en-v1.5",
+            "pair_form": "diff",
+            "concat_char_tfidf": true,
+            "char_tfidf_max_features": 20000,
+            "embedding_cache_dir": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_official_final\\task2\\runs\\final_agent_task2_20261130_130802_297814\\embedding_cache"
+          },
+          "validation_accuracy": 0.7659574468085106,
+          "feature_count": 21024,
+          "status": "success"
+        }
+      ],
+      "selected_experiment": "exp_005",
+      "selected_model": "text_pretrained_embedding_logistic",
+      "validation_accuracy": 0.7659574468085106,
+      "test_used_for_selection": false,
+      "test_exit_code": 0,
+      "test_seconds": 402.9,
+      "completed": true,
+      "test_accuracy": 0.7438118811881188,
+      "test_samples": 3232,
+      "test_accuracy_ci": {
+        "method": "wilson_score",
+        "confidence": 0.95,
+        "samples": 3232,
+        "correct": 2404,
+        "accuracy": 0.7438118811881188,
+        "ci_low": 0.7284790404278263,
+        "ci_high": 0.7585658349333959,
+        "half_width_pp": 1.5043397252784807
+      },
+      "test_pr_ap": 0.8196591620843454
+    }
+  }
+}
