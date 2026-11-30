@@ -321,21 +321,31 @@ class LLMExperimentPlanner:
         # planner must decide from the data profile and the observed results.
         mechanism_notes = {
             "text_embedding_logistic": (
-                "Features are 768-dimensional vectors from a fixed pretrained "
-                "sentence encoder (no fine-tuning), optionally concatenated "
-                "with word TF-IDF. It represents meaning rather than exact word "
-                "overlap, so paraphrases with different wording still look "
-                "similar. Two consequences: (1) the first experiment pays a "
-                "one-off encoding cost of roughly 100-350s which later "
+                "Features are dense vectors from a FIXED pretrained sentence "
+                "encoder (no fine-tuning), optionally concatenated with word "
+                "TF-IDF. Two encoders are available and they differ in "
+                "capacity: the default produces 768-dimensional vectors, and a "
+                "larger one produces 1024. The larger encoder is about 3.5x "
+                "slower to encode and is only permitted on row counts where "
+                "that cost fits the experiment timeout, so on a large table it "
+                "will silently fall back to the default. Requesting it is still "
+                "worth doing on mid-sized data. It represents meaning rather "
+                "than exact word overlap, so paraphrases with different "
+                "wording still look similar. Two consequences: (1) the first "
+                "experiment pays a one-off encoding cost which later "
                 "experiments inherit from a cache, and (2) it has far fewer "
-                "features (~768 vs ~70k), so it is less prone to overfitting on "
-                "small row counts but cannot memorise rare literal tokens."
+                "features than TF-IDF (1-2k vs ~70k), so it is less prone to "
+                "overfitting on small row counts but cannot memorise rare "
+                "literal tokens."
             ),
             "text_pair_embedding_logistic": (
                 "Same fixed-encoder features as text_embedding_logistic, "
-                "arranged for two text columns as [A, A-B, A*B] so the "
-                "difference and interaction between the two texts are explicit "
-                "features. Same one-off encoding cost, cached afterwards."
+                "arranged for two text columns as the difference A-B only. "
+                "The product term A*B was measured to hurt (9/9 seed-block "
+                "combinations, and a width control ruled out dimensionality as "
+                "the cause) and is refused by the adapter, so A-B is the only "
+                "pair form available. Same one-off encoding cost, cached "
+                "afterwards."
             ),
         }
         # The lexical-block note is attached to whichever embedding adapter
