@@ -1,0 +1,81 @@
+{
+  "host": "LAPTOP-1S0DB81N",
+  "python": "3.12.5",
+  "cpu_count": 16,
+  "checks": [
+    {
+      "rule": "every third-party import resolves",
+      "passed": true,
+      "modules": {
+        "PIL": "12.3.0",
+        "joblib": "1.4.2",
+        "numpy": "2.1.2",
+        "psutil": "7.0.0",
+        "requests": "2.34.2",
+        "scipy": "1.14.1",
+        "sentence_transformers": "4.1.0",
+        "sklearn": "1.5.2",
+        "threadpoolctl": "3.5.0",
+        "torch": "2.5.1+cpu",
+        "torchvision": "0.20.1+cpu"
+      },
+      "missing": []
+    },
+    {
+      "rule": "main.py --help succeeds",
+      "passed": true,
+      "exit_code": 0,
+      "stdout_head": "usage: main.py [-h] [--config CONFIG] [--runs-dir RUNS_DIR]\n               [--resume-run RESUME_RUN]\n               [--final-evaluate-run FINAL_EVALUATE_RUN]\n               [--predict-run PREDICT_RUN] [--input-data INPUT_DATA]\n               [--prediction-output-dir PREDICTION_OUTPUT_DIR]\n\nRun or resume the budgeted autonomous SuperAgent pipeline.\n\noptions:\n  -h, --help            show this help m",
+      "stderr_tail": ""
+    },
+    {
+      "rule": "task root readable",
+      "passed": true,
+      "root": "d:\\nya\\AIAA3102\\Final Project",
+      "entries": [
+        ".pytest_cache",
+        "AIAA3102 - Final Project - Full Assignment Requirements.md",
+        "AIAA3102_Final_Project_Preview.md",
+        "Api Key Instruction.md",
+        "Project Grading Rubric-1.md",
+        "Recommended_Roadmap.md",
+        "Released_Task1-In_Vehicle_Coupon_Recommendation",
+        "Released_Task2-Headlines_CTR",
+        "Team_Split_4p.md",
+        "V3\u6539\u8fdb\u590d\u73b0\u4e0e\u7edf\u8ba1\u7eaa\u5f8b\u62a5\u544a.md"
+      ]
+    },
+    {
+      "rule": "run directory writable",
+      "passed": true,
+      "path": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs"
+    },
+    {
+      "rule": "every allowed encoder loads offline and returns normalised finite vectors",
+      "passed": true,
+      "encoders": [
+        {
+          "model": "sentence-transformers/all-mpnet-base-v2",
+          "loaded": true,
+          "dimension": 768,
+          "finite": true,
+          "norm": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "model": "BAAI/bge-large-en-v1.5",
+          "loaded": true,
+          "dimension": 1024,
+          "finite": true,
+          "norm": [
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    }
+  ],
+  "all_passed": true
+}

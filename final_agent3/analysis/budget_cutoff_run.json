@@ -1,0 +1,126 @@
+{
+  "exit_code": 0,
+  "seconds": 34.7,
+  "budget_limits": {
+    "task": "0.0005",
+    "exploration": "0.0005"
+  },
+  "stdout_tail": "[1/7] Loading task configuration\n[2/7] Inspecting data\n      Detected modality: tabular\n[3/7] Running initial deterministic experiments\n      exp_001: one_hot_logistic_regression (deterministic)\n      validation accuracy: 0.985000\n      exp_002: one_hot_extra_trees (deterministic)\n      validation accuracy: 0.970000\n[4/7] Initializing budgeted LLM planner\n[5/7] Starting autonomous experiment loop\n      Planning exp_003; remaining budget: 0.00050000 RMB\n      Autonomous loop stopped: LLM budget exhausted\n[6/7] Selecting best model by validation accuracy\n[7/7] Saving run summary\n\nRun completed successfully.\nDetected modality: tabular\nSelected model: one_hot_logistic_regression\nValidation accuracy: 0.985000\nRun directory: D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_budget_cutoff\\runs\\budget_cutoff_probe_20261129_235734_240722\n",
+  "stderr_tail": "",
+  "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_budget_cutoff\\runs\\budget_cutoff_probe_20261129_235734_240722",
+  "stop_reason.json": {
+    "run_type": "development_run",
+    "reason": "llm_budget_exhausted",
+    "stop_detail": {
+      "consecutive_without_improvement": 1,
+      "family_changes_seen": 1
+    },
+    "adapter_families_seen": [
+      "one_hot",
+      "extra"
+    ],
+    "completed_experiments": 2,
+    "successful_experiments": 2,
+    "failed_experiments": 0,
+    "elapsed_seconds": 24.850801200023852,
+    "llm_cost_rmb": "0",
+    "remaining_budget_rmb": "0.00050000"
+  },
+  "solution_lock.json": {
+    "run_type": "development_run",
+    "selected_experiment": "exp_001",
+    "selected_model": "one_hot_logistic_regression",
+    "selection_metric": "accuracy",
+    "validation_metric_value": 0.985,
+    "validation_accuracy": 0.985,
+    "validation_macro_f1": 0.9849695633658158,
+    "validation_balanced_accuracy": 0.984775641025641,
+    "validation_roc_auc": 0.999198717948718,
+    "validation_log_loss": 0.09165575758979189,
+    "decision_rule": {
+      "threshold": null,
+      "applied": false,
+      "objective": "macro_f1",
+      "reason": "no threshold beat the 0.5 baseline on validation (macro_f1=0.9850)",
+      "baseline_value": 0.9849695633658158,
+      "tuned_value": 0.9849695633658158,
+      "validation_samples": 200
+    },
+    "selection_test": {
+      "method": "mcnemar_exact",
+      "alpha": 0.05,
+      "n_rows": 200,
+      "selected": "exp_001",
+      "selected_value": 0.985,
+      "significant_over": [],
+      "tied_with": [
+        {
+          "challenger": "exp_002",
+          "p_value": 0.453125,
+          "value_delta": 0.015000000000000013
+        }
+      ],
+      "skipped_reason": null,
+      "verdict": "selected_but_tied"
+    },
+    "artifact_path": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_budget_cutoff\\runs\\budget_cutoff_probe_20261129_235734_240722\\experiments\\exp_001\\pipeline.joblib",
+    "selected_automatically": true,
+    "test_used_for_selection": false,
+    "selection_rule": "Highest validation accuracy; shorter training time breaks exact ties.",
+    "stop_reason": "llm_budget_exhausted",
+    "total_experiments": 2,
+    "llm_cost_rmb": "0",
+    "warnings": [],
+    "majority_baseline": {
+      "checked": true,
+      "validation_accuracy": 0.985,
+      "majority_class_accuracy": 0.52,
+      "margin_pp": 46.5,
+      "below_baseline": false
+    },
+    "solution_locked": true,
+    "locked_at": "2026-11-29T23:57:59.095259+08:00",
+    "test_evaluation_completed": false
+  },
+  "summary.json": {
+    "task_name": "budget_cutoff_probe",
+    "run_type": "development_run",
+    "modality": "tabular",
+    "planner_mode": "llm",
+    "selected_experiment": "exp_001",
+    "selected_model": "one_hot_logistic_regression",
+    "selection_metric": "accuracy",
+    "validation_metric_value": 0.985,
+    "majority_baseline": {
+      "checked": true,
+      "validation_accuracy": 0.985,
+      "majority_class_accuracy": 0.52,
+      "margin_pp": 46.5,
+      "below_baseline": false
+    },
+    "validation_accuracy": 0.985,
+    "validation_macro_f1": 0.9849695633658158,
+    "validation_balanced_accuracy": 0.984775641025641,
+    "validation_roc_auc": 0.999198717948718,
+    "validation_log_loss": 0.09165575758979189,
+    "completed_experiments": 2,
+    "stop_reason": "llm_budget_exhausted",
+    "llm_cost_rmb": "0",
+    "remaining_budget_rmb": "0.00050000",
+    "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_budget_cutoff\\runs\\budget_cutoff_probe_20261129_235734_240722",
+    "test_evaluated": false,
+    "warnings": []
+  },
+  "experiments_completed": 2,
+  "ledger_lines": 0,
+  "error_lines": 1,
+  "verdict": {
+    "terminated": true,
+    "records_a_stop_reason": false,
+    "still_locked_a_model": false,
+    "did_not_spend_past_limit": true
+  },
+  "budget_mentions": [
+    "      Planning exp_003; remaining budget: 0.00050000 RMB"
+  ]
+}

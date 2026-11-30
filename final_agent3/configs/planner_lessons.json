@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "note": "Rules distilled from this project's measured runs (try_2..try_5), injected into the planner prompt filtered by modality. Phrased as data conditions, never as task identities: the assignment forbids selecting methods by task identity. Kept terse on purpose -- the first draft ran to 3037 characters and more than doubled the system prompt, which risks losing instruction adherence.",
+  "lessons": [
+    {
+      "id": "L1",
+      "modalities": ["tabular"],
+      "title": "balanced weighting harms accuracy under moderate imbalance",
+      "text": "Under accuracy with a smallest class of 0.4%-50%, class_weight=balanced cost 2.3-5.6pp on tree ensembles and gradient boosting; neutral on random forests.",
+      "evidence": "ExtraTrees -5.56pp, HGB -2.29pp, RF ~0.",
+      "source": "try_2"
+    },
+    {
+      "id": "L2",
+      "modalities": ["tabular"],
+      "title": "balanced helps only when the metric or rarity justifies it",
+      "text": "Use balanced weighting when the metric averages over classes (macro_f1, balanced_accuracy, recall) or the smallest class is under 0.1%. Otherwise it usually costs accuracy.",
+      "evidence": "+9.07pp macro_f1 imbalanced; +0.89pp at 0.17% minority.",
+      "source": "try_2, try_5"
+    },
+    {
+      "id": "L3",
+      "modalities": ["tabular", "text", "text_pair", "image"],
+      "title": "representation changes beat regularisation tuning",
+      "text": "Tuning one hyper-parameter of the same model family usually moves the metric well under 1pp. Switching to a different feature representation moved it several points.",
+      "evidence": "1.5pp across 6 regularisation settings vs +22.97pp from one representation change.",
+      "source": "try_4, try_5"
+    },
+    {
+      "id": "L4",
+      "modalities": ["text", "text_pair"],
+      "title": "embeddings usually win, but not always",
+      "text": "A frozen 768-dim sentence encoder beat n-grams on 5 of 6 text tasks by 3.5-27pp. On long multi-class text above 100k rows, character n-grams were 0.9pp better: the encoder cannot memorise rare literal tokens.",
+      "evidence": "5 of 6 favoured embeddings; one long multi-class corpus favoured n-grams.",
+      "source": "try_4, try_5"
+    },
+    {
+      "id": "L5",
+      "modalities": ["text_pair"],
+      "title": "subtracting bag-of-words vectors fails on long pairs",
+      "text": "With pair features of the form ngram(A)-ngram(B), long sentence pairs cancel out: minority recall fell to 0.10-0.13. Keeping both texts separately, e.g. encode A, encode B, plus difference and product, avoided this.",
+      "evidence": "Recall 0.098-0.127 vs 0.584.",
+      "source": "try_5"
+    },
+    {
+      "id": "L6",
+      "modalities": ["tabular", "text", "text_pair", "image"],
+      "title": "top-candidate differences are usually noise",
+      "text": "Across this project's runs, the gap between best and runner-up sat inside the 95% sampling interval about three quarters of the time, and a paired test found a real difference in only one case in eight. Prefer changes with a clear mechanism over small increments.",
+      "evidence": "47/62 runs had a noise-sized gap; 4/34 cleared a paired test.",
+      "source": "try_3"
+    },
+    {
+      "id": "L7",
+      "modalities": ["tabular", "text", "text_pair", "image"],
+      "title": "ensembling has not paid off here",
+      "text": "Voting across candidates, weighted by accuracy, was worse than the best single model on clean data: -0.30pp unweighted, -0.48pp weighted. Do not propose an ensemble to raise the score.",
+      "evidence": "1661 held-out rows; both combiners below the best single model.",
+      "source": "try_5"
+    },
+    {
+      "id": "L8",
+      "modalities": ["text", "text_pair"],
+      "title": "hand-computed surface statistics add nothing to n-grams",
+      "text": "Seventeen model-free scalars (length, punctuation, capitalisation, small sentiment lexicons, cross-text overlap) scored 0.55 alone and reduced accuracy by 0.43pp when appended to n-grams.",
+      "evidence": "0.5521 alone vs 0.6830 for n-grams; -0.43pp concatenated.",
+      "source": "try_5"
+    },
+    {
+      "id": "L9",
+      "modalities": ["tabular", "text", "text_pair", "image"],
+      "title": "check remaining headroom before spending experiments",
+      "text": "Some tasks are solved by the first strong model. On one short-text binary task all eight models agreed on 99.5% of rows, leaving 0.27pp for a new representation. Compare the current best against the majority-class baseline before adding experiments.",
+      "evidence": "0.5% of rows missed by all models; 0.27pp available.",
+      "source": "try_5"
+    }
+  ]
+}
