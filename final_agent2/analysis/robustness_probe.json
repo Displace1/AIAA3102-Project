@@ -1,0 +1,146 @@
+{
+  "cases": {
+    "hanging_experiment_timeout": {
+      "case": "hanging_experiment_timeout",
+      "probe_timeout_seconds": 180,
+      "exit_code": 2,
+      "seconds": 8.5,
+      "timed_out_by_probe": false,
+      "stdout_tail": "[1/7] Loading task configuration\n[2/7] Inspecting data\n      Detected modality: tabular\n[3/7] Running initial deterministic experiments\n      exp_001: one_hot_logistic_regression (deterministic)\n      experiment failed: Experiment exceeded timeout: 1 seconds. Peak memory: 139.6 MB.\n      exp_002: one_hot_extra_trees (deterministic)\n      experiment failed: Experiment exceeded timeout: 1 seconds. Peak memory: 135.4 MB.\n[4/7] Deterministic planner mode selected\n[6/7] Selecting best model by validation accuracy\n[7/7] Saving failed run summary\n\nRun finished without a successful experiment.\nStop reason: all_experiments_failed\nRun directory: D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_robustness_probe\\hang_experiment\\runs\\robustness_probe_20261129_232252_749087\n",
+      "stderr_tail": "",
+      "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_robustness_probe\\hang_experiment\\runs\\robustness_probe_20261129_232252_749087",
+      "stop_reason.json": {
+        "run_type": "development_run",
+        "reason": "all_experiments_failed",
+        "stop_detail": null,
+        "adapter_families_seen": [
+          "one_hot",
+          "extra"
+        ],
+        "completed_experiments": 2,
+        "successful_experiments": 0,
+        "failed_experiments": 2,
+        "elapsed_seconds": 2.6139049000339583,
+        "llm_cost_rmb": "0.00000000",
+        "remaining_budget_rmb": null,
+        "loop_stop_reason": "deterministic_mode_completed"
+      },
+      "summary.json": {
+        "task_name": "robustness_probe",
+        "run_type": "development_run",
+        "status": "failed",
+        "modality": "tabular",
+        "planner_mode": "deterministic",
+        "selection_metric": "accuracy",
+        "selected_experiment": null,
+        "selected_model": null,
+        "validation_metric_value": null,
+        "completed_experiments": 2,
+        "successful_experiments": 0,
+        "failed_experiments": 2,
+        "stop_reason": "all_experiments_failed",
+        "loop_stop_reason": "deterministic_mode_completed",
+        "failures": [
+          {
+            "experiment_id": "exp_001",
+            "model_name": "one_hot_logistic_regression",
+            "error_type": "experiment_timeout",
+            "raw_error_type": "ResourceLimitExceeded",
+            "error_message": "Experiment exceeded timeout: 1 seconds. Peak memory: 139.6 MB."
+          },
+          {
+            "experiment_id": "exp_002",
+            "model_name": "one_hot_extra_trees",
+            "error_type": "experiment_timeout",
+            "raw_error_type": "ResourceLimitExceeded",
+            "error_message": "Experiment exceeded timeout: 1 seconds. Peak memory: 135.4 MB."
+          }
+        ],
+        "llm_cost_rmb": "0.00000000",
+        "remaining_budget_rmb": null,
+        "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_robustness_probe\\hang_experiment\\runs\\robustness_probe_20261129_232252_749087",
+        "test_evaluated": false
+      },
+      "experiment_count": 2,
+      "stray_workers_after": []
+    },
+    "total_runtime_limit": {
+      "case": "total_runtime_limit",
+      "probe_timeout_seconds": 180,
+      "exit_code": 2,
+      "seconds": 7.6,
+      "timed_out_by_probe": false,
+      "stdout_tail": "[1/7] Loading task configuration\n[2/7] Inspecting data\n      Detected modality: tabular\n[3/7] Running initial deterministic experiments\n      exp_001: one_hot_logistic_regression (deterministic)\n      experiment failed: Experiment exceeded timeout: 1 seconds. Peak memory: 152.5 MB.\n      exp_002: one_hot_extra_trees (deterministic)\n      experiment failed: Experiment exceeded timeout: 1 seconds. Peak memory: 145.3 MB.\n[4/7] Deterministic planner mode selected\n[6/7] Selecting best model by validation accuracy\n[7/7] Saving failed run summary\n\nRun finished without a successful experiment.\nStop reason: all_experiments_failed\nRun directory: D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_robustness_probe\\runtime_limit\\runs\\robustness_probe_20261129_232308_916790\n",
+      "stderr_tail": "",
+      "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_robustness_probe\\runtime_limit\\runs\\robustness_probe_20261129_232308_916790",
+      "stop_reason.json": {
+        "run_type": "development_run",
+        "reason": "all_experiments_failed",
+        "stop_detail": null,
+        "adapter_families_seen": [
+          "one_hot",
+          "extra"
+        ],
+        "completed_experiments": 2,
+        "successful_experiments": 0,
+        "failed_experiments": 2,
+        "elapsed_seconds": 2.53688680002233,
+        "llm_cost_rmb": "0.00000000",
+        "remaining_budget_rmb": null,
+        "loop_stop_reason": "deterministic_mode_completed"
+      },
+      "summary.json": {
+        "task_name": "robustness_probe",
+        "run_type": "development_run",
+        "status": "failed",
+        "modality": "tabular",
+        "planner_mode": "deterministic",
+        "selection_metric": "accuracy",
+        "selected_experiment": null,
+        "selected_model": null,
+        "validation_metric_value": null,
+        "completed_experiments": 2,
+        "successful_experiments": 0,
+        "failed_experiments": 2,
+        "stop_reason": "all_experiments_failed",
+        "loop_stop_reason": "deterministic_mode_completed",
+        "failures": [
+          {
+            "experiment_id": "exp_001",
+            "model_name": "one_hot_logistic_regression",
+            "error_type": "experiment_timeout",
+            "raw_error_type": "ResourceLimitExceeded",
+            "error_message": "Experiment exceeded timeout: 1 seconds. Peak memory: 152.5 MB."
+          },
+          {
+            "experiment_id": "exp_002",
+            "model_name": "one_hot_extra_trees",
+            "error_type": "experiment_timeout",
+            "raw_error_type": "ResourceLimitExceeded",
+            "error_message": "Experiment exceeded timeout: 1 seconds. Peak memory: 145.3 MB."
+          }
+        ],
+        "llm_cost_rmb": "0.00000000",
+        "remaining_budget_rmb": null,
+        "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_robustness_probe\\runtime_limit\\runs\\robustness_probe_20261129_232308_916790",
+        "test_evaluated": false
+      },
+      "experiment_count": 2,
+      "stray_workers_after": []
+    },
+    "budget_exceeded": {
+      "case": "budget_exceeded",
+      "refused": true,
+      "reason": "Call rejected: projected cost 20000.00000000 RMB exceeds hard limit 0.01 RMB.",
+      "seconds": 0.0,
+      "ledger_written": false
+    },
+    "llm_endpoint_hangs": {
+      "case": "llm_endpoint_hangs",
+      "raised": true,
+      "error": "LLM API request failed: HTTPConnectionPool(host='10.255.255.1', port=9): Max retries exceeded with url: /v1/chat/completions (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x000001D0B7ED16A0>, 'Connection to 10.255.255.1 timed out. (connect timeout=10)'))",
+      "seconds": 10.02,
+      "bounded_below_30s": true
+    }
+  }
+}

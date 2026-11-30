@@ -1,0 +1,75 @@
+{
+  "checked_at": "2026-11-30T19:42:02+0800",
+  "project": "D:\\nya\\AIAA3102\\Final Project\\final_agent",
+  "checks": [
+    {
+      "rule": "§2 task neutrality: no task or dataset name in executable logic",
+      "passed": true,
+      "violations": [],
+      "exempted": {
+        "file": "superagent/llm/planner_lessons.py",
+        "reason": "its FORBIDDEN tuple is a blocklist that raises at load time if a lesson names a dataset; naming them there is the enforcement, not a violation",
+        "count": 18
+      }
+    },
+    {
+      "rule": "§5 test split: no content read by adapters, no size hint in the profile",
+      "passed": true,
+      "violations": [],
+      "size_hints": [],
+      "allowed_readers": [
+        "superagent/final_evaluator.py",
+        "superagent/final_model_runner.py",
+        "superagent/predictor.py",
+        "superagent/task_config.py"
+      ],
+      "path_lookups_allowed": true
+    },
+    {
+      "rule": "§4 model whitelist: Qwen or DeepSeek only",
+      "passed": true,
+      "models": [
+        "DeepSeek-V4.1-Flash",
+        "DeepSeek-V4-Pro",
+        "Qwen3.8-27B"
+      ],
+      "offenders": [],
+      "budget_rmb": "20.00",
+      "exploration_limit_rmb": "18.50"
+    },
+    {
+      "rule": "§4 every call recorded with tokens and cost",
+      "passed": true,
+      "required_fields_present": [
+        "input_tokens",
+        "output_tokens",
+        "total_cost_rmb"
+      ],
+      "missing_fields": [],
+      "ledger_implemented": true,
+      "ledger_format": "one JSON object per line, appended per call"
+    },
+    {
+      "rule": "planner cannot execute generated code (reproducibility)",
+      "passed": true,
+      "hits": []
+    },
+    {
+      "rule": "§6 submission contents",
+      "passed": true,
+      "present": [
+        "1 source + entry point",
+        "2 requirements.txt",
+        "2 README.md",
+        "5 execution logs (run artifacts)"
+      ],
+      "missing": [],
+      "manual_items_still_required": [
+        "3 final models + result files (produced by the frozen run)",
+        "4 report.pdf",
+        "6 AI tool usage statement"
+      ]
+    }
+  ],
+  "all_passed": true
+}

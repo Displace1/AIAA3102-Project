@@ -1,0 +1,36 @@
+{
+  "run_type": "official_report_run",
+  "task": {
+    "name": "frozen_task2",
+    "metric": "accuracy"
+  },
+  "data": {
+    "format": "csv_split",
+    "train": "/hpc2hdd/home/dsaa2012_065/unc_full/try_1/Released_Task2-Headlines_CTR/Released_Task2-Headlines_CTR/train.csv",
+    "validation": "/hpc2hdd/home/dsaa2012_065/unc_full/try_1/Released_Task2-Headlines_CTR/Released_Task2-Headlines_CTR/val.csv",
+    "test": "/hpc2hdd/home/dsaa2012_065/unc_full/try_1/Released_Task2-Headlines_CTR/Released_Task2-Headlines_CTR/test.csv",
+    "target_column": "label_pairwise",
+    "columns": {
+      "text": [
+        "headline_A",
+        "headline_B"
+      ]
+    }
+  },
+  "execution": {
+    "random_seed": 42,
+    "evaluate_test": false,
+    "planner_mode": "deterministic",
+    "initial_deterministic_experiments": 5,
+    "max_experiments": 5,
+    "max_runtime_minutes": 300,
+    "no_improvement_patience": 3,
+    "minimum_improvement": 0.001,
+    "maximum_planner_errors": 2,
+    "maximum_same_experiment_errors": 2,
+    "experiment_timeout_seconds": 7200,
+    "maximum_memory_mb": 16384,
+    "maximum_cpu_threads": 16,
+    "resource_poll_interval_seconds": 0.2
+  }
+}

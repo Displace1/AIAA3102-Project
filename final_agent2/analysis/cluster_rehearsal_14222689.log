@@ -1,0 +1,44 @@
+=== host cpu1-19, 12 cpus ===
+=== task root /hpc2hdd/home/dsaa2012_065/unc_full/try_1 ===
+workspace: /hpc2hdd/home/dsaa2012_065/unseen_rehearsal_gv4n7rid
+
+==================================================================
+rehearsal: text_pair_unlabeled_test
+==================================================================
+  unlabeled test: {'test_rows': 3232, 'test_columns': ['headline_A', 'headline_B']}
+
+$ /hpc2ssd/JH_DATA/spooler/dsaa2012_065/miniforge3/envs/try4-embed/bin/python -u main.py --config /hpc2hdd/home/dsaa2012_065/unseen_rehearsal_gv4n7rid/text/task_config.json --runs-dir /hpc2hdd/home/dsaa2012_065/unseen_rehearsal_gv4n7rid/text/runs
+[text_pair_unlabeled_test-agent] exit 0
+  locked exp_002 (pairwise_char_tfidf_logistic_regression) val 0.6925531914893617
+
+$ /hpc2ssd/JH_DATA/spooler/dsaa2012_065/miniforge3/envs/try4-embed/bin/python -u main.py --config /hpc2hdd/home/dsaa2012_065/unseen_rehearsal_gv4n7rid/text/task_config.json --final-evaluate-run /hpc2hdd/home/dsaa2012_065/unseen_rehearsal_gv4n7rid/text/runs/rehearsal_text_pair_unlabeled_test_20261130_162241_274419
+[text_pair_unlabeled_test-export] exit 0
+
+$ /hpc2ssd/JH_DATA/spooler/dsaa2012_065/miniforge3/envs/try4-embed/bin/python -u main.py --predict-run /hpc2hdd/home/dsaa2012_065/unseen_rehearsal_gv4n7rid/text/runs/rehearsal_text_pair_unlabeled_test_20261130_162241_274419 --input-data /hpc2hdd/home/dsaa2012_065/unseen_rehearsal_gv4n7rid/text/data/test.csv --prediction-output-dir /hpc2hdd/home/dsaa2012_065/unseen_rehearsal_gv4n7rid/text/predictions
+[text_pair_unlabeled_test-predict] exit 0
+  predictions: 3232 rows (expected 3232) -> match
+
+==================================================================
+rehearsal: tabular_unlabeled_test
+==================================================================
+  unlabeled test: {'test_rows': 2537, 'test_columns': 'npy features'}
+
+$ /hpc2ssd/JH_DATA/spooler/dsaa2012_065/miniforge3/envs/try4-embed/bin/python -u main.py --config /hpc2hdd/home/dsaa2012_065/unseen_rehearsal_gv4n7rid/tabular/task_config.json --runs-dir /hpc2hdd/home/dsaa2012_065/unseen_rehearsal_gv4n7rid/tabular/runs
+[tabular_unlabeled_test-agent] exit 0
+  locked exp_002 (one_hot_extra_trees) val 0.7482758620689656
+
+$ /hpc2ssd/JH_DATA/spooler/dsaa2012_065/miniforge3/envs/try4-embed/bin/python -u main.py --config /hpc2hdd/home/dsaa2012_065/unseen_rehearsal_gv4n7rid/tabular/task_config.json --final-evaluate-run /hpc2hdd/home/dsaa2012_065/unseen_rehearsal_gv4n7rid/tabular/runs/rehearsal_tabular_unlabeled_test_20261130_162434_221664
+[tabular_unlabeled_test-export] exit 0
+
+$ /hpc2ssd/JH_DATA/spooler/dsaa2012_065/miniforge3/envs/try4-embed/bin/python -u main.py --predict-run /hpc2hdd/home/dsaa2012_065/unseen_rehearsal_gv4n7rid/tabular/runs/rehearsal_tabular_unlabeled_test_20261130_162434_221664 --input-data /hpc2hdd/home/dsaa2012_065/unseen_rehearsal_gv4n7rid/tabular/data/C_test.npy --prediction-output-dir /hpc2hdd/home/dsaa2012_065/unseen_rehearsal_gv4n7rid/tabular/predictions
+[tabular_unlabeled_test-predict] exit 0
+  predictions: 2537 rows (expected 2537) -> match
+
+==================================================================
+REHEARSAL RESULT
+==================================================================
+  text_pair_unlabeled_test     PASS  stage=complete
+  tabular_unlabeled_test       PASS  stage=complete
+
+all shapes deliverable
+REHEARSAL EXIT 0
