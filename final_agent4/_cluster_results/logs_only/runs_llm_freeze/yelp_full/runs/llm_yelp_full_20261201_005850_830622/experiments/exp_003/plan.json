@@ -1,0 +1,12 @@
+{
+  "experiment_id": "exp_003",
+  "adapter_name": "text_embedding_logistic",
+  "hyperparameters": {
+    "C": 1.0,
+    "max_iter": 2000,
+    "embedding_model": "BAAI/bge-large-en-v1.5",
+    "embedding_cache_dir": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/yelp_full/runs/llm_yelp_full_20261201_005850_830622/embedding_cache"
+  },
+  "reason": "Both completed experiments are sparse lexical representations (word TF-IDF 0.5643 macro F1, char TF-IDF 0.5611) and sit within noise of each other, and the data-volume probe is flat (-0.02pp per doubling), so more rows or further tuning of the same bag-of-ngrams representation is unlikely to move the metric. The highest-value next step is a genuinely different feature representation: fixed pretrained sentence embeddings, which capture meaning rather than literal token overlap and have far fewer, denser columns. At ~21k rows the table is mid-sized, so requesting the larger 1024-dimensional encoder is worthwhile for extra capacity; the first run also pays the one-off encoding cost that later experiments inherit from cache. Kept pure (no concat_tfidf / concat_char_tfidf) so this run isolates the representation change before layering lexical blocks on top with stronger regularisation.",
+  "plan_source": "llm_planner"
+}

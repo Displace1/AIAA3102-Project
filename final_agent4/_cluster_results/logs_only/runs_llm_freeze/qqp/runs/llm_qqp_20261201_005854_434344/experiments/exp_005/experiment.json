@@ -1,0 +1,104 @@
+{
+  "experiment_id": "exp_005",
+  "model_name": "text_pretrained_embedding_logistic",
+  "status": "success",
+  "validation_accuracy": 0.7224,
+  "training_time_seconds": 1456.753017788753,
+  "artifact_path": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/qqp/runs/llm_qqp_20261201_005854_434344/experiments/exp_005/model.joblib",
+  "train_samples": 35000,
+  "validation_samples": 7500,
+  "model_config": {
+    "C": 0.5,
+    "max_iter": 5000,
+    "embedding_model": "BAAI/bge-large-en-v1.5",
+    "concat_tfidf": false,
+    "concat_char_tfidf": true,
+    "feature_method": "embedding_A_AminusB",
+    "pair_form": "a_and_diff",
+    "classifier": "LogisticRegression",
+    "random_seed": 42
+  },
+  "train_accuracy": 0.7596,
+  "precision_macro": 0.7048546910954101,
+  "recall_macro": 0.6730598499642401,
+  "f1_macro": 0.6798580853844627,
+  "balanced_accuracy": 0.6730598499642401,
+  "roc_auc": 0.7599558669747807,
+  "log_loss": 0.5544444054573519,
+  "pr_ap": 0.6517663548400321,
+  "validation_accuracy_ci": {
+    "method": "wilson_score",
+    "confidence": 0.95,
+    "samples": 7500,
+    "correct": 5418,
+    "accuracy": 0.7224,
+    "ci_low": 0.7121532806587753,
+    "ci_high": 0.732419011853957,
+    "half_width_pp": 1.0132865597590857
+  },
+  "confusion_matrix": [
+    [
+      4076,
+      670
+    ],
+    [
+      1412,
+      1342
+    ]
+  ],
+  "class_recall": {
+    "0": 0.8588284871470713,
+    "1": 0.48729121278140886
+  },
+  "predicted_class_distribution": {
+    "0": 5488,
+    "1": 2012
+  },
+  "majority_class_accuracy": 0.6328,
+  "generalization_gap": 0.03720000000000001,
+  "epoch_count": null,
+  "best_epoch": null,
+  "peak_gpu_memory_mb": null,
+  "early_stopped": null,
+  "stopped_reason": null,
+  "epoch_seconds": null,
+  "prediction_time_seconds": 0.0316188782453537,
+  "feature_count": 22048,
+  "model_size_bytes": 862565,
+  "decision_rule": {
+    "threshold": 0.44,
+    "applied": true,
+    "objective": "macro_f1",
+    "reason": "macro_f1 improved 0.6799 -> 0.6922 on 7500 validation rows",
+    "baseline_value": 0.6798580853844627,
+    "tuned_value": 0.6921805096284769,
+    "validation_samples": 7500,
+    "tuned_metrics": {
+      "accuracy": 0.7186666666666667,
+      "macro_f1": 0.692180509628477,
+      "macro_precision": 0.6962602684683377,
+      "macro_recall": 0.6893891611052811,
+      "balanced_accuracy": 0.6893891611052811
+    }
+  },
+  "val_predictions_path": null,
+  "selection_test": null,
+  "cv_scores": null,
+  "cv_mean": null,
+  "cv_std": null,
+  "cv_folds": null,
+  "cv_skipped_reason": null,
+  "cv_grouping": null,
+  "cv_grouped": null,
+  "cv_grouped_skipped_reason": null,
+  "duplicate_rows": null,
+  "diagnosis": [
+    "class_recall_imbalance"
+  ],
+  "error_type": null,
+  "raw_error_type": null,
+  "error_message": null,
+  "traceback": null,
+  "peak_memory_mb": 5339.32421875,
+  "worker_exit_code": 0
+}

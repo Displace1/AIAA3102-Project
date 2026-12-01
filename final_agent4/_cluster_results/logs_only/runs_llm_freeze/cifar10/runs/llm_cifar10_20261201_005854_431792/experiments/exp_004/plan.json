@@ -1,0 +1,17 @@
+{
+  "experiment_id": "exp_004",
+  "adapter_name": "image_resnet18",
+  "hyperparameters": {
+    "image_size": 64,
+    "batch_size": 32,
+    "learning_rate": 0.0002,
+    "epochs": 50,
+    "data_augmentation": true,
+    "early_stopping_patience": 12,
+    "weight_decay": 0.0001,
+    "pretrained": true,
+    "freeze_backbone_epochs": 0
+  },
+  "reason": "Validation accuracy has improved across all completed experiments (0.531 -> 0.703 -> 0.734) and exp_003's best epoch was the final epoch (30 of 30), so the model is still underfitting rather than overfitting despite the large train-validation gap. Increase input resolution to 64 for the pretrained backbone and extend training to 50 epochs with a longer patience to allow further capacity gains.",
+  "plan_source": "llm_planner"
+}

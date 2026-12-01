@@ -1,0 +1,15 @@
+{
+  "experiment_id": "exp_007",
+  "adapter_name": "text_embedding_logistic",
+  "hyperparameters": {
+    "C": 0.3,
+    "max_iter": 2000,
+    "embedding_model": "sentence-transformers/all-mpnet-base-v2",
+    "concat_tfidf": true,
+    "tfidf_max_features": 50000,
+    "concat_char_tfidf": false,
+    "embedding_cache_dir": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/trec6/runs/llm_trec6_20261201_005854_432097/embedding_cache"
+  },
+  "reason": "The tracked metric is macro F1 and the best run so far is the frozen mpnet encoder alone (exp_006, macro F1 0.855, val acc 0.875), which also tied the best minority-class recall (0.571) among all runs; the two lexical blocks on the bge encoder lowered macro F1 by collapsing that rare-class recall, so re-tuning those blocks on bge is not the lever. The data-volume probe is flat (+0.91pp per doubling, inside ~1.5pp noise), so more rows of the same kind will not help and enriching the representation is the productive step. The word n-gram block restores exact token identity that a pooled sentence vector discards, and pairing it with the stronger mpnet base (rather than the bge base where it was previously tried) is a genuinely different feature combination that may recover literal cues without the bge-specific minority collapse. Because this widens the matrix from ~768 dense columns to tens of thousands of sparse ones, C is lowered from 1.0 to 0.3 in the same coordinated step, as sparse lexical blocks need stronger regularisation than dense encoder features. The character block is left off so this lexical addition stays attributable, and the mpnet cache from exp_006 is reused to avoid re-paying the encoding cost.",
+  "plan_source": "llm_planner"
+}

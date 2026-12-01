@@ -1,0 +1,17 @@
+{
+  "experiment_id": "exp_010",
+  "adapter_name": "text_embedding_logistic",
+  "hyperparameters": {
+    "C": 0.5,
+    "max_iter": 2000,
+    "concat_tfidf": true,
+    "tfidf_max_features": 100000,
+    "concat_char_tfidf": true,
+    "char_tfidf_max_features": 50000,
+    "embedding_model": "sentence-transformers/all-mpnet-base-v2",
+    "pair_form": "diff",
+    "embedding_cache_dir": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/ag_news/runs/llm_ag_news_20261201_005854_331158/embedding_cache"
+  },
+  "reason": "Validation accuracy is still rising across completed runs (0.9088 encoder-only -> 0.9260 encoder+char -> 0.9251 encoder+word -> 0.9275 encoder+both -> 0.9295 widened word block) with a small train-validation gap (0.0225), so the model is capacity-limited rather than overfitting and the lever is added discriminative information, not shrinkage. The data-volume probe is flat (+0.13pp per doubling), so more rows of the same kind will not help. The larger 1024-d encoder is not viable at ~89k rows (its 3.5x encoding cost would exceed the timeout and silently fall back to the default, reproducing a completed configuration), and the char-SVM classifier swap already underperformed its logistic counterpart. The dense block has only ever been used in the concatenated 'a_and_diff' form; the 'diff' pair form builds a different dense representation from the same cached encodings, which is a representation-level change rather than a hyper-parameter nudge, and it is combined with the best-performing lexical union (word 100k + char 50k) at C=0.5 so the widened sparse-plus-dense matrix stays regularised. Embeddings are inherited from the existing cache, so the run stays cheap within the remaining budget.",
+  "plan_source": "llm_planner"
+}

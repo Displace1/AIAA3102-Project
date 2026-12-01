@@ -1,0 +1,15 @@
+{
+  "experiment_id": "exp_004",
+  "adapter_name": "text_embedding_logistic",
+  "hyperparameters": {
+    "C": 0.3,
+    "max_iter": 2000,
+    "embedding_model": "BAAI/bge-large-en-v1.5",
+    "concat_tfidf": true,
+    "tfidf_max_features": 30000,
+    "concat_char_tfidf": false,
+    "embedding_cache_dir": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/yelp_full/runs/llm_yelp_full_20261201_005850_830622/embedding_cache"
+  },
+  "reason": "The frozen-embedding representation was the clear winner (0.6271 macro F1 vs 0.5643/0.5611 for the sparse lexical baselines), and its train-validation gap is tiny (0.648 vs 0.627) with validation still far above the lexical runs, so capacity/representation is the constraint rather than overfitting; shrinking the model would be the wrong move. The data-volume probe is flat (-0.02pp per doubling), so more rows of the same kind will not help and the promising lever is enriching the representation. The mechanism notes say the word n-gram block restores exact token identity that a pooled sentence vector loses, and that switching a lexical block on is a representation-level step rather than a hyper-parameter nudge. Because that block widens the matrix to tens of thousands of sparse columns, it must be paired with stronger regularisation, so C is lowered from 1.0 to 0.3 as one coordinated change. The character block is deliberately left off so this run isolates the effect of adding the word block; the encoder is cached from exp_003, so the marginal cost is small.",
+  "plan_source": "llm_planner"
+}

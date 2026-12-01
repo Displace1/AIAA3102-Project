@@ -1,0 +1,24 @@
+{
+  "task_name": "llm_20news_4class",
+  "status": "completed",
+  "completed_experiment_ids": [
+    "exp_001",
+    "exp_002",
+    "exp_003",
+    "exp_004",
+    "exp_005",
+    "exp_006",
+    "exp_007",
+    "exp_008",
+    "exp_009",
+    "exp_010",
+    "exp_011"
+  ],
+  "in_progress_experiment_id": null,
+  "next_experiment_number": 12,
+  "accumulated_runtime_seconds": 2162.086361631751,
+  "resume_count": 0,
+  "stop_reason": "no_validation_improvement",
+  "schema_version": 1,
+  "updated_at": "2026-12-01T01:34:53.298862+08:00"
+}

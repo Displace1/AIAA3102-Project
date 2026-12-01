@@ -1,0 +1,67 @@
+{
+  "run_type": "development_run",
+  "selected_experiment": "exp_004",
+  "selected_model": "one_hot_hist_gradient_boosting",
+  "adapter_name": "tabular_hist_gradient_boosting",
+  "selected_by": "accuracy",
+  "validation_accuracy": 0.7507389162561576,
+  "validation_metric_value": 0.7507389162561576,
+  "test_accuracy": 0.7631060307449744,
+  "test_metric_value": 0.7631060307449744,
+  "test_roc_auc": 0.8387637033800087,
+  "test_pr_ap": 0.8621835215793632,
+  "test_accuracy_ci": {
+    "method": "wilson_score",
+    "confidence": 0.95,
+    "samples": 2537,
+    "correct": 1936,
+    "accuracy": 0.7631060307449744,
+    "ci_low": 0.7461713321122528,
+    "ci_high": 0.7792451575177718,
+    "half_width_pp": 1.6536912702759476
+  },
+  "test_samples": 2537,
+  "test_scoring_status": "scored",
+  "test_used_for_selection": false,
+  "decision_rule": {
+    "threshold": 0.54,
+    "applied": true,
+    "objective": "macro_f1",
+    "reason": "macro_f1 improved 0.7407 -> 0.7451 on 2030 validation rows",
+    "baseline_value": 0.7406700497361711,
+    "tuned_value": 0.7450937731169227,
+    "validation_samples": 2030,
+    "tuned_metrics": {
+      "accuracy": 0.7512315270935961,
+      "macro_f1": 0.7450937731169227,
+      "macro_precision": 0.7467783305262252,
+      "macro_recall": 0.74393315290077,
+      "balanced_accuracy": 0.74393315290077
+    },
+    "threshold_applied_at_test_time": 0.54
+  },
+  "refit_on_full_data": false,
+  "refit": null,
+  "model_path": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/task1/runs/llm_task1_20261201_005056_647688/final/final_model.joblib",
+  "model_filename": "final_model.joblib",
+  "predictions_npy_path": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/task1/runs/llm_task1_20261201_005056_647688/final/test_predictions.npy",
+  "predictions_csv_path": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/task1/runs/llm_task1_20261201_005056_647688/final/test_predictions.csv",
+  "metrics_path": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/task1/runs/llm_task1_20261201_005056_647688/final/test_metrics.json",
+  "evaluated_at": "2026-12-01T00:55:22.304620+08:00",
+  "confusion_matrix": [
+    [
+      796,
+      299
+    ],
+    [
+      302,
+      1140
+    ]
+  ],
+  "precision_macro": 0.7585856399467856,
+  "recall_macro": 0.7587546469578654,
+  "f1_macro": 0.7586690351253309,
+  "balanced_accuracy": 0.7587546469578654,
+  "class_labels": null,
+  "artifact_hashes_path": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/task1/runs/llm_task1_20261201_005056_647688/final/artifact_hashes.json"
+}

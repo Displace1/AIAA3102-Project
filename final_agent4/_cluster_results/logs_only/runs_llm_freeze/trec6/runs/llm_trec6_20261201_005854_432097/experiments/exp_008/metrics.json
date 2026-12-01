@@ -1,0 +1,136 @@
+{
+  "train_accuracy": 0.9352640545144804,
+  "validation_accuracy": 0.8717366628830874,
+  "balanced_accuracy": 0.8064168576772911,
+  "precision_macro": 0.8968333598768382,
+  "recall_macro": 0.8064168576772911,
+  "f1_macro": 0.8323063114986344,
+  "roc_auc": 0.9839327521557779,
+  "pr_ap": 0.9157591083468167,
+  "log_loss": 0.5076111336753218,
+  "validation_accuracy_ci": {
+    "method": "wilson_score",
+    "confidence": 0.95,
+    "samples": 881,
+    "correct": 768,
+    "accuracy": 0.8717366628830874,
+    "ci_low": 0.848031501539498,
+    "ci_high": 0.8922141023147517,
+    "half_width_pp": 2.2091300387626855
+  },
+  "confusion_matrix": [
+    [
+      6,
+      0,
+      8,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      162,
+      21,
+      11,
+      5,
+      2
+    ],
+    [
+      0,
+      13,
+      171,
+      3,
+      2,
+      4
+    ],
+    [
+      0,
+      9,
+      2,
+      175,
+      6,
+      0
+    ],
+    [
+      0,
+      9,
+      3,
+      4,
+      120,
+      0
+    ],
+    [
+      0,
+      2,
+      2,
+      2,
+      5,
+      134
+    ]
+  ],
+  "class_recall": {
+    "0": 0.42857142857142855,
+    "1": 0.8059701492537313,
+    "2": 0.8860103626943006,
+    "3": 0.9114583333333334,
+    "4": 0.8823529411764706,
+    "5": 0.9241379310344827
+  },
+  "predicted_class_distribution": {
+    "0": 6,
+    "1": 195,
+    "2": 207,
+    "3": 195,
+    "4": 138,
+    "5": 140
+  },
+  "majority_class_accuracy": 0.22814982973893302,
+  "generalization_gap": 0.06352739163139298,
+  "prediction_time_seconds": 0.0049305204302072525,
+  "decision_rule": {
+    "threshold": null,
+    "applied": false,
+    "objective": "macro_f1",
+    "reason": "estimator exposes no binary probabilities",
+    "baseline_value": null,
+    "tuned_value": null,
+    "validation_samples": 881
+  },
+  "train_samples": 4109,
+  "validation_samples": 881,
+  "feature_count": 23369,
+  "embedding_dim": 768,
+  "model_size_bytes": 1897938,
+  "embedding_cache": {
+    "train": {
+      "enabled": true,
+      "columns": [
+        {
+          "index": 0,
+          "hit": true,
+          "lookup_seconds": 0.0102,
+          "rows": 4109,
+          "key": "b6f65db2f4352ed1930a8388c8bb4594"
+        }
+      ],
+      "dimension": 768
+    },
+    "validation": {
+      "enabled": true,
+      "columns": [
+        {
+          "index": 0,
+          "hit": true,
+          "lookup_seconds": 0.0019,
+          "rows": 881,
+          "key": "87c6806c540af8c70462d333a188d8fd"
+        }
+      ],
+      "dimension": 768
+    }
+  },
+  "lexical_blocks": {
+    "word": null,
+    "char": 22601
+  }
+}

@@ -16,6 +16,15 @@ Given an unfamiliar supported dataset, the SuperAgent can:
 
 During an official autonomous run, students do not modify the code or configuration, tell the planner what to try next, remove failed results, or manually select the final model. Decisions and evidence are retained in machine-readable run artifacts.
 
+> **Which version is the submission?** Every number in the report comes from
+> [`final_agent4/`](final_agent4), frozen at the fingerprint recorded in
+> [`OFFICIAL_RUN_RECORD.md`](OFFICIAL_RUN_RECORD.md); its operating guide is
+> [`final_agent4/README.md`](final_agent4/README.md). The `superagent_project/`
+> tree and the `try_*` directories are earlier implementations, kept for the
+> development history. Where this README still describes that earlier tree or
+> its 2026-11-19 Windows runs (Sections 5, 14 and the tag in Section 16), the
+> record supersedes it.
+
 > **Current scope:** classification with `accuracy`, `macro_f1`, or `balanced_accuracy` as the validation selection metric. The data provider must supply predefined training, validation, and test splits in one of the supported formats. Data inspection and modeling are performed by the Agent after the run starts; raw-data collection and split creation are outside the autonomous run.
 
 Later attempts live in their own directories. Each one contains only the runnable SuperAgent (`superagent_project/`), not experiment outputs or analysis notes. The `superagent_project/` at the repository root is the earlier implementation, before those attempts.
@@ -29,27 +38,28 @@ Later attempts live in their own directories. Each one contains only the runnabl
 
 ## 1. Submission contents
 
-The main implementation is in `superagent_project/`.
+The frozen submission is `final_agent4/`.
 
 ```text
-python_project/
-├── README.md                         # This submission guide
-├── OFFICIAL_RUN_RECORD.md            # Frozen-version and official-result record
-├── AIAA3102 - Final Project - Full Assignment Requirements.md
-├── Released_Task1-In_Vehicle_Coupon_Recommendation/
-├── Released_Task2-Headlines_CTR/
-├── superagent_project/               # Main source repository
-│   ├── main.py
-│   ├── requirements.txt
-│   ├── configs/
-│   ├── adapters/
-│   ├── superagent/
-│   ├── scripts/
-│   ├── tests/
-│   └── runs/
-└── unseen_trial_bank_marketing/
-    └── UNSEEN_TRIAL_RECORD.md         # Independent unfamiliar-task trial
+final_agent4/
+├── main.py                 # entry point: run, resume, final-evaluate, predict
+├── requirements.txt        # pinned to the environment the reported runs used
+├── README.md               # installation, configuration, run and inference guide
+├── configs/                # task configurations, including Task 1 and Task 2
+├── adapters/               # the 15 registered adapters
+├── superagent/             # controller, planner, validator, executor, isolation, evaluation
+├── scripts/                # helper entry points
+├── tests/                  # unit and integration tests
+├── analysis/               # the freeze script and the post-run analysis
+├── _cluster_results/       # execution record of the ten frozen runs
+│   ├── fa4_record.json     # aggregated freeze record
+│   ├── metrics/            # per-task lock and test payloads
+│   └── logs_only/          # per-run decisions, plans, LLM calls, cost ledger
+└── predict_packages/       # exported final models for the two released tasks
 ```
+
+Earlier trees are kept as history and are not part of the submission:
+`superagent_project/` (the pre-attempt implementation) and `try_2/`--`try_5/`.
 
 Local virtual environments, IDE settings, prediction smoke outputs, and API-key files are not project source and should not be included in a public submission archive.
 
@@ -129,36 +139,56 @@ The image inspector records class distributions, dimensions, and color modes, re
 
 ## 4. Frozen implementation and official results
 
-The official Released Task runs used the same frozen implementation:
+The reported results come from `final_agent4/`, frozen at the fingerprint below
+and run on the HPC cluster. The complete record, including per-task tokens, cost
+and stopping reasons, is in [`OFFICIAL_RUN_RECORD.md`](OFFICIAL_RUN_RECORD.md).
 
-- Git tag: `final-superagent-v1`
-- Git commit: `3a817efe8c598feb56ca45a4795569b809add620`
-- Python: `3.14.6`
-- Platform: Windows 11
-- Selection metric: validation accuracy
-- Per-task LLM budget: RMB 20.00
+| Field | Value |
+| --- | --- |
+| Code fingerprint (SHA-256) | `d2e51266e78865d00f653462ee49491f33e9349cc9a2f21205470f1cf4d781b1` |
+| Files covered | 64 `.py` files under `main.py`, `superagent/`, `adapters/`, `analysis/freeze_all_tasks.py` |
+| Python / scikit-learn / PyTorch | 3.12.16 / 1.9.1 / 2.15.0+cpu |
+| Platform | Linux, 64-CPU cluster node |
+| Planner | DeepSeek-V4.1-Flash, LLM mode, RMB 20.00 per task |
+
+Ten tasks ran to completion on this fingerprint: 88 experiments, 84 planner
+calls, 798,626 tokens and RMB 1.1784 in total, against a per-task cap of RMB 20.
 
 ### Released Task results
 
-| Task | Detected modality | Experiments | Automatically selected model | Validation accuracy | Test accuracy | LLM cost |
-| --- | --- | ---: | --- | ---: | ---: | ---: |
-| Task 1: In-Vehicle Coupon Recommendation | Tabular | 5 | One-Hot Extra Trees | 0.756158 | 0.761135 | RMB 0.012504 |
-| Task 2: Headlines CTR | Text pair | 7 | Character TF-IDF Logistic Regression | 0.702128 | 0.681002 | RMB 0.029848 |
+| Task | Detected modality | Experiments | Automatically selected model | Validation accuracy | Test accuracy |
+| --- | --- | ---: | --- | ---: | ---: |
+| Task 1: In-Vehicle Coupon Recommendation | Tabular | 7 | Histogram gradient boosting on one-hot features | 0.750739 | **0.763106** |
+| Task 2: Headlines CTR | Text pair | 9 | Logistic regression on bge-large pair embeddings | 0.767021 | **0.743193** |
 
-For both tasks:
+For both tasks the autonomous stop reason was `no_validation_improvement`, the
+test split was touched only after the solution was locked, and the exported final
+models passed SHA-256 verification. The exported models themselves are in
+[`final_agent4/predict_packages/`](final_agent4/predict_packages).
 
-- the autonomous stop reason was `no_validation_improvement`;
-- all recorded experiments completed successfully;
-- the final model was selected automatically from validation accuracy;
-- the test set was not used for planning, tuning, or model selection;
-- final test evaluation occurred only after solution locking; and
-- exported artifacts passed SHA-256 verification.
-
-The complete run IDs, timestamps, confusion matrices, hashes, and artifact paths are recorded in [`OFFICIAL_RUN_RECORD.md`](OFFICIAL_RUN_RECORD.md).
+The 2026-11-19 record for the earlier `superagent_project/` implementation
+(Task 1 0.7611, Task 2 0.6810, Python 3.14.6 on Windows, git tag
+`final-superagent-v1`) is superseded: the codebase, the environment and the
+adapter list all differ. It is retained as history in Section 7 of
+[`OFFICIAL_RUN_RECORD.md`](OFFICIAL_RUN_RECORD.md) and is not reported as a
+result.
 
 ## 5. Environment setup
 
 ### 5.1 Tested environment
+
+The reported runs used the frozen environment, pinned in
+[`final_agent4/requirements.txt`](final_agent4/requirements.txt):
+
+- Linux, 64-CPU cluster node, `OMP_NUM_THREADS=8`
+- Python 3.12.16
+- NumPy 2.5.5, SciPy 1.18.1, scikit-learn 1.9.1, joblib 1.6.0
+- PyTorch 2.15.0 (CPU wheels), torchvision 0.29.1
+- sentence-transformers 4.1.0, with `BAAI/bge-large-en-v1.5` and
+  `BAAI/bge-base-en-v1.5` cached locally
+
+The development environment below belongs to the earlier tree and is **not** the
+environment the reported numbers came from:
 
 - Windows PowerShell
 - Python 3.14.6
@@ -173,14 +203,14 @@ The complete run IDs, timestamps, confusion matrices, hashes, and artifact paths
 Open PowerShell in the submission root (the directory containing this README):
 
 ```powershell
-py -3.14 -m venv .venv
+py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install --index-url https://pypi.org/simple `
-  -r .\superagent_project\requirements.txt
+  -r .\final_agent4\requirements.txt
 ```
 
-The PyTorch CUDA wheel index is already declared in `requirements.txt`. A CUDA build can still run on CPU when no compatible GPU is available, although image training will be slower.
+The CPU wheel index is declared in `final_agent4/requirements.txt`, which is what the reported runs used. If a CUDA build is genuinely wanted, install with the extra index documented in that file and replace the two torch lines.
 
 Do not write package commands as `https\://...`, and do not append `\` to a package name. In PowerShell, the line-continuation character is a backtick: `` ` ``.
 
@@ -191,7 +221,7 @@ python -m pip check
 python -c "import sklearn, torch, torchvision; print('sklearn:', sklearn.__version__); print('torch:', torch.__version__); print('torchvision:', torchvision.__version__); print('CUDA:', torch.cuda.is_available())"
 ```
 
-The exact versions are pinned in [`superagent_project/requirements.txt`](superagent_project/requirements.txt).
+The exact versions are pinned in [`final_agent4/requirements.txt`](final_agent4/requirements.txt).
 
 ## 6. Configure the LLM API
 
@@ -220,7 +250,7 @@ Never commit or submit `api_key.txt`, `.env`, or any source file containing a re
 Test one API request from the project directory:
 
 ```powershell
-cd .\superagent_project
+cd .\final_agent4
 python -m scripts.test_llm_connection
 ```
 
@@ -310,10 +340,10 @@ The included official Task 1 and Task 2 configuration files contain absolute pat
 
 ## 8. Run the autonomous pipeline
 
-The examples below assume PowerShell is currently in `superagent_project/`:
+The examples below assume the shell is currently in `final_agent4/`:
 
 ```powershell
-cd .\superagent_project
+cd .\final_agent4
 ```
 
 ### 8.1 Run Task 1
@@ -474,7 +504,7 @@ Failures are not deleted from the history. Timeout, memory-limit, worker-crash, 
 
 ## 13. Tests
 
-Run the complete test suite from `superagent_project/`:
+Run the complete test suite from `final_agent4/`:
 
 ```powershell
 python -m unittest discover -s tests -v
@@ -508,7 +538,7 @@ The image smoke configuration uses a deterministic planner and one Small CNN exp
 
 ## 14. Independent unfamiliar-task trial
 
-The frozen implementation was also evaluated on UCI Bank Marketing, a dataset not used to build the Released Task pipelines.
+An earlier implementation was also evaluated on UCI Bank Marketing, a dataset not used to build the Released Task pipelines.
 
 - Samples: 45,211
 - Input features: 16
@@ -527,19 +557,24 @@ See [`unseen_trial_bank_marketing/UNSEEN_TRIAL_RECORD.md`](unseen_trial_bank_mar
 
 ## 15. Reproducing the official artifact checks
 
-On the original submission machine, the official artifacts can be checked with:
+The exported final models can be checked without the cluster or the run
+directories:
 
 ```powershell
-cd D:\python_project\superagent_project
+cd .\final_agent4
 
-D:\python_project\.venv\Scripts\python.exe -m scripts.verify_final_artifacts `
-  --run-directory D:\python_project\superagent_project\runs\released_task_1_20261119_005217_427548
+python .\main.py --predict-run .\predict_packages\task1 `
+  --input-data <C_test.npy> --prediction-output-dir .\pred_task1
 
-D:\python_project\.venv\Scripts\python.exe -m scripts.verify_final_artifacts `
-  --run-directory D:\python_project\superagent_project\runs\released_task_2_20261119_005516_301668
+python .\main.py --predict-run .\predict_packages\task2 `
+  --input-data <test.csv> --prediction-output-dir .\pred_task2
 ```
 
-These commands verify the locked selection state, prediction consistency, and stored SHA-256 hashes. The detailed expected values are in `OFFICIAL_RUN_RECORD.md`.
+Each call verifies the three lock flags, recomputes the model SHA-256 against
+`artifact_hashes.json`, and writes `predictions.csv`, `predictions.npy` and
+`prediction_manifest.json`. On the two test splits these predictions reproduce
+`final/test_predictions.npy` element for element, and scoring them against the
+released labels returns the accuracies in Section 4.
 
 ## 16. Official-run protocol
 
@@ -553,6 +588,10 @@ git tag final-superagent-v1
 git rev-parse HEAD
 git rev-parse "final-superagent-v1^{commit}"
 ```
+
+The tag in this example is the one the 2026-11-19 Windows run used. The final
+version is identified by the code fingerprint in Section 4, which does not
+depend on git history.
 
 For Task 1 and Task 2:
 
@@ -581,7 +620,7 @@ For Task 1 and Task 2:
 Change into the directory containing `main.py` and `superagent/` before running commands:
 
 ```powershell
-cd .\superagent_project
+cd .\final_agent4
 python .\main.py --help
 ```
 
@@ -608,7 +647,7 @@ Confirm that URLs use `https://`, not `https\://`, and that package names do not
 
 ```powershell
 python -m pip install --index-url https://pypi.org/simple `
-  -r .\superagent_project\requirements.txt
+  -r .\final_agent4\requirements.txt
 ```
 
 ## 19. Submission integrity statement

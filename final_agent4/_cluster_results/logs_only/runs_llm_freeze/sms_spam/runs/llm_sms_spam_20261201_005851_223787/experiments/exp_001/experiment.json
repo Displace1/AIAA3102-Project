@@ -1,0 +1,106 @@
+{
+  "experiment_id": "exp_001",
+  "model_name": "text_tfidf_logistic_regression",
+  "status": "success",
+  "validation_accuracy": 0.9688995215311005,
+  "training_time_seconds": 0.7788314912468195,
+  "artifact_path": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/sms_spam/runs/llm_sms_spam_20261201_005851_223787/experiments/exp_001/model.joblib",
+  "train_samples": 3902,
+  "validation_samples": 836,
+  "model_config": {
+    "ngram_min": 1,
+    "ngram_max": 2,
+    "min_df": 2,
+    "max_df": 0.98,
+    "max_features": 50000,
+    "sublinear_tf": true,
+    "C": 1.0,
+    "max_iter": 2000,
+    "feature_method": "tfidf_single",
+    "classifier": "LogisticRegression",
+    "random_seed": 42
+  },
+  "train_accuracy": 0.9730907227063045,
+  "precision_macro": 0.9826666666666667,
+  "recall_macro": 0.8839285714285714,
+  "f1_macro": 0.9255238956731494,
+  "balanced_accuracy": 0.8839285714285714,
+  "roc_auc": 0.9968306037884767,
+  "log_loss": 0.12858589160832198,
+  "pr_ap": 0.9854798156742678,
+  "validation_accuracy_ci": {
+    "method": "wilson_score",
+    "confidence": 0.95,
+    "samples": 836,
+    "correct": 810,
+    "accuracy": 0.9688995215311005,
+    "ci_low": 0.9548203455636098,
+    "ci_high": 0.9786891778896539,
+    "half_width_pp": 1.1934416163022044
+  },
+  "confusion_matrix": [
+    [
+      724,
+      0
+    ],
+    [
+      26,
+      86
+    ]
+  ],
+  "class_recall": {
+    "0": 1.0,
+    "1": 0.7678571428571429
+  },
+  "predicted_class_distribution": {
+    "0": 750,
+    "1": 86
+  },
+  "majority_class_accuracy": 0.8660287081339713,
+  "generalization_gap": 0.004191201175203996,
+  "epoch_count": null,
+  "best_epoch": null,
+  "peak_gpu_memory_mb": null,
+  "early_stopped": null,
+  "stopped_reason": null,
+  "epoch_seconds": null,
+  "prediction_time_seconds": 0.00028072670102119446,
+  "feature_count": 10801,
+  "model_size_bytes": 498173,
+  "decision_rule": {
+    "threshold": 0.33,
+    "applied": true,
+    "objective": "macro_f1",
+    "reason": "macro_f1 improved 0.9255 -> 0.9706 on 836 validation rows",
+    "baseline_value": 0.9255238956731494,
+    "tuned_value": 0.9706437247609776,
+    "validation_samples": 836,
+    "tuned_metrics": {
+      "accuracy": 0.9868421052631579,
+      "macro_f1": 0.9706437247609775,
+      "macro_precision": 0.9883243486668698,
+      "macro_recall": 0.9546665351223362,
+      "balanced_accuracy": 0.9546665351223362
+    }
+  },
+  "val_predictions_path": null,
+  "selection_test": null,
+  "cv_scores": null,
+  "cv_mean": null,
+  "cv_std": null,
+  "cv_folds": null,
+  "cv_skipped_reason": null,
+  "cv_grouping": null,
+  "cv_grouped": null,
+  "cv_grouped_skipped_reason": null,
+  "duplicate_rows": null,
+  "diagnosis": [
+    "class_recall_imbalance"
+  ],
+  "error_type": null,
+  "raw_error_type": null,
+  "error_message": null,
+  "traceback": null,
+  "peak_memory_mb": 362.16015625,
+  "worker_exit_code": 0
+}

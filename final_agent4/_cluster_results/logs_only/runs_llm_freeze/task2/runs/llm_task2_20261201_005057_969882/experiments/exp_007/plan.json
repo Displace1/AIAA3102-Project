@@ -1,0 +1,17 @@
+{
+  "experiment_id": "exp_007",
+  "adapter_name": "text_pair_embedding_logistic",
+  "hyperparameters": {
+    "C": 0.25,
+    "max_iter": 5000,
+    "embedding_model": "BAAI/bge-large-en-v1.5",
+    "pair_form": "diff",
+    "concat_tfidf": true,
+    "tfidf_max_features": 50000,
+    "concat_char_tfidf": true,
+    "char_tfidf_max_features": 20000,
+    "embedding_cache_dir": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/task2/runs/llm_task2_20261201_005057_969882/embedding_cache"
+  },
+  "reason": "Best result so far is the bge-large encoder with the difference pair form and the character block (exp_006, 0.767), and validation accuracy is still climbing with data volume while the train-validation gap is small (~0.05), so capacity/representation is the constraint, not overfitting. The word n-gram block is an independent lexical representation from the character block and has not yet been combined with the strongest encoder; it restores exact word identity that pooled sentence vectors discard, complementing the surface-form character features. Because this widens the sparse matrix substantially, C is lowered to 0.25 as a coordinated regularisation change rather than a separate nudge.",
+  "plan_source": "llm_planner"
+}

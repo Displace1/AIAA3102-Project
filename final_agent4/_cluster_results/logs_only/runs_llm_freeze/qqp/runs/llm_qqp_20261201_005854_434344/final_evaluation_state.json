@@ -1,0 +1,11 @@
+{
+  "status": "completed",
+  "selected_experiment": "exp_005",
+  "adapter_name": "text_pair_embedding_logistic",
+  "artifact_sha256": "642872cc2697ff23fce7122854f7a5b18d805440665ee77b6239995a60be79d2",
+  "started_at": "2026-12-01T01:41:37.690655+08:00",
+  "completed_at": "2026-12-01T01:45:42.947155+08:00",
+  "test_results_used_for_selection": false,
+  "refit_on_full_data": false,
+  "refit_artifact_sha256": null
+}

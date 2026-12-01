@@ -1,0 +1,17 @@
+{
+  "experiment_id": "exp_005",
+  "adapter_name": "text_embedding_logistic",
+  "hyperparameters": {
+    "C": 0.2,
+    "max_iter": 2000,
+    "concat_tfidf": true,
+    "tfidf_max_features": 30000,
+    "concat_char_tfidf": true,
+    "char_tfidf_max_features": 20000,
+    "embedding_model": "BAAI/bge-large-en-v1.5",
+    "pair_form": "a_and_diff",
+    "embedding_cache_dir": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/yelp_full/runs/llm_yelp_full_20261201_005850_830622/embedding_cache"
+  },
+  "reason": "Validation accuracy is still improving across the embedding experiments (0.6271 -> 0.6345) while the train-validation gap remains small (0.106), so capacity/representation is the constraint, not overfitting; reducing capacity would be wrong. The data-volume probe is flat (-0.02pp per doubling), so more rows of the same kind will not help and the promising lever is enriching the representation. The word n-gram block already helped (+0.74pp), and the character n-gram block is an independent surface-form representation that captures digit width, punctuation, case patterns and suffixes which neither the pooled encoder nor word tokens preserve. Adding it alongside the word block is a representation-level step, and because it widens the sparse matrix further, C is lowered from 0.3 to 0.2 as one coordinated regularisation change. The encoder is cached from earlier runs, so marginal cost is small.",
+  "plan_source": "llm_planner"
+}

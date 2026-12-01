@@ -1,0 +1,17 @@
+{
+  "experiment_id": "exp_002",
+  "adapter_name": "image_resnet18",
+  "hyperparameters": {
+    "image_size": 32,
+    "batch_size": 32,
+    "learning_rate": 0.0003,
+    "epochs": 12,
+    "data_augmentation": true,
+    "early_stopping_patience": 3,
+    "weight_decay": 0.0001,
+    "pretrained": true,
+    "freeze_backbone_epochs": 2
+  },
+  "reason": "Evaluate ImageNet-pretrained ResNet18 transfer learning with initial backbone freezing.",
+  "plan_source": "deterministic"
+}

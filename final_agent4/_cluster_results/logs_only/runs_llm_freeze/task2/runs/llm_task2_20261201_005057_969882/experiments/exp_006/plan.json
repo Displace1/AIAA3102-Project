@@ -1,0 +1,15 @@
+{
+  "experiment_id": "exp_006",
+  "adapter_name": "text_pair_embedding_logistic",
+  "hyperparameters": {
+    "C": 0.5,
+    "max_iter": 5000,
+    "embedding_model": "BAAI/bge-large-en-v1.5",
+    "pair_form": "diff",
+    "concat_char_tfidf": true,
+    "char_tfidf_max_features": 20000,
+    "embedding_cache_dir": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/task2/runs/llm_task2_20261201_005057_969882/embedding_cache"
+  },
+  "reason": "Same encoder and blocks as exp_005 but the difference-only pair form: the control that shows whether keeping the first text helps on this task.",
+  "plan_source": "deterministic"
+}

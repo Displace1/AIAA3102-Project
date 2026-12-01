@@ -1,0 +1,17 @@
+{
+  "run_id": "llm_task1_20261201_005056_647688",
+  "task_name": "llm_task1",
+  "run_type": "development_run",
+  "config_path": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/task1/task_config.json",
+  "config_sha256": "fe1a9f3294f64becee0e2b8e2062c7967c2bf5fa691fb44f5bd3bb693e86cd57",
+  "started_at": "2026-12-01T00:50:56.648386+08:00",
+  "python_executable": "/hpc2ssd/JH_DATA/spooler/dsaa2012_065/miniforge3/envs/try4-embed/bin/python",
+  "python_version": "3.12.16",
+  "platform": "Linux-5.4.0-155-generic-x86_64-with-glibc2.31",
+  "package_versions": {
+    "numpy": "2.5.5",
+    "scikit_learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "test_evaluation_enabled": false
+}

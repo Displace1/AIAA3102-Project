@@ -1,0 +1,17 @@
+{
+  "experiment_id": "exp_007",
+  "adapter_name": "image_resnet18",
+  "hyperparameters": {
+    "image_size": 160,
+    "batch_size": 32,
+    "learning_rate": 0.0002,
+    "epochs": 50,
+    "data_augmentation": true,
+    "early_stopping_patience": 12,
+    "weight_decay": 0.0001,
+    "pretrained": true,
+    "freeze_backbone_epochs": 0
+  },
+  "reason": "Validation accuracy has improved across every completed experiment (0.531 -> 0.703 -> 0.734 -> 0.837 -> 0.874 -> 0.887), and exp_006 early-stopped with its best epoch at 31 of 43, so the model remains capacity-limited rather than overfitting despite the train-validation gap. Increase input resolution to 160 to give the pretrained ResNet18 more spatial detail while keeping the same regularization and training schedule.",
+  "plan_source": "llm_planner"
+}

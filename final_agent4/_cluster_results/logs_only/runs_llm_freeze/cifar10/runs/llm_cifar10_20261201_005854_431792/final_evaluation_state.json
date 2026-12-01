@@ -1,0 +1,11 @@
+{
+  "status": "completed",
+  "selected_experiment": "exp_007",
+  "adapter_name": "image_resnet18",
+  "artifact_sha256": "181bf712ec2c4bb97c3cf701b157e032a0c089ae04756fed27648d4f4461a799",
+  "started_at": "2026-12-01T03:07:34.056869+08:00",
+  "completed_at": "2026-12-01T03:07:39.158971+08:00",
+  "test_results_used_for_selection": false,
+  "refit_on_full_data": false,
+  "refit_artifact_sha256": null
+}

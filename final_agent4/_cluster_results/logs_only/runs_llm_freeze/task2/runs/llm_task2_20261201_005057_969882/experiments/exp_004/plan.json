@@ -1,0 +1,14 @@
+{
+  "experiment_id": "exp_004",
+  "adapter_name": "text_pair_embedding_logistic",
+  "hyperparameters": {
+    "C": 0.25,
+    "max_iter": 5000,
+    "pair_form": "a_and_diff",
+    "concat_char_tfidf": true,
+    "char_tfidf_max_features": 20000,
+    "embedding_cache_dir": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/task2/runs/llm_task2_20261201_005057_969882/embedding_cache"
+  },
+  "reason": "Same encoder, character n-gram block, lower C: a wider sparse matrix needs stronger regularisation.",
+  "plan_source": "deterministic"
+}

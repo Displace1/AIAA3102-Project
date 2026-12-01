@@ -1,0 +1,19 @@
+{
+  "task_name": "llm_mrpc",
+  "status": "completed",
+  "completed_experiment_ids": [
+    "exp_001",
+    "exp_002",
+    "exp_003",
+    "exp_004",
+    "exp_005",
+    "exp_006"
+  ],
+  "in_progress_experiment_id": null,
+  "next_experiment_number": 7,
+  "accumulated_runtime_seconds": 310.066260766238,
+  "resume_count": 0,
+  "stop_reason": "no_validation_improvement",
+  "schema_version": 1,
+  "updated_at": "2026-12-01T01:04:04.643774+08:00"
+}

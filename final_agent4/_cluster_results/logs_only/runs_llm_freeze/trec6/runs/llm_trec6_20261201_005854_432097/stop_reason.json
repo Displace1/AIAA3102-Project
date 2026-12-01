@@ -1,0 +1,26 @@
+{
+  "run_type": "development_run",
+  "reason": "planner_requested_stop",
+  "stop_detail": {
+    "consecutive_without_improvement": 1,
+    "family_changes_seen": 4
+  },
+  "adapter_families_seen": [
+    "word_tfidf",
+    "char_tfidf",
+    "embedding",
+    "embedding",
+    "embedding",
+    "embedding",
+    "embedding",
+    "embedding",
+    "char_tfidf",
+    "embedding"
+  ],
+  "completed_experiments": 10,
+  "successful_experiments": 10,
+  "failed_experiments": 0,
+  "elapsed_seconds": 805.0854107439518,
+  "llm_cost_rmb": "0.18269200",
+  "remaining_budget_rmb": "19.81730800"
+}

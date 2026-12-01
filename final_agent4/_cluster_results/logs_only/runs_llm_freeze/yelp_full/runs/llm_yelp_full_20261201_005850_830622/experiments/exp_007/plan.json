@@ -1,0 +1,16 @@
+{
+  "experiment_id": "exp_007",
+  "adapter_name": "text_embedding_logistic",
+  "hyperparameters": {
+    "C": 0.3,
+    "max_iter": 2000,
+    "embedding_model": "BAAI/bge-large-en-v1.5",
+    "concat_tfidf": true,
+    "tfidf_max_features": 30000,
+    "concat_char_tfidf": false,
+    "pair_form": "diff",
+    "embedding_cache_dir": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/yelp_full/runs/llm_yelp_full_20261201_005850_830622/embedding_cache"
+  },
+  "reason": "Validation accuracy improved across the bge-large embedding runs (0.6271 -> 0.6345 -> 0.6356) with a small gap, so capacity/representation is the constraint rather than overfitting, and the flat data-volume probe (-0.02pp per doubling) says more rows will not help. The bge-large + word + char configuration looks saturated: the char block added only +0.07pp (within noise) and the alternate encoder (mpnet) regressed sharply to 0.5961, so neither more lexical columns nor another encoder swap is promising. The one untested representation-level lever in the embedding adapter is pair_form: every completed embedding run used 'a_and_diff', so switching to 'diff' changes how the encoder features are formed rather than nudging a hyper-parameter. The word block is kept because it gave a real gain (+0.74pp), the char block is dropped because it did not, and C is held at 0.3 to regularise the sparse word block; the encoder is cached, so marginal cost is small.",
+  "plan_source": "llm_planner"
+}

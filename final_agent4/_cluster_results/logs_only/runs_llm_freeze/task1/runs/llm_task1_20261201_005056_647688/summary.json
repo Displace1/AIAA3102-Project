@@ -1,0 +1,31 @@
+{
+  "task_name": "llm_task1",
+  "run_type": "development_run",
+  "modality": "tabular",
+  "planner_mode": "llm",
+  "selected_experiment": "exp_004",
+  "selected_model": "one_hot_hist_gradient_boosting",
+  "selection_metric": "accuracy",
+  "validation_metric_value": 0.7507389162561576,
+  "majority_baseline": {
+    "checked": true,
+    "validation_accuracy": 0.7507389162561576,
+    "majority_class_accuracy": 0.5684729064039409,
+    "margin_pp": 18.226600985221676,
+    "below_baseline": false
+  },
+  "validation_accuracy": 0.7507389162561576,
+  "validation_macro_f1": 0.7406700497361711,
+  "validation_balanced_accuracy": 0.7375873475621819,
+  "validation_roc_auc": 0.828366986380507,
+  "validation_log_loss": 0.49935792033077475,
+  "completed_experiments": 7,
+  "stop_reason": "no_validation_improvement",
+  "llm_cost_rmb": "0.07888700",
+  "remaining_budget_rmb": "19.92111300",
+  "run_directory": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/task1/runs/llm_task1_20261201_005056_647688",
+  "test_evaluated": false,
+  "warnings": [
+    "class_recall_imbalance"
+  ]
+}

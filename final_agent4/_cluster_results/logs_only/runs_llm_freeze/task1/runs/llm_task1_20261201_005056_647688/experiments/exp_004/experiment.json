@@ -1,0 +1,109 @@
+{
+  "experiment_id": "exp_004",
+  "model_name": "one_hot_hist_gradient_boosting",
+  "status": "success",
+  "validation_accuracy": 0.7507389162561576,
+  "training_time_seconds": 3.2327132280915976,
+  "artifact_path": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/task1/runs/llm_task1_20261201_005056_647688/experiments/exp_004/pipeline.joblib",
+  "train_samples": 8117,
+  "validation_samples": 2030,
+  "model_config": {
+    "learning_rate": 0.03,
+    "max_leaf_nodes": 63,
+    "min_samples_leaf": 10,
+    "l2_regularization": 1.0,
+    "max_iter": 1000,
+    "early_stopping": true,
+    "validation_fraction": 0.1,
+    "n_iter_no_change": 30,
+    "class_weight": null,
+    "preprocessing": "hgb_dense_raw_numeric_onehot_categorical",
+    "classifier": "HistGradientBoostingClassifier",
+    "random_seed": 42,
+    "n_iter_": 486,
+    "early_stopping_source": "training_split"
+  },
+  "train_accuracy": 0.9027965997289639,
+  "precision_macro": 0.7496382927417411,
+  "recall_macro": 0.7375873475621819,
+  "f1_macro": 0.7406700497361711,
+  "balanced_accuracy": 0.7375873475621819,
+  "roc_auc": 0.828366986380507,
+  "log_loss": 0.49935792033077475,
+  "pr_ap": 0.8538421112617978,
+  "validation_accuracy_ci": {
+    "method": "wilson_score",
+    "confidence": 0.95,
+    "samples": 2030,
+    "correct": 1524,
+    "accuracy": 0.7507389162561576,
+    "ci_low": 0.7314592169628686,
+    "ci_high": 0.7690714392419069,
+    "half_width_pp": 1.8806111139519133
+  },
+  "confusion_matrix": [
+    [
+      562,
+      314
+    ],
+    [
+      192,
+      962
+    ]
+  ],
+  "class_recall": {
+    "0": 0.6415525114155252,
+    "1": 0.8336221837088388
+  },
+  "predicted_class_distribution": {
+    "0": 754,
+    "1": 1276
+  },
+  "majority_class_accuracy": 0.5684729064039409,
+  "generalization_gap": 0.15205768347280624,
+  "epoch_count": null,
+  "best_epoch": null,
+  "peak_gpu_memory_mb": null,
+  "early_stopped": null,
+  "stopped_reason": null,
+  "epoch_seconds": null,
+  "prediction_time_seconds": 0.06831738166511059,
+  "feature_count": 106,
+  "model_size_bytes": 3523816,
+  "decision_rule": {
+    "threshold": 0.54,
+    "applied": true,
+    "objective": "macro_f1",
+    "reason": "macro_f1 improved 0.7407 -> 0.7451 on 2030 validation rows",
+    "baseline_value": 0.7406700497361711,
+    "tuned_value": 0.7450937731169227,
+    "validation_samples": 2030,
+    "tuned_metrics": {
+      "accuracy": 0.7512315270935961,
+      "macro_f1": 0.7450937731169227,
+      "macro_precision": 0.7467783305262252,
+      "macro_recall": 0.74393315290077,
+      "balanced_accuracy": 0.74393315290077
+    }
+  },
+  "val_predictions_path": null,
+  "selection_test": null,
+  "cv_scores": null,
+  "cv_mean": null,
+  "cv_std": null,
+  "cv_folds": null,
+  "cv_skipped_reason": null,
+  "cv_grouping": null,
+  "cv_grouped": null,
+  "cv_grouped_skipped_reason": null,
+  "duplicate_rows": null,
+  "diagnosis": [
+    "class_recall_imbalance"
+  ],
+  "error_type": null,
+  "raw_error_type": null,
+  "error_message": null,
+  "traceback": null,
+  "peak_memory_mb": 397.0390625,
+  "worker_exit_code": 0
+}

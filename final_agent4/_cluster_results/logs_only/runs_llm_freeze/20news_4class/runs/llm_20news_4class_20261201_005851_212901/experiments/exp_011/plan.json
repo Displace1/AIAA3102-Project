@@ -1,0 +1,17 @@
+{
+  "experiment_id": "exp_011",
+  "adapter_name": "text_embedding_logistic",
+  "hyperparameters": {
+    "C": 0.5,
+    "max_iter": 2000,
+    "embedding_model": "sentence-transformers/all-mpnet-base-v2",
+    "embedding_cache_dir": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/20news_4class/runs/llm_20news_4class_20261201_005851_212901/embedding_cache",
+    "concat_tfidf": true,
+    "tfidf_max_features": 30000,
+    "concat_char_tfidf": true,
+    "char_tfidf_max_features": 30000,
+    "pair_form": "diff"
+  },
+  "reason": "Validation accuracy rose monotonically to the best run (0.9294 at C=0.5 with the alternate encoder plus both lexical blocks), then fell at C=1.0 (0.9274) and C=0.35 (0.9274), bracketing the regularisation optimum and showing that further C nudges on this exact representation are exhausted. The data-volume probe is flat (0.00pp per doubling), so more rows of the same kind are not the lever. The one genuinely untested structural knob in the strongest adapter is the pair_form feature construction: every completed run used 'a_and_diff', and 'diff' builds a different feature representation from the same cached encoder vectors. Testing it at the best-known regularisation (C=0.5) isolates the representation change, and encoder vectors are already cached so only the cheap sparse-feature and fit cost is paid.",
+  "plan_source": "llm_planner"
+}

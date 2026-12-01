@@ -1,0 +1,11 @@
+{
+  "status": "completed",
+  "selected_experiment": "exp_008",
+  "adapter_name": "tabular_extra_trees",
+  "artifact_sha256": "e47e211bbf96f168ccb0c92e1573f120f6957b5f984f91af66160aaf656653c5",
+  "started_at": "2026-12-01T01:26:42.679479+08:00",
+  "completed_at": "2026-12-01T01:26:46.563729+08:00",
+  "test_results_used_for_selection": false,
+  "refit_on_full_data": false,
+  "refit_artifact_sha256": null
+}

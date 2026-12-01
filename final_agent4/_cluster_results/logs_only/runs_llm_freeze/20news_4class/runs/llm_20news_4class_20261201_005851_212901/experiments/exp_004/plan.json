@@ -1,0 +1,14 @@
+{
+  "experiment_id": "exp_004",
+  "adapter_name": "text_embedding_logistic",
+  "hyperparameters": {
+    "C": 0.3,
+    "max_iter": 2000,
+    "embedding_model": "BAAI/bge-large-en-v1.5",
+    "embedding_cache_dir": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/20news_4class/runs/llm_20news_4class_20261201_005851_212901/embedding_cache",
+    "concat_char_tfidf": true,
+    "char_tfidf_max_features": 30000
+  },
+  "reason": "Validation accuracy has risen monotonically across the three completed runs (0.8856 word TF-IDF, 0.8956 char TF-IDF, 0.9090 frozen embeddings) while the embedding run's train-validation gap is the smallest of the three (0.033), so capacity/representation is still the binding constraint and shrinking the model would cost accuracy. The data-volume probe is flat (0.00pp per doubling), so more rows of the same kind are not the lever; a different feature representation is. The dense encoder alone pools away surface detail, and the standalone character n-gram block was the strongest lexical representation tried, so the coordinated next step is to concatenate character n-grams (3-5 wide, inside word boundaries) onto the cached 1024-dimensional encoder features. Because that adds tens of thousands of sparse columns to a few thousand dense ones, C is lowered from 1.0 to 0.3 as part of the same change to keep regularisation matched to the wider matrix. The encoder vectors are already cached from the previous run, so this experiment pays only the cheap sparse-feature and fit cost.",
+  "plan_source": "llm_planner"
+}

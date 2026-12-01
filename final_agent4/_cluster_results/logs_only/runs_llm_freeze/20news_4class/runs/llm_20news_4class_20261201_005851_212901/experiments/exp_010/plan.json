@@ -1,0 +1,17 @@
+{
+  "experiment_id": "exp_010",
+  "adapter_name": "text_embedding_logistic",
+  "hyperparameters": {
+    "C": 0.35,
+    "max_iter": 2000,
+    "embedding_model": "sentence-transformers/all-mpnet-base-v2",
+    "embedding_cache_dir": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/20news_4class/runs/llm_20news_4class_20261201_005851_212901/embedding_cache",
+    "concat_tfidf": true,
+    "tfidf_max_features": 30000,
+    "concat_char_tfidf": true,
+    "char_tfidf_max_features": 30000,
+    "pair_form": "a_and_diff"
+  },
+  "reason": "Validation accuracy rose at every step up to the alternate encoder with both lexical blocks at C=0.5 (0.9294 macro-F1), but the most recent run relaxing C to 1.0 on that identical representation dropped validation accuracy to 0.9274 while train accuracy rose from 0.9735 to 0.9805 and the train-validation gap widened from 0.044 to 0.053. That is the first point where validation has stopped improving while training keeps rising, so the gap is now evidence of overfitting rather than underfitting, and the previous direction of relaxing regularisation should be reversed. The data-volume probe is flat (0.00pp per doubling), so more rows of the same kind are not the lever. The coordinated next step is to tighten regularisation modestly on the exact best representation (C 0.5 -> 0.35), which is a new configuration rather than a repeat of the C=0.5 or C=1.0 runs, and keeps both independent lexical blocks that produced the largest gains. Encoder vectors are already cached, so only the cheap sparse-feature and fit cost is paid.",
+  "plan_source": "llm_planner"
+}

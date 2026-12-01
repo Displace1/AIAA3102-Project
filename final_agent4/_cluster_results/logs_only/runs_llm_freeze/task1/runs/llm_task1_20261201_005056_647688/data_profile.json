@@ -1,0 +1,172 @@
+{
+  "modality": "tabular",
+  "task_type": "binary_classification",
+  "data_format": "npy_split",
+  "train_samples": 8117,
+  "validation_samples": 2030,
+  "n_features": 21,
+  "numeric_feature_count": 0,
+  "categorical_feature_count": 16,
+  "numeric_column_indices": [],
+  "categorical_column_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "column_type_counts": {
+    "numeric": 0,
+    "ordinal": 5,
+    "categorical": 16
+  },
+  "ordinal_feature_count": 5,
+  "ordinal_column_indices": [
+    7,
+    17,
+    18,
+    19,
+    20
+  ],
+  "ordinal_evidence": [
+    {
+      "column": 7,
+      "type": "ordinal",
+      "levels": 2,
+      "monotonicity": 0.0,
+      "shape_score": 0.0,
+      "monotone_p_value": 1.0,
+      "reason": "binary"
+    },
+    {
+      "column": 17,
+      "type": "ordinal",
+      "levels": 2,
+      "monotonicity": 0.0,
+      "shape_score": 0.0,
+      "monotone_p_value": 1.0,
+      "reason": "binary"
+    },
+    {
+      "column": 18,
+      "type": "ordinal",
+      "levels": 2,
+      "monotonicity": 0.0,
+      "shape_score": 0.0,
+      "monotone_p_value": 1.0,
+      "reason": "binary"
+    },
+    {
+      "column": 19,
+      "type": "ordinal",
+      "levels": 2,
+      "monotonicity": 0.0,
+      "shape_score": 0.0,
+      "monotone_p_value": 1.0,
+      "reason": "binary"
+    },
+    {
+      "column": 20,
+      "type": "ordinal",
+      "levels": 2,
+      "monotonicity": 0.0,
+      "shape_score": 0.0,
+      "monotone_p_value": 1.0,
+      "reason": "binary"
+    }
+  ],
+  "ordinal_evidence_truncated": 0,
+  "unique_counts": [
+    3,
+    5,
+    5,
+    2,
+    2,
+    8,
+    5,
+    2,
+    6,
+    25,
+    9,
+    6,
+    6,
+    6,
+    6,
+    6,
+    1,
+    2,
+    2,
+    2,
+    2
+  ],
+  "missing_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    70,
+    127,
+    91,
+    88,
+    122,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "constant_column_indices": [
+    16
+  ],
+  "class_distribution": {
+    "0": 3503,
+    "1": 4614
+  },
+  "minority_rate": 0.431563385487249,
+  "majority_class_accuracy": 0.5684366145127511,
+  "label_encoding": "identity",
+  "label_mapping": null,
+  "class_labels": null,
+  "metric": "accuracy",
+  "learning_signal": {
+    "available": true,
+    "signal": "still_climbing",
+    "guidance": "validation accuracy rose materially between the low and high data points, so more rows or more capacity is the binding constraint; switching family is premature",
+    "comparison": "50% vs 100% of training rows",
+    "low_fraction": 0.5,
+    "high_fraction": 1.0,
+    "low_rows": 4059,
+    "high_rows": 8117,
+    "low_accuracy": 0.729064039408867,
+    "high_accuracy": 0.7482758620689656,
+    "delta_pp": 1.9211822660098576,
+    "pp_per_doubling": 1.9215237717468403,
+    "threshold_pp": 1.0,
+    "quarter_accuracy": 0.7088669950738916,
+    "quarter_to_half_pp": 2.019704433497538,
+    "probe_seconds": 11.84,
+    "note": "Three points, not a fitted curve. The verdict uses the 50%-vs-100% pair because that is the interval where this project's text curve actually moves; a 25%-vs-50% comparison reported 'flat' for a demonstrably data-limited task. Treat as weak evidence regardless.",
+    "probe_representation": "extratrees"
+  },
+  "execution_context": {
+    "measured_throughput": {}
+  }
+}

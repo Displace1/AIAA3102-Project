@@ -1,0 +1,109 @@
+{
+  "train_accuracy": 0.7596,
+  "validation_accuracy": 0.7224,
+  "balanced_accuracy": 0.6730598499642401,
+  "precision_macro": 0.7048546910954101,
+  "recall_macro": 0.6730598499642401,
+  "f1_macro": 0.6798580853844627,
+  "roc_auc": 0.7599558669747807,
+  "pr_ap": 0.6517663548400321,
+  "log_loss": 0.5544444054573519,
+  "validation_accuracy_ci": {
+    "method": "wilson_score",
+    "confidence": 0.95,
+    "samples": 7500,
+    "correct": 5418,
+    "accuracy": 0.7224,
+    "ci_low": 0.7121532806587753,
+    "ci_high": 0.732419011853957,
+    "half_width_pp": 1.0132865597590857
+  },
+  "confusion_matrix": [
+    [
+      4076,
+      670
+    ],
+    [
+      1412,
+      1342
+    ]
+  ],
+  "class_recall": {
+    "0": 0.8588284871470713,
+    "1": 0.48729121278140886
+  },
+  "predicted_class_distribution": {
+    "0": 5488,
+    "1": 2012
+  },
+  "majority_class_accuracy": 0.6328,
+  "generalization_gap": 0.03720000000000001,
+  "prediction_time_seconds": 0.0316188782453537,
+  "decision_rule": {
+    "threshold": 0.44,
+    "applied": true,
+    "objective": "macro_f1",
+    "reason": "macro_f1 improved 0.6799 -> 0.6922 on 7500 validation rows",
+    "baseline_value": 0.6798580853844627,
+    "tuned_value": 0.6921805096284769,
+    "validation_samples": 7500,
+    "tuned_metrics": {
+      "accuracy": 0.7186666666666667,
+      "macro_f1": 0.692180509628477,
+      "macro_precision": 0.6962602684683377,
+      "macro_recall": 0.6893891611052811,
+      "balanced_accuracy": 0.6893891611052811
+    }
+  },
+  "train_samples": 35000,
+  "validation_samples": 7500,
+  "feature_count": 22048,
+  "embedding_dim": 1024,
+  "model_size_bytes": 862565,
+  "embedding_cache": {
+    "train": {
+      "enabled": true,
+      "columns": [
+        {
+          "index": 0,
+          "hit": false,
+          "lookup_seconds": 0.0001,
+          "rows": 35000,
+          "key": "1b3ab60a365f024e8c995e8b3e0653f0"
+        },
+        {
+          "index": 1,
+          "hit": false,
+          "lookup_seconds": 0.0001,
+          "rows": 35000,
+          "key": "a97ce64f96f9828652828deff4930a82"
+        }
+      ],
+      "dimension": 1024
+    },
+    "validation": {
+      "enabled": true,
+      "columns": [
+        {
+          "index": 0,
+          "hit": false,
+          "lookup_seconds": 0.0001,
+          "rows": 7500,
+          "key": "b0e5443117297b1f31fa767c76041829"
+        },
+        {
+          "index": 1,
+          "hit": false,
+          "lookup_seconds": 0.0001,
+          "rows": 7500,
+          "key": "693da9de92595b497f1705ea6401a8e5"
+        }
+      ],
+      "dimension": 1024
+    }
+  },
+  "lexical_blocks": {
+    "word": null,
+    "char": 20000
+  }
+}

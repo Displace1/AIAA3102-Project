@@ -1,0 +1,108 @@
+{
+  "train_accuracy": 0.973501303214596,
+  "validation_accuracy": 0.9290060851926978,
+  "balanced_accuracy": 0.929317867872189,
+  "precision_macro": 0.9307964223566298,
+  "recall_macro": 0.929317867872189,
+  "f1_macro": 0.929404981689822,
+  "roc_auc": 0.9935916556488278,
+  "pr_ap": 0.9823052964928982,
+  "log_loss": 0.26786686302001417,
+  "validation_accuracy_ci": {
+    "method": "wilson_score",
+    "confidence": 0.95,
+    "samples": 493,
+    "correct": 458,
+    "accuracy": 0.9290060851926978,
+    "ci_low": 0.9028649794749677,
+    "ci_high": 0.9485132468993678,
+    "half_width_pp": 2.2824133712200045
+  },
+  "confusion_matrix": [
+    [
+      113,
+      1,
+      7,
+      3
+    ],
+    [
+      1,
+      118,
+      5,
+      3
+    ],
+    [
+      3,
+      1,
+      117,
+      5
+    ],
+    [
+      1,
+      0,
+      5,
+      110
+    ]
+  ],
+  "class_recall": {
+    "0": 0.9112903225806451,
+    "1": 0.9291338582677166,
+    "2": 0.9285714285714286,
+    "3": 0.9482758620689655
+  },
+  "predicted_class_distribution": {
+    "0": 118,
+    "1": 120,
+    "2": 134,
+    "3": 121
+  },
+  "majority_class_accuracy": 0.25760649087221094,
+  "generalization_gap": 0.044495218021898264,
+  "prediction_time_seconds": 0.005819948390126228,
+  "decision_rule": {
+    "threshold": null,
+    "applied": false,
+    "objective": "macro_f1",
+    "reason": "estimator exposes no binary probabilities",
+    "baseline_value": null,
+    "tuned_value": null,
+    "validation_samples": 493
+  },
+  "train_samples": 2302,
+  "validation_samples": 493,
+  "feature_count": 60768,
+  "embedding_dim": 768,
+  "model_size_bytes": 4128564,
+  "embedding_cache": {
+    "train": {
+      "enabled": true,
+      "columns": [
+        {
+          "index": 0,
+          "hit": true,
+          "lookup_seconds": 0.0073,
+          "rows": 2302,
+          "key": "b4d8d546c63c2960eb27eb3f63a5f18c"
+        }
+      ],
+      "dimension": 768
+    },
+    "validation": {
+      "enabled": true,
+      "columns": [
+        {
+          "index": 0,
+          "hit": true,
+          "lookup_seconds": 0.016,
+          "rows": 493,
+          "key": "0254fc0edac20b9e6d506df9236e0669"
+        }
+      ],
+      "dimension": 768
+    }
+  },
+  "lexical_blocks": {
+    "word": 30000,
+    "char": 30000
+  }
+}

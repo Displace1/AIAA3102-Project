@@ -1,0 +1,117 @@
+{
+  "experiment_id": "exp_009",
+  "model_name": "text_pretrained_embedding_logistic",
+  "status": "success",
+  "validation_accuracy": 0.9269776876267748,
+  "training_time_seconds": 13.821257039904594,
+  "artifact_path": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/20news_4class/runs/llm_20news_4class_20261201_005851_212901/experiments/exp_009/model.joblib",
+  "train_samples": 2302,
+  "validation_samples": 493,
+  "model_config": {
+    "C": 1.0,
+    "max_iter": 2000,
+    "embedding_model": "sentence-transformers/all-mpnet-base-v2",
+    "concat_tfidf": true,
+    "concat_char_tfidf": true,
+    "feature_method": "embedding_single",
+    "pair_form": "a_and_diff",
+    "classifier": "LogisticRegression",
+    "random_seed": 42
+  },
+  "train_accuracy": 0.9804517810599479,
+  "precision_macro": 0.9288290534039463,
+  "recall_macro": 0.9274884073167161,
+  "f1_macro": 0.9274031140373908,
+  "balanced_accuracy": 0.9274884073167161,
+  "roc_auc": 0.993930636634253,
+  "log_loss": 0.23416819316213833,
+  "pr_ap": 0.9832941734072542,
+  "validation_accuracy_ci": {
+    "method": "wilson_score",
+    "confidence": 0.95,
+    "samples": 493,
+    "correct": 457,
+    "accuracy": 0.9269776876267748,
+    "ci_low": 0.9005622958804975,
+    "ci_high": 0.9467905015275289,
+    "half_width_pp": 2.311410282351567
+  },
+  "confusion_matrix": [
+    [
+      112,
+      1,
+      8,
+      3
+    ],
+    [
+      1,
+      117,
+      5,
+      4
+    ],
+    [
+      4,
+      1,
+      117,
+      4
+    ],
+    [
+      1,
+      0,
+      4,
+      111
+    ]
+  ],
+  "class_recall": {
+    "0": 0.9032258064516129,
+    "1": 0.9212598425196851,
+    "2": 0.9285714285714286,
+    "3": 0.9568965517241379
+  },
+  "predicted_class_distribution": {
+    "0": 118,
+    "1": 119,
+    "2": 134,
+    "3": 122
+  },
+  "majority_class_accuracy": 0.25760649087221094,
+  "generalization_gap": 0.05347409343317311,
+  "epoch_count": null,
+  "best_epoch": null,
+  "peak_gpu_memory_mb": null,
+  "early_stopped": null,
+  "stopped_reason": null,
+  "epoch_seconds": null,
+  "prediction_time_seconds": 0.005902059376239777,
+  "feature_count": 60768,
+  "model_size_bytes": 4128564,
+  "decision_rule": {
+    "threshold": null,
+    "applied": false,
+    "objective": "macro_f1",
+    "reason": "estimator exposes no binary probabilities",
+    "baseline_value": null,
+    "tuned_value": null,
+    "validation_samples": 493
+  },
+  "val_predictions_path": null,
+  "selection_test": null,
+  "cv_scores": null,
+  "cv_mean": null,
+  "cv_std": null,
+  "cv_folds": null,
+  "cv_skipped_reason": null,
+  "cv_grouping": null,
+  "cv_grouped": null,
+  "cv_grouped_skipped_reason": null,
+  "duplicate_rows": null,
+  "diagnosis": [
+    "no_obvious_metric_warning"
+  ],
+  "error_type": null,
+  "raw_error_type": null,
+  "error_message": null,
+  "traceback": null,
+  "peak_memory_mb": 669.8515625,
+  "worker_exit_code": 0
+}

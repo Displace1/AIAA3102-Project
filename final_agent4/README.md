@@ -313,6 +313,32 @@ python .\main.py `
 
 最终推理不需要任务配置、标签、API Key 或 LLM。必须先完成最终测试评估并生成 `final/` 目录。
 
+### 冻结的正式任务模型（`predict_packages/`）
+
+仓库不保存完整运行目录（一次运行约 400 MB），但两个正式任务的最终模型与测试集预测已单独导出到 `predict_packages/task1` 与 `predict_packages/task2`。每个目录本身就是一个可被 `--predict-run` 直接读取的最小运行目录：
+
+```text
+predict_packages/task1/
+├── solution_lock.json      三个闸门字段：已锁定 / 测试已评估 / 未用测试选模
+├── run_manifest.json       运行环境与配置指纹
+└── final/
+    ├── final_model.joblib
+    ├── final_solution.json
+    ├── artifact_hashes.json
+    ├── test_metrics.json
+    ├── test_predictions.csv
+    └── test_predictions.npy
+```
+
+因此不必重跑 Agent 就能复现预测：
+
+```bash
+python main.py --predict-run predict_packages/task1 \
+  --input-data <C_test.npy> --prediction-output-dir out_task1
+```
+
+两个包都在集群上验证过：对各自测试集重跑 `--predict-run`，输出与 `final/test_predictions.npy` 逐元素完全一致（Task 1 共 2537 行，Task 2 共 3232 行），模型 SHA-256 与 `artifact_hashes.json` 一致。Task 2 的文本对模型需要 `BAAI/bge-large-en-v1.5`；把 `HF_HOME` 指向本地缓存并设 `HF_HUB_OFFLINE=1` 可避免联网。
+
 ### 表格 NPY
 
 ```powershell

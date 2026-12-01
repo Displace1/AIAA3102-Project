@@ -1,0 +1,36 @@
+{
+  "test_accuracy": 0.9996488846234873,
+  "balanced_accuracy": 0.9256287790592665,
+  "precision_macro": 0.9700203092009358,
+  "recall_macro": 0.9256287790592665,
+  "f1_macro": 0.9467205866983675,
+  "test_roc_auc": 0.9541378025386278,
+  "test_pr_ap": 0.8662161879142544,
+  "test_accuracy_ci": {
+    "method": "wilson_score",
+    "confidence": 0.95,
+    "samples": 42721,
+    "correct": 42706,
+    "accuracy": 0.9996488846234873,
+    "ci_low": 0.9994207216228217,
+    "ci_high": 0.9997871991636531,
+    "half_width_pp": 0.01832387704157057
+  },
+  "test_log_loss": 0.00604607305506046,
+  "confusion_matrix": [
+    [
+      42643,
+      4
+    ],
+    [
+      11,
+      63
+    ]
+  ],
+  "class_recall": {
+    "0": 0.9999062067671818,
+    "1": 0.8513513513513513
+  },
+  "prediction_time_seconds": 3.202855970710516,
+  "test_samples": 42721
+}

@@ -1,0 +1,15 @@
+{
+  "experiment_id": "exp_002",
+  "adapter_name": "tabular_extra_trees",
+  "hyperparameters": {
+    "n_estimators": 400,
+    "max_features": "sqrt",
+    "min_samples_leaf": 2,
+    "class_weight": null,
+    "numeric_preprocessing": "none",
+    "categorical_preprocessing": "onehot",
+    "ordinal_preprocessing": "ordinal"
+  },
+  "reason": "Test nonlinear interactions among categorical features with randomized trees.",
+  "plan_source": "deterministic"
+}

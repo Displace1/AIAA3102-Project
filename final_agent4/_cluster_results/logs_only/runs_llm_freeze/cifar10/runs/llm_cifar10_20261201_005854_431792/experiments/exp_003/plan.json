@@ -1,0 +1,17 @@
+{
+  "experiment_id": "exp_003",
+  "adapter_name": "image_resnet18",
+  "hyperparameters": {
+    "image_size": 32,
+    "batch_size": 32,
+    "learning_rate": 0.0002,
+    "epochs": 30,
+    "data_augmentation": true,
+    "early_stopping_patience": 8,
+    "weight_decay": 0.0001,
+    "pretrained": true,
+    "freeze_backbone_epochs": 0
+  },
+  "reason": "Validation accuracy was still improving at the end of exp_002 (best epoch 11 of 12, no early stopping), so the train-validation gap is consistent with underfitting rather than overfitting. Extend training and fine-tune the full pretrained backbone from the start to increase capacity and let the model continue improving.",
+  "plan_source": "llm_planner"
+}

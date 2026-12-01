@@ -1,0 +1,32 @@
+{
+  "task_name": "llm_credit_card",
+  "run_type": "development_run",
+  "modality": "tabular",
+  "planner_mode": "llm",
+  "selected_experiment": "exp_008",
+  "selected_model": "one_hot_extra_trees",
+  "selection_metric": "macro_f1",
+  "validation_metric_value": 0.9306637356454499,
+  "majority_baseline": {
+    "checked": true,
+    "validation_accuracy": 0.9995786615481848,
+    "majority_class_accuracy": 0.9982678308092039,
+    "margin_pp": 0.13108307389808616,
+    "below_baseline": false
+  },
+  "validation_accuracy": 0.9995786615481848,
+  "validation_macro_f1": 0.9306637356454499,
+  "validation_balanced_accuracy": 0.8783783783783784,
+  "validation_roc_auc": 0.9536663014222982,
+  "validation_log_loss": 0.0065685677695593745,
+  "completed_experiments": 11,
+  "stop_reason": "planner_requested_stop",
+  "llm_cost_rmb": "0.22649900",
+  "remaining_budget_rmb": "19.77350100",
+  "run_directory": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/credit_card/runs/llm_credit_card_20261201_005854_434389",
+  "test_evaluated": false,
+  "warnings": [
+    "class_recall_imbalance",
+    "near_majority_baseline"
+  ]
+}

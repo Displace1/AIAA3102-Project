@@ -1,0 +1,27 @@
+{
+  "run_type": "development_run",
+  "reason": "planner_requested_stop",
+  "stop_detail": {
+    "consecutive_without_improvement": 2,
+    "family_changes_seen": 8
+  },
+  "adapter_families_seen": [
+    "one_hot",
+    "extra",
+    "hist_gradient",
+    "extra",
+    "random",
+    "random",
+    "hist_gradient",
+    "extra",
+    "random",
+    "extra",
+    "extra"
+  ],
+  "completed_experiments": 11,
+  "successful_experiments": 11,
+  "failed_experiments": 0,
+  "elapsed_seconds": 1663.3274457715452,
+  "llm_cost_rmb": "0.22649900",
+  "remaining_budget_rmb": "19.77350100"
+}

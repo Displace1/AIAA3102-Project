@@ -1,0 +1,17 @@
+{
+  "experiment_id": "exp_006",
+  "adapter_name": "tabular_hist_gradient_boosting",
+  "hyperparameters": {
+    "learning_rate": 0.025,
+    "max_leaf_nodes": 95,
+    "min_samples_leaf": 8,
+    "l2_regularization": 1.0,
+    "max_iter": 1200,
+    "early_stopping": true,
+    "validation_fraction": 0.1,
+    "n_iter_no_change": 30,
+    "class_weight": null
+  },
+  "reason": "Validation accuracy is still climbing with more data, so capacity remains the binding constraint, but the largest boosted-tree configuration (exp_005) overshot and lost accuracy versus exp_004. Interpolate between the best configuration and the overshooting one with a modest capacity increase and slightly lower learning rate, retaining early stopping.",
+  "plan_source": "llm_planner"
+}

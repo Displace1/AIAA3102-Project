@@ -1,0 +1,30 @@
+{
+  "run_type": "development_run",
+  "reason": "no_validation_improvement",
+  "stop_detail": {
+    "consecutive_without_improvement": 3,
+    "patience": 3,
+    "minimum_improvement": 0.001,
+    "family_changes_seen": 2,
+    "family_aware": true
+  },
+  "adapter_families_seen": [
+    "word_tfidf",
+    "char_tfidf",
+    "embedding",
+    "embedding",
+    "embedding",
+    "embedding",
+    "embedding",
+    "embedding",
+    "embedding",
+    "embedding",
+    "embedding"
+  ],
+  "completed_experiments": 11,
+  "successful_experiments": 11,
+  "failed_experiments": 0,
+  "elapsed_seconds": 2162.0740187577903,
+  "llm_cost_rmb": "0.16609300",
+  "remaining_budget_rmb": "19.83390700"
+}

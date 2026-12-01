@@ -1,0 +1,89 @@
+{
+  "entries": {
+    "{\"adapter_name\": \"image_resnet18\", \"batch_size\": 32, \"image_size\": 128, \"os_family\": \"linux\", \"torch_threads\": 8, \"train_samples\": 5000, \"training_device\": \"cpu\", \"validation_samples\": 1000}": {
+      "adapter_name": "image_resnet18",
+      "batch_size": 32,
+      "epochs_completed": 43,
+      "experiment_id": "exp_006",
+      "image_size": 128,
+      "key": "{\"adapter_name\": \"image_resnet18\", \"batch_size\": 32, \"image_size\": 128, \"os_family\": \"linux\", \"torch_threads\": 8, \"train_samples\": 5000, \"training_device\": \"cpu\", \"validation_samples\": 1000}",
+      "max_epoch_seconds": 83.3296,
+      "mean_epoch_seconds": 53.0064,
+      "measured_at": "2026-11-30T18:24:15.405077+00:00",
+      "stopped_reason": "early_stopping",
+      "train_samples": 5000,
+      "validation_samples": 1000
+    },
+    "{\"adapter_name\": \"image_resnet18\", \"batch_size\": 32, \"image_size\": 160, \"os_family\": \"linux\", \"torch_threads\": 8, \"train_samples\": 5000, \"training_device\": \"cpu\", \"validation_samples\": 1000}": {
+      "adapter_name": "image_resnet18",
+      "batch_size": 32,
+      "epochs_completed": 34,
+      "experiment_id": "exp_007",
+      "image_size": 160,
+      "key": "{\"adapter_name\": \"image_resnet18\", \"batch_size\": 32, \"image_size\": 160, \"os_family\": \"linux\", \"torch_threads\": 8, \"train_samples\": 5000, \"training_device\": \"cpu\", \"validation_samples\": 1000}",
+      "max_epoch_seconds": 102.6975,
+      "mean_epoch_seconds": 75.206,
+      "measured_at": "2026-11-30T19:07:29.999384+00:00",
+      "stopped_reason": "early_stopping",
+      "train_samples": 5000,
+      "validation_samples": 1000
+    },
+    "{\"adapter_name\": \"image_resnet18\", \"batch_size\": 32, \"image_size\": 32, \"os_family\": \"linux\", \"torch_threads\": 8, \"train_samples\": 5000, \"training_device\": \"cpu\", \"validation_samples\": 1000}": {
+      "adapter_name": "image_resnet18",
+      "batch_size": 32,
+      "epochs_completed": 30,
+      "experiment_id": "exp_003",
+      "image_size": 32,
+      "key": "{\"adapter_name\": \"image_resnet18\", \"batch_size\": 32, \"image_size\": 32, \"os_family\": \"linux\", \"torch_threads\": 8, \"train_samples\": 5000, \"training_device\": \"cpu\", \"validation_samples\": 1000}",
+      "max_epoch_seconds": 39.5211,
+      "mean_epoch_seconds": 13.3951,
+      "measured_at": "2026-11-30T17:11:11.578856+00:00",
+      "stopped_reason": "completed",
+      "train_samples": 5000,
+      "validation_samples": 1000
+    },
+    "{\"adapter_name\": \"image_resnet18\", \"batch_size\": 32, \"image_size\": 64, \"os_family\": \"linux\", \"torch_threads\": 8, \"train_samples\": 5000, \"training_device\": \"cpu\", \"validation_samples\": 1000}": {
+      "adapter_name": "image_resnet18",
+      "batch_size": 32,
+      "epochs_completed": 45,
+      "experiment_id": "exp_004",
+      "image_size": 64,
+      "key": "{\"adapter_name\": \"image_resnet18\", \"batch_size\": 32, \"image_size\": 64, \"os_family\": \"linux\", \"torch_threads\": 8, \"train_samples\": 5000, \"training_device\": \"cpu\", \"validation_samples\": 1000}",
+      "max_epoch_seconds": 50.0754,
+      "mean_epoch_seconds": 21.0773,
+      "measured_at": "2026-11-30T17:27:34.995234+00:00",
+      "stopped_reason": "early_stopping",
+      "train_samples": 5000,
+      "validation_samples": 1000
+    },
+    "{\"adapter_name\": \"image_resnet18\", \"batch_size\": 32, \"image_size\": 96, \"os_family\": \"linux\", \"torch_threads\": 8, \"train_samples\": 5000, \"training_device\": \"cpu\", \"validation_samples\": 1000}": {
+      "adapter_name": "image_resnet18",
+      "batch_size": 32,
+      "epochs_completed": 30,
+      "experiment_id": "exp_005",
+      "image_size": 96,
+      "key": "{\"adapter_name\": \"image_resnet18\", \"batch_size\": 32, \"image_size\": 96, \"os_family\": \"linux\", \"torch_threads\": 8, \"train_samples\": 5000, \"training_device\": \"cpu\", \"validation_samples\": 1000}",
+      "max_epoch_seconds": 62.7519,
+      "mean_epoch_seconds": 35.4835,
+      "measured_at": "2026-11-30T17:45:47.035997+00:00",
+      "stopped_reason": "early_stopping",
+      "train_samples": 5000,
+      "validation_samples": 1000
+    },
+    "{\"adapter_name\": \"image_small_cnn\", \"batch_size\": 32, \"image_size\": 32, \"os_family\": \"linux\", \"torch_threads\": 8, \"train_samples\": 5000, \"training_device\": \"cpu\", \"validation_samples\": 1000}": {
+      "adapter_name": "image_small_cnn",
+      "batch_size": 32,
+      "epochs_completed": 13,
+      "experiment_id": "exp_001",
+      "image_size": 32,
+      "key": "{\"adapter_name\": \"image_small_cnn\", \"batch_size\": 32, \"image_size\": 32, \"os_family\": \"linux\", \"torch_threads\": 8, \"train_samples\": 5000, \"training_device\": \"cpu\", \"validation_samples\": 1000}",
+      "max_epoch_seconds": 35.7065,
+      "mean_epoch_seconds": 8.795,
+      "measured_at": "2026-11-30T17:00:58.987732+00:00",
+      "stopped_reason": "early_stopping",
+      "train_samples": 5000,
+      "validation_samples": 1000
+    }
+  },
+  "schema_version": 1
+}

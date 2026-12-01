@@ -1,0 +1,15 @@
+{
+  "experiment_id": "exp_009",
+  "adapter_name": "text_char_tfidf_svm",
+  "hyperparameters": {
+    "ngram_min": 3,
+    "ngram_max": 5,
+    "min_df": 2,
+    "max_features": 80000,
+    "sublinear_tf": true,
+    "C": 1.0,
+    "max_iter": 5000
+  },
+  "reason": "The tracked metric is macro F1 and the best run remains the frozen mpnet encoder alone (exp_006, macro F1 0.855, val acc 0.875, rare-class recall 0.571); every attempt to stack a lexical block onto an encoder lowered macro F1 (0.836 word on bge, 0.823 char on bge, 0.839 word on mpnet, 0.832 char on mpnet) by collapsing minority-class recall, so further stacking or re-tuning of those blocks is not the lever, and validation accuracy has flattened (0.894 -> 0.875 -> 0.875) while the train-validation gap stays small (~0.04), so capacity is not the binding constraint either. The data-volume probe is flat (+0.91pp per doubling, inside ~1.5pp noise), so more rows of the same kind will not help. The one adapter in the allow-list that has never been run is the max-margin linear SVM on character n-grams: a hinge-loss decision rule places its boundary differently from the logistic models that have dominated so far and is often less biased toward the majority classes on a 65-sample rare class, which is exactly where macro F1 is being lost. The feature configuration is held identical to the completed character run (3-5 char_wb grams, min_df 2, 80k features, sublinear tf) so the classifier swap is attributable on its own rather than confounded with a representation change, and the run is cheap in both time and budget.",
+  "plan_source": "llm_planner"
+}

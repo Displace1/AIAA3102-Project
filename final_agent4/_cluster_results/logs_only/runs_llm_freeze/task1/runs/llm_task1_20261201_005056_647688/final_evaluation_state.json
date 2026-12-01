@@ -1,0 +1,11 @@
+{
+  "status": "completed",
+  "selected_experiment": "exp_004",
+  "adapter_name": "tabular_hist_gradient_boosting",
+  "artifact_sha256": "60c5df0f09894e9a76f8ad383c7f4a1247ecc7fbb181d40a7a540bbd34ef08ed",
+  "started_at": "2026-12-01T00:55:21.920914+08:00",
+  "completed_at": "2026-12-01T00:55:22.330218+08:00",
+  "test_results_used_for_selection": false,
+  "refit_on_full_data": false,
+  "refit_artifact_sha256": null
+}

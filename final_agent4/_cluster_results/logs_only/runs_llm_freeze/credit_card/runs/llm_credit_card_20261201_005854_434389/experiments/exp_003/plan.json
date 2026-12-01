@@ -1,0 +1,17 @@
+{
+  "experiment_id": "exp_003",
+  "adapter_name": "tabular_hist_gradient_boosting",
+  "hyperparameters": {
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20,
+    "l2_regularization": 1.0,
+    "max_iter": 500,
+    "early_stopping": true,
+    "validation_fraction": 0.1,
+    "n_iter_no_change": 20,
+    "class_weight": "balanced"
+  },
+  "reason": "The task is severely class-imbalanced and scored by macro F1; the best completed model still misses ~27% of the minority class. Data volume is flat, so the promising lever is a different representation plus imbalance handling. Histogram gradient boosting is a strong tabular learner not yet tried, and balanced class weights should directly improve minority recall and macro F1.",
+  "plan_source": "llm_planner"
+}

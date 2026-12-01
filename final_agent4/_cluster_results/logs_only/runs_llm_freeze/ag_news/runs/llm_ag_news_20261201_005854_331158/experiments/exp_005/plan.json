@@ -1,0 +1,15 @@
+{
+  "experiment_id": "exp_005",
+  "adapter_name": "text_embedding_logistic",
+  "hyperparameters": {
+    "C": 0.5,
+    "max_iter": 2000,
+    "concat_tfidf": true,
+    "tfidf_max_features": 50000,
+    "concat_char_tfidf": false,
+    "embedding_model": "sentence-transformers/all-mpnet-base-v2",
+    "embedding_cache_dir": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/ag_news/runs/llm_ag_news_20261201_005854_331158/embedding_cache"
+  },
+  "reason": "Validation accuracy is still rising across completed runs (0.9088 encoder-only -> 0.9260 encoder+char), so the model is capacity-limited, not overfitting; the right move is to add complementary information rather than shrink or re-tune. The encoder+char-lexical combination is the best so far, and the word n-gram block is an independent lexical view (exact word identity, which pooled sentence vectors lose) that has not yet been combined with the encoder; standalone word TF-IDF was near-tied with char TF-IDF (0.9169 vs 0.9177), so it carries signal the char block does not. The data-volume probe is flat (+0.13pp per doubling), so more rows or further n-gram/C nudges inside a single bag-of-ngrams representation are unlikely to help, whereas a new feature combination is the promising lever. Embeddings are inherited from the existing cache, so this stays cheap within the remaining budget; C is kept at 0.5 to regularise the widened sparse-plus-dense matrix.",
+  "plan_source": "llm_planner"
+}

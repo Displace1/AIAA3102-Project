@@ -1,0 +1,111 @@
+{
+  "run_type": "development_run",
+  "selected_experiment": "exp_008",
+  "selected_model": "text_pretrained_embedding_logistic",
+  "selection_metric": "macro_f1",
+  "validation_metric_value": 0.929404981689822,
+  "validation_accuracy": 0.9290060851926978,
+  "validation_macro_f1": 0.929404981689822,
+  "validation_balanced_accuracy": 0.929317867872189,
+  "validation_roc_auc": 0.9935916556488278,
+  "validation_log_loss": 0.26786686302001417,
+  "decision_rule": {
+    "threshold": null,
+    "applied": false,
+    "objective": "macro_f1",
+    "reason": "estimator exposes no binary probabilities",
+    "baseline_value": null,
+    "tuned_value": null,
+    "validation_samples": 493
+  },
+  "selection_test": {
+    "method": "mcnemar_exact",
+    "alpha": 0.05,
+    "n_rows": 493,
+    "selected": "exp_008",
+    "selected_value": 0.929404981689822,
+    "significant_over": [
+      {
+        "challenger": "exp_001",
+        "p_value": 0.00019512558355927467,
+        "value_delta": 0.043847404908402554
+      },
+      {
+        "challenger": "exp_002",
+        "p_value": 0.0059881205670535564,
+        "value_delta": 0.03377479510468251
+      }
+    ],
+    "tied_with": [
+      {
+        "challenger": "exp_003",
+        "p_value": 0.07551869750022888,
+        "value_delta": 0.02042413325288628
+      },
+      {
+        "challenger": "exp_004",
+        "p_value": 0.15158963203430176,
+        "value_delta": 0.016361760065716546
+      },
+      {
+        "challenger": "exp_005",
+        "p_value": 0.06391465663909912,
+        "value_delta": 0.02042553907764688
+      },
+      {
+        "challenger": "exp_006",
+        "p_value": 0.4048728942871094,
+        "value_delta": 0.010273045548074622
+      },
+      {
+        "challenger": "exp_007",
+        "p_value": 0.6875,
+        "value_delta": 0.0037994713302358374
+      },
+      {
+        "challenger": "exp_009",
+        "p_value": 1.0,
+        "value_delta": 0.002001867652431155
+      },
+      {
+        "challenger": "exp_010",
+        "p_value": 1.0,
+        "value_delta": 0.0019239453229951131
+      },
+      {
+        "challenger": "exp_011",
+        "p_value": 1.0,
+        "value_delta": 0.0
+      }
+    ],
+    "skipped_reason": null,
+    "verdict": "selected_but_tied"
+  },
+  "artifact_path": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/20news_4class/runs/llm_20news_4class_20261201_005851_212901/experiments/exp_008/model.joblib",
+  "selected_automatically": true,
+  "test_used_for_selection": false,
+  "selection_rule": "Highest validation macro_f1; shorter training time breaks exact ties.",
+  "stop_reason": "no_validation_improvement",
+  "total_experiments": 11,
+  "llm_cost_rmb": "0.16609300",
+  "warnings": [],
+  "majority_baseline": {
+    "checked": true,
+    "validation_accuracy": 0.9290060851926978,
+    "majority_class_accuracy": 0.25760649087221094,
+    "margin_pp": 67.13995943204868,
+    "below_baseline": false
+  },
+  "solution_locked": true,
+  "locked_at": "2026-12-01T01:34:53.296715+08:00",
+  "test_evaluation_completed": true,
+  "test_accuracy": 0.9249492900608519,
+  "final_evaluation_path": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/20news_4class/runs/llm_20news_4class_20261201_005851_212901/final_evaluation.json",
+  "final_model_path": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/20news_4class/runs/llm_20news_4class_20261201_005851_212901/final/final_model.joblib",
+  "test_predictions_path": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/20news_4class/runs/llm_20news_4class_20261201_005851_212901/final/test_predictions.csv",
+  "final_fit": {
+    "refit_on_full_data": false,
+    "predictions_produced_by": "locked_artifact",
+    "refit_artifact_path": null
+  }
+}

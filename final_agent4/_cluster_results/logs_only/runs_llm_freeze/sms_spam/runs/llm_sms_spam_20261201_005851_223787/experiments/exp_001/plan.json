@@ -1,0 +1,16 @@
+{
+  "experiment_id": "exp_001",
+  "adapter_name": "text_word_tfidf_logistic",
+  "hyperparameters": {
+    "ngram_min": 1,
+    "ngram_max": 2,
+    "min_df": 2,
+    "max_df": 0.98,
+    "max_features": 50000,
+    "sublinear_tf": true,
+    "C": 1.0,
+    "max_iter": 2000
+  },
+  "reason": "Establish a word-level TF-IDF text baseline.",
+  "plan_source": "deterministic"
+}

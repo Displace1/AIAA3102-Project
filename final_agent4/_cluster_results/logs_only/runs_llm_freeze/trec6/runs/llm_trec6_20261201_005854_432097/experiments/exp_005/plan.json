@@ -1,0 +1,15 @@
+{
+  "experiment_id": "exp_005",
+  "adapter_name": "text_embedding_logistic",
+  "hyperparameters": {
+    "C": 0.3,
+    "max_iter": 2000,
+    "concat_tfidf": false,
+    "concat_char_tfidf": true,
+    "char_tfidf_max_features": 30000,
+    "embedding_model": "BAAI/bge-large-en-v1.5",
+    "embedding_cache_dir": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/trec6/runs/llm_trec6_20261201_005854_432097/embedding_cache"
+  },
+  "reason": "Validation accuracy has risen monotonically across the completed runs (0.847 -> 0.802 -> 0.863 -> 0.890) with a small train-validation gap (0.045), so capacity is not the binding constraint and shrinking the model would lose accuracy; the data-volume probe is flat (+0.91pp per doubling, inside ~1.5pp noise), so more rows of the same kind will not help and the productive lever is enriching the representation. The word n-gram block (exp_004) raised raw accuracy but LOWERED the tracked metric (macro F1 0.845 -> 0.836) because minority-class recall collapsed (0.571 -> 0.357), i.e. exact word identity did not help the rare class. The character block is an independent representation, not a variant of the word block: it encodes surface form (digit width, punctuation, case patterns, suffixes, hyphenation) that neither a pooled sentence vector nor word tokens preserve, and short texts (avg 10 words) with a tiny rare class are exactly where such surface cues can separate near-identical strings. Because this widens the matrix from ~1k dense columns to thousands of sparse ones, C is lowered from 1.0 to 0.3 in the same coordinated step, as sparse lexical blocks need stronger regularisation than dense encoder features. The word block is switched off so this lexical addition stays attributable, and the encoder cache from exp_003/exp_004 is reused to avoid paying the one-off encoding cost again.",
+  "plan_source": "llm_planner"
+}

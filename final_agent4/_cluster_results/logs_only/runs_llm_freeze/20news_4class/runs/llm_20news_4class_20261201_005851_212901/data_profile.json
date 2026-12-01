@@ -1,0 +1,52 @@
+{
+  "modality": "text",
+  "task_type": "multiclass_classification",
+  "data_format": "csv_split",
+  "train_samples": 2302,
+  "validation_samples": 493,
+  "feature_columns": [
+    "text"
+  ],
+  "target_column": "label",
+  "text_length_summary": {
+    "text": {
+      "minimum_words": 0,
+      "average_words": 186.44483058210253,
+      "maximum_words": 11251,
+      "empty_count": 56
+    }
+  },
+  "class_distribution": {
+    "0": 579,
+    "1": 595,
+    "2": 587,
+    "3": 541
+  },
+  "metric": "macro_f1",
+  "minority_rate": 0.23501303214596003,
+  "majority_class_accuracy": 0.2584708948740226,
+  "modality_detection": "explicit_columns",
+  "learning_signal": {
+    "available": true,
+    "signal": "flat",
+    "guidance": "the two data points are within noise of each other, so more rows of the same kind are unlikely to help; a different representation is the more promising lever",
+    "comparison": "50% vs 100% of training rows",
+    "low_fraction": 0.5,
+    "high_fraction": 1.0,
+    "low_rows": 1152,
+    "high_rows": 2302,
+    "low_accuracy": 0.9188640973630832,
+    "high_accuracy": 0.9188640973630832,
+    "delta_pp": 0.0,
+    "pp_per_doubling": 0.0,
+    "threshold_pp": 1.0,
+    "quarter_accuracy": 0.9046653144016227,
+    "quarter_to_half_pp": 1.4198782961460488,
+    "probe_seconds": 5.86,
+    "note": "Three points, not a fitted curve. The verdict uses the 50%-vs-100% pair because that is the interval where this project's text curve actually moves; a 25%-vs-50% comparison reported 'flat' for a demonstrably data-limited task. Treat as weak evidence regardless.",
+    "probe_representation": "frozen_embedding"
+  },
+  "execution_context": {
+    "measured_throughput": {}
+  }
+}

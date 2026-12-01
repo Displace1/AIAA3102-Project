@@ -1,0 +1,25 @@
+{
+  "task_name": "llm_ag_news",
+  "status": "completed",
+  "completed_experiment_ids": [
+    "exp_001",
+    "exp_002",
+    "exp_003",
+    "exp_004",
+    "exp_005",
+    "exp_006",
+    "exp_007",
+    "exp_008",
+    "exp_009",
+    "exp_010",
+    "exp_011",
+    "exp_012"
+  ],
+  "in_progress_experiment_id": null,
+  "next_experiment_number": 13,
+  "accumulated_runtime_seconds": 4689.698136724532,
+  "resume_count": 0,
+  "stop_reason": "maximum_experiments_reached",
+  "schema_version": 1,
+  "updated_at": "2026-12-01T02:17:04.025070+08:00"
+}

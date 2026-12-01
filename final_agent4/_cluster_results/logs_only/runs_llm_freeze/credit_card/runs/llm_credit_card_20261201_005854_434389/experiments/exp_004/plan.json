@@ -1,0 +1,15 @@
+{
+  "experiment_id": "exp_004",
+  "adapter_name": "tabular_extra_trees",
+  "hyperparameters": {
+    "n_estimators": 600,
+    "max_features": "sqrt",
+    "min_samples_leaf": 1,
+    "class_weight": "balanced",
+    "numeric_preprocessing": "none",
+    "categorical_preprocessing": "onehot",
+    "ordinal_preprocessing": "ordinal"
+  },
+  "reason": "Best completed model is ExtraTrees (macro F1 0.922) but it misses ~27% of the minority class, and the data-volume probe is flat, so more rows will not help. The promising lever is the same strong nonlinear representation with balanced class weighting plus finer leaves and more trees, which should raise minority recall and macro F1 without repeating any completed configuration.",
+  "plan_source": "llm_planner"
+}

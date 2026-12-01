@@ -1,0 +1,15 @@
+{
+  "experiment_id": "exp_010",
+  "adapter_name": "text_embedding_logistic",
+  "hyperparameters": {
+    "C": 1.0,
+    "max_iter": 2000,
+    "embedding_model": "sentence-transformers/all-mpnet-base-v2",
+    "pair_form": "diff",
+    "concat_tfidf": false,
+    "concat_char_tfidf": false,
+    "embedding_cache_dir": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/trec6/runs/llm_trec6_20261201_005854_432097/embedding_cache"
+  },
+  "reason": "The tracked metric is macro F1 and the best run remains the frozen mpnet encoder alone (exp_006, macro F1 0.855, val acc 0.875, rare-class recall 0.571); every lexical stacking attempt lowered macro F1 by collapsing minority-class recall, and the char-SVM classifier swap also lost ground, so neither more lexical blocks nor a different linear loss is the lever. Validation accuracy has flattened (0.894 -> 0.875 -> 0.875) with a small train-validation gap (~0.04), so capacity is not the binding constraint, and the data-volume probe is flat (+0.91pp per doubling, inside ~1.5pp noise), so more rows of the same kind will not help. The one untested feature-construction lever in the allow-list is the pair_form setting: every embedding run so far used 'a_and_diff', and 'diff' builds the feature vector from the difference form instead, a genuinely different representation of the same encoder rather than a hyper-parameter nudge of it. Short texts (avg 10 words) with a 65-sample rare class are exactly where a difference-oriented encoding can sharpen separation between near-identical strings that a concatenated form blurs. C stays at 1.0 because the dense encoder features are few (~768 columns) and do not need the stronger regularisation sparse lexical blocks require; both lexical blocks stay off so the representation change is attributable on its own, and the mpnet cache from exp_006/exp_007/exp_008 is reused to avoid re-paying the encoding cost.",
+  "plan_source": "llm_planner"
+}

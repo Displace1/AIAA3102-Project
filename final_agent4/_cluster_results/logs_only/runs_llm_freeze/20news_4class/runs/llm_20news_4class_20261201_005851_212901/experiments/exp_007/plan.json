@@ -1,0 +1,17 @@
+{
+  "experiment_id": "exp_007",
+  "adapter_name": "text_embedding_logistic",
+  "hyperparameters": {
+    "C": 0.2,
+    "max_iter": 2000,
+    "embedding_model": "sentence-transformers/all-mpnet-base-v2",
+    "embedding_cache_dir": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/20news_4class/runs/llm_20news_4class_20261201_005851_212901/embedding_cache",
+    "concat_tfidf": true,
+    "tfidf_max_features": 30000,
+    "concat_char_tfidf": true,
+    "char_tfidf_max_features": 30000,
+    "pair_form": "a_and_diff"
+  },
+  "reason": "Validation accuracy has risen at every representation step (0.8856 word TF-IDF, 0.8956 char TF-IDF, 0.9090 frozen embeddings, 0.9130 embeddings+char, 0.9090 embeddings+word, 0.9191 embeddings+both) while train-validation gaps stay small (0.033-0.040), so capacity/representation remains the binding constraint rather than overfitting. The data-volume probe is flat (0.00pp per doubling), so more rows of the same kind are not the lever. The best completed run combines both independent lexical blocks with the larger 1024-dimensional encoder; the one genuinely untested feature representation is the alternate pretrained encoder, which produces different 768-dimensional semantic vectors. Testing it with the same lexical blocks and C=0.2 isolates the encoder change and checks whether the gain is specific to one encoder or robust across semantic representations. Encoder vectors for the new model will be cached for any follow-up.",
+  "plan_source": "llm_planner"
+}

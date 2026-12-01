@@ -1,0 +1,15 @@
+{
+  "experiment_id": "exp_012",
+  "adapter_name": "text_char_tfidf_logistic",
+  "hyperparameters": {
+    "ngram_min": 2,
+    "ngram_max": 4,
+    "min_df": 2,
+    "max_features": 200000,
+    "sublinear_tf": true,
+    "C": 1.0,
+    "max_iter": 3000
+  },
+  "reason": "The dense-plus-lexical union has now plateaued (0.9295, 0.9295, 0.9285 across the last three runs) while its train-validation gap stays small (~0.02), and the data-volume probe is flat (+0.13pp per doubling), so neither more rows nor further widening of the word block (200k already gave no gain) is the lever. The larger 1024-d encoder is not viable at ~89k rows (it would silently fall back to the default and reproduce a completed configuration), and the classifier-family swap already underperformed. The character view was the strongest and best-calibrated standalone representation, yet its n-gram window has only ever been tested at 3-5 with an 80k cap; a 2-4 window describes shorter surface units (suffixes, hyphenation, digit and case patterns) that the 3-5 window and the pooled encoder both miss, and widening the vocabulary to the 200k ceiling lets that finer granularity be retained. This is a representation-granularity change on the strongest sparse view rather than another C/feature nudge on the saturated union, and it is cheap to fit within the remaining budget.",
+  "plan_source": "llm_planner"
+}

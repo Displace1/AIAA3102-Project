@@ -1,0 +1,67 @@
+{
+  "run_type": "development_run",
+  "selected_experiment": "exp_006",
+  "selected_model": "text_pretrained_embedding_logistic",
+  "adapter_name": "text_embedding_logistic",
+  "selected_by": "macro_f1",
+  "validation_accuracy": 0.9868421052631579,
+  "validation_metric_value": 0.9704086984782812,
+  "test_accuracy": 0.9904306220095693,
+  "test_metric_value": 0.9793804262036306,
+  "test_roc_auc": 0.9983598066298343,
+  "test_pr_ap": 0.9915671030829694,
+  "test_accuracy_ci": {
+    "method": "wilson_score",
+    "confidence": 0.95,
+    "samples": 836,
+    "correct": 828,
+    "accuracy": 0.9904306220095693,
+    "ci_low": 0.9812315251943289,
+    "ci_high": 0.9951432314787274,
+    "half_width_pp": 0.6955853142199264
+  },
+  "test_samples": 836,
+  "test_scoring_status": "scored",
+  "test_used_for_selection": false,
+  "decision_rule": {
+    "threshold": 0.29,
+    "applied": true,
+    "objective": "macro_f1",
+    "reason": "macro_f1 improved 0.9704 -> 0.9792 on 836 validation rows",
+    "baseline_value": 0.9704086984782812,
+    "tuned_value": 0.9792233612923269,
+    "validation_samples": 836,
+    "tuned_metrics": {
+      "accuracy": 0.9904306220095693,
+      "macro_f1": 0.9792233612923269,
+      "macro_precision": 0.9829201101928375,
+      "macro_recall": 0.9756067482241515,
+      "balanced_accuracy": 0.9756067482241515
+    },
+    "threshold_applied_at_test_time": 0.29
+  },
+  "refit_on_full_data": false,
+  "refit": null,
+  "model_path": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/sms_spam/runs/llm_sms_spam_20261201_005851_223787/final/final_model.joblib",
+  "model_filename": "final_model.joblib",
+  "predictions_npy_path": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/sms_spam/runs/llm_sms_spam_20261201_005851_223787/final/test_predictions.npy",
+  "predictions_csv_path": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/sms_spam/runs/llm_sms_spam_20261201_005851_223787/final/test_predictions.csv",
+  "metrics_path": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/sms_spam/runs/llm_sms_spam_20261201_005851_223787/final/test_metrics.json",
+  "evaluated_at": "2026-12-01T01:04:20.687452+08:00",
+  "confusion_matrix": [
+    [
+      720,
+      4
+    ],
+    [
+      4,
+      108
+    ]
+  ],
+  "precision_macro": 0.9793804262036306,
+  "recall_macro": 0.9793804262036306,
+  "f1_macro": 0.9793804262036306,
+  "balanced_accuracy": 0.9793804262036306,
+  "class_labels": null,
+  "artifact_hashes_path": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/sms_spam/runs/llm_sms_spam_20261201_005851_223787/final/artifact_hashes.json"
+}

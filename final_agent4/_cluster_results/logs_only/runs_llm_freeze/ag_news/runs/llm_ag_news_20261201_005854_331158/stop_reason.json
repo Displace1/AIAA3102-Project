@@ -1,0 +1,28 @@
+{
+  "run_type": "development_run",
+  "reason": "maximum_experiments_reached",
+  "stop_detail": {
+    "experiments": 12,
+    "limit": 12
+  },
+  "adapter_families_seen": [
+    "word_tfidf",
+    "char_tfidf",
+    "embedding",
+    "embedding",
+    "embedding",
+    "embedding",
+    "char_tfidf",
+    "word_tfidf",
+    "embedding",
+    "embedding",
+    "embedding",
+    "char_tfidf"
+  ],
+  "completed_experiments": 12,
+  "successful_experiments": 12,
+  "failed_experiments": 0,
+  "elapsed_seconds": 4689.30420431681,
+  "llm_cost_rmb": "0.27174600",
+  "remaining_budget_rmb": "19.72825400"
+}

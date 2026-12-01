@@ -1,0 +1,16 @@
+{
+  "experiment_id": "exp_005",
+  "adapter_name": "tabular_random_forest",
+  "hyperparameters": {
+    "n_estimators": 600,
+    "max_depth": 30,
+    "max_features": "sqrt",
+    "min_samples_leaf": 1,
+    "class_weight": "balanced",
+    "numeric_preprocessing": "none",
+    "categorical_preprocessing": "onehot",
+    "ordinal_preprocessing": "ordinal"
+  },
+  "reason": "The best completed model is balanced ExtraTrees (macro F1 0.926) but it still misses about 26% of the minority class, and the data-volume probe is flat, so more rows are unlikely to help. A balanced Random Forest is a distinct nonlinear bagging representation not yet tried; deeper trees plus balanced class weights should improve minority recall and macro F1 without repeating any completed configuration.",
+  "plan_source": "llm_planner"
+}

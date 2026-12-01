@@ -1,0 +1,31 @@
+{
+  "task_name": "llm_ag_news",
+  "run_type": "development_run",
+  "modality": "text",
+  "planner_mode": "llm",
+  "selected_experiment": "exp_009",
+  "selected_model": "text_pretrained_embedding_logistic",
+  "selection_metric": "macro_f1",
+  "validation_metric_value": 0.9293689322416716,
+  "majority_baseline": {
+    "checked": true,
+    "validation_accuracy": 0.9294670846394985,
+    "majority_class_accuracy": 0.25,
+    "margin_pp": 67.94670846394985,
+    "below_baseline": false
+  },
+  "validation_accuracy": 0.9294670846394985,
+  "validation_macro_f1": 0.9293689322416716,
+  "validation_balanced_accuracy": 0.9294670846394985,
+  "validation_roc_auc": 0.9896770537501269,
+  "validation_log_loss": 0.21052127936066697,
+  "completed_experiments": 12,
+  "stop_reason": "maximum_experiments_reached",
+  "llm_cost_rmb": "0.27174600",
+  "remaining_budget_rmb": "19.72825400",
+  "run_directory": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/ag_news/runs/llm_ag_news_20261201_005854_331158",
+  "test_evaluated": false,
+  "warnings": [
+    "high_dimensional_representation"
+  ]
+}

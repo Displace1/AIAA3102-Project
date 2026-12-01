@@ -1,0 +1,62 @@
+{
+  "train_accuracy": 0.9999197451909814,
+  "validation_accuracy": 0.9994148077058121,
+  "balanced_accuracy": 0.8648062440943535,
+  "precision_macro": 0.9573927180064981,
+  "recall_macro": 0.8648062440943535,
+  "f1_macro": 0.9058685114361352,
+  "roc_auc": 0.9303206587833877,
+  "pr_ap": 0.7804604825109693,
+  "log_loss": 0.009688885467394985,
+  "validation_accuracy_ci": {
+    "method": "wilson_score",
+    "confidence": 0.95,
+    "samples": 42721,
+    "correct": 42696,
+    "accuracy": 0.9994148077058121,
+    "ci_low": 0.9991362357803866,
+    "ci_high": 0.9996035732631978,
+    "half_width_pp": 0.023366874140562377
+  },
+  "confusion_matrix": [
+    [
+      42642,
+      5
+    ],
+    [
+      20,
+      54
+    ]
+  ],
+  "class_recall": {
+    "0": 0.9998827584589772,
+    "1": 0.7297297297297297
+  },
+  "predicted_class_distribution": {
+    "0": 42662,
+    "1": 59
+  },
+  "majority_class_accuracy": 0.9982678308092039,
+  "generalization_gap": 0.0005049374851692212,
+  "prediction_time_seconds": 1.0929943285882473,
+  "decision_rule": {
+    "threshold": 0.44,
+    "applied": true,
+    "objective": "macro_f1",
+    "reason": "macro_f1 improved 0.9059 -> 0.9103 on 42721 validation rows",
+    "baseline_value": 0.9058685114361353,
+    "tuned_value": 0.9103070944335854,
+    "validation_samples": 42721,
+    "tuned_metrics": {
+      "accuracy": 0.9994382153975796,
+      "macro_f1": 0.9103070944335854,
+      "macro_precision": 0.9581106475078721,
+      "macro_recall": 0.8715630008511102,
+      "balanced_accuracy": 0.8715630008511102
+    }
+  },
+  "train_samples": 199365,
+  "validation_samples": 42721,
+  "feature_count": 29,
+  "model_size_bytes": 20736323
+}

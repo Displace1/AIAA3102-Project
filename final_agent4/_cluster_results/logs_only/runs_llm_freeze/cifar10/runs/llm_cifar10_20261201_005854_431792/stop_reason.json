@@ -1,0 +1,23 @@
+{
+  "run_type": "development_run",
+  "reason": "maximum_runtime_reached",
+  "stop_detail": {
+    "elapsed_seconds": 7715.6,
+    "limit_seconds": 5400
+  },
+  "adapter_families_seen": [
+    "small_cnn",
+    "resnet18",
+    "resnet18",
+    "resnet18",
+    "resnet18",
+    "resnet18",
+    "resnet18"
+  ],
+  "completed_experiments": 7,
+  "successful_experiments": 7,
+  "failed_experiments": 0,
+  "elapsed_seconds": 7715.576984398067,
+  "llm_cost_rmb": "0.06223800",
+  "remaining_budget_rmb": "19.93776200"
+}

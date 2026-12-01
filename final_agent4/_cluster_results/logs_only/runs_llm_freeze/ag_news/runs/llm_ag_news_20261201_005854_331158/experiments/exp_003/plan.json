@@ -1,0 +1,14 @@
+{
+  "experiment_id": "exp_003",
+  "adapter_name": "text_embedding_logistic",
+  "hyperparameters": {
+    "C": 1.0,
+    "max_iter": 2000,
+    "concat_tfidf": false,
+    "concat_char_tfidf": false,
+    "embedding_model": "sentence-transformers/all-mpnet-base-v2",
+    "embedding_cache_dir": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/ag_news/runs/llm_ag_news_20261201_005854_331158/embedding_cache"
+  },
+  "reason": "Both completed experiments are sparse lexical representations (word and char TF-IDF) and land within 0.1pp of each other at ~0.917 macro F1, and the data-volume probe is flat (+0.13pp per doubling), so more rows or further hyper-parameter nudges inside the same bag-of-ngrams representation are unlikely to move the metric. The most promising lever is a genuinely different feature representation: a fixed pretrained sentence encoder produces dense semantic vectors (768-d) that capture meaning rather than literal token overlap, which is complementary to the lexical views already tried. This first embedding run is kept clean (encoder only, no lexical blocks, C=1.0) so the representation effect is measurable on its own; it also populates the embedding cache so any later lexical-block variant inherits the encoding cost.",
+  "plan_source": "llm_planner"
+}

@@ -1,0 +1,14 @@
+{
+  "experiment_id": "exp_006",
+  "adapter_name": "text_embedding_logistic",
+  "hyperparameters": {
+    "C": 1.0,
+    "max_iter": 2000,
+    "embedding_model": "sentence-transformers/all-mpnet-base-v2",
+    "concat_tfidf": false,
+    "concat_char_tfidf": false,
+    "embedding_cache_dir": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/trec6/runs/llm_trec6_20261201_005854_432097/embedding_cache"
+  },
+  "reason": "The tracked metric is macro F1, and the frozen-encoder run (exp_003, macro F1 0.845) remains the best; both lexical additions lowered macro F1 (0.836 word, 0.823 char) by collapsing minority-class recall, so re-tuning those blocks or their C is not the lever. The data-volume probe is flat (+0.91pp per doubling, inside ~1.5pp noise), so more rows of the same kind will not help and a genuinely different feature representation is the productive step. The alternative pretrained encoder (all-mpnet-base-v2) is an untested representation with a different training objective and vector geometry than the bge-large encoder used so far, giving a complementary error profile that may separate the tiny rare class better. C stays at 1.0 because dense encoder features are few (~1k columns) and do not need the stronger regularisation sparse lexical blocks require; both lexical blocks are left off so the representation swap is attributable on its own.",
+  "plan_source": "llm_planner"
+}

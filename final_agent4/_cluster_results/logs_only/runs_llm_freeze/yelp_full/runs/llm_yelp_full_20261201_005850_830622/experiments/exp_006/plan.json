@@ -1,0 +1,15 @@
+{
+  "experiment_id": "exp_006",
+  "adapter_name": "text_embedding_logistic",
+  "hyperparameters": {
+    "C": 0.3,
+    "max_iter": 2000,
+    "embedding_model": "sentence-transformers/all-mpnet-base-v2",
+    "concat_tfidf": true,
+    "tfidf_max_features": 30000,
+    "concat_char_tfidf": false,
+    "embedding_cache_dir": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/yelp_full/runs/llm_yelp_full_20261201_005850_830622/embedding_cache"
+  },
+  "reason": "Validation accuracy is still improving across the embedding runs (0.6271 -> 0.6345 -> 0.6356) with a small gap (0.116), so capacity/representation is the constraint, not overfitting, and the data-volume probe is flat (-0.02pp per doubling), so more rows will not help. The word n-gram block gave a real gain (+0.74pp) but the character block added essentially nothing (+0.07pp, within noise), so the encoder itself is the main driver and the bge-large + lexical configuration looks saturated. The most promising remaining lever is a genuinely different feature representation: swapping to the other available sentence encoder (all-mpnet-base-v2), which produces a different semantic space rather than another hyper-parameter nudge of the same one. The word block is kept (it helped) and the character block dropped (it did not), with C held at 0.3 to regularise the sparse block; the encoder swap is the isolated representation-level change.",
+  "plan_source": "llm_planner"
+}

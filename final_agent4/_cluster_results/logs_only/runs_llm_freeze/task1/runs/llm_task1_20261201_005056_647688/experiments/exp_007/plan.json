@@ -1,0 +1,17 @@
+{
+  "experiment_id": "exp_007",
+  "adapter_name": "tabular_hist_gradient_boosting",
+  "hyperparameters": {
+    "learning_rate": 0.03,
+    "max_leaf_nodes": 63,
+    "min_samples_leaf": 5,
+    "l2_regularization": 1.0,
+    "max_iter": 1000,
+    "early_stopping": true,
+    "validation_fraction": 0.1,
+    "n_iter_no_change": 30,
+    "class_weight": null
+  },
+  "reason": "Validation accuracy is still climbing with more data, so capacity remains the binding constraint. The best completed configuration used 63 leaves with min_samples_leaf 10; the larger 127-leaf run overshot and lost accuracy. Increase capacity modestly by lowering min_samples_leaf to 5 while keeping the best leaf count and learning rate, retaining early stopping.",
+  "plan_source": "llm_planner"
+}

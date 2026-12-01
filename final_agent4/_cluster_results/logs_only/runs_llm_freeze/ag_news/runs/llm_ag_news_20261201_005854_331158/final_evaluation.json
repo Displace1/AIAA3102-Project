@@ -1,0 +1,76 @@
+{
+  "run_type": "development_run",
+  "selected_experiment": "exp_009",
+  "selected_model": "text_pretrained_embedding_logistic",
+  "adapter_name": "text_embedding_logistic",
+  "selected_by": "macro_f1",
+  "validation_accuracy": 0.9294670846394985,
+  "validation_metric_value": 0.9293689322416716,
+  "test_accuracy": 0.9308777429467084,
+  "test_metric_value": 0.9307953574771888,
+  "test_roc_auc": 0.9902054450751889,
+  "test_pr_ap": 0.9735685731855994,
+  "test_accuracy_ci": {
+    "method": "wilson_score",
+    "confidence": 0.95,
+    "samples": 19140,
+    "correct": 17817,
+    "accuracy": 0.9308777429467084,
+    "ci_low": 0.9271969801938985,
+    "ci_high": 0.9343855833411877,
+    "half_width_pp": 0.3594301573644598
+  },
+  "test_samples": 19140,
+  "test_scoring_status": "scored",
+  "test_used_for_selection": false,
+  "decision_rule": {
+    "threshold": null,
+    "applied": false,
+    "objective": "macro_f1",
+    "reason": "estimator exposes no binary probabilities",
+    "baseline_value": null,
+    "tuned_value": null,
+    "validation_samples": 19140,
+    "threshold_applied_at_test_time": null
+  },
+  "refit_on_full_data": false,
+  "refit": null,
+  "model_path": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/ag_news/runs/llm_ag_news_20261201_005854_331158/final/final_model.joblib",
+  "model_filename": "final_model.joblib",
+  "predictions_npy_path": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/ag_news/runs/llm_ag_news_20261201_005854_331158/final/test_predictions.npy",
+  "predictions_csv_path": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/ag_news/runs/llm_ag_news_20261201_005854_331158/final/test_predictions.csv",
+  "metrics_path": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/ag_news/runs/llm_ag_news_20261201_005854_331158/final/test_metrics.json",
+  "evaluated_at": "2026-12-01T02:21:20.736168+08:00",
+  "confusion_matrix": [
+    [
+      4384,
+      112,
+      173,
+      116
+    ],
+    [
+      25,
+      4729,
+      21,
+      10
+    ],
+    [
+      101,
+      20,
+      4335,
+      329
+    ],
+    [
+      122,
+      19,
+      275,
+      4369
+    ]
+  ],
+  "precision_macro": 0.9308924364940276,
+  "recall_macro": 0.9308777429467084,
+  "f1_macro": 0.9307953574771888,
+  "balanced_accuracy": 0.9308777429467084,
+  "class_labels": null,
+  "artifact_hashes_path": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/ag_news/runs/llm_ag_news_20261201_005854_331158/final/artifact_hashes.json"
+}

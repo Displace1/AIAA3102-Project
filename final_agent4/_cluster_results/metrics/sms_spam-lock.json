@@ -1,0 +1,93 @@
+{
+  "run_type": "development_run",
+  "selected_experiment": "exp_006",
+  "selected_model": "text_pretrained_embedding_logistic",
+  "selection_metric": "macro_f1",
+  "validation_metric_value": 0.9704086984782812,
+  "validation_accuracy": 0.9868421052631579,
+  "validation_macro_f1": 0.9704086984782812,
+  "validation_balanced_accuracy": 0.9508928571428572,
+  "validation_roc_auc": 0.9979281767955801,
+  "validation_log_loss": 0.062776079734591,
+  "decision_rule": {
+    "threshold": 0.29,
+    "applied": true,
+    "objective": "macro_f1",
+    "reason": "macro_f1 improved 0.9704 -> 0.9792 on 836 validation rows",
+    "baseline_value": 0.9704086984782812,
+    "tuned_value": 0.9792233612923269,
+    "validation_samples": 836,
+    "tuned_metrics": {
+      "accuracy": 0.9904306220095693,
+      "macro_f1": 0.9792233612923269,
+      "macro_precision": 0.9829201101928375,
+      "macro_recall": 0.9756067482241515,
+      "balanced_accuracy": 0.9756067482241515
+    }
+  },
+  "selection_test": {
+    "method": "mcnemar_exact",
+    "alpha": 0.05,
+    "n_rows": 836,
+    "selected": "exp_006",
+    "selected_value": 0.9704086984782812,
+    "significant_over": [
+      {
+        "challenger": "exp_001",
+        "p_value": 0.0014896392822265625,
+        "value_delta": 0.04488480280513174
+      },
+      {
+        "challenger": "exp_002",
+        "p_value": 0.0009765625,
+        "value_delta": 0.03856087239132466
+      }
+    ],
+    "tied_with": [
+      {
+        "challenger": "exp_003",
+        "p_value": 1.0,
+        "value_delta": 0.0
+      },
+      {
+        "challenger": "exp_004",
+        "p_value": 0.453125,
+        "value_delta": 0.00852999350792083
+      },
+      {
+        "challenger": "exp_005",
+        "p_value": 0.453125,
+        "value_delta": 0.00852999350792083
+      }
+    ],
+    "skipped_reason": null,
+    "verdict": "selected_but_tied"
+  },
+  "artifact_path": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/sms_spam/runs/llm_sms_spam_20261201_005851_223787/experiments/exp_006/model.joblib",
+  "selected_automatically": true,
+  "test_used_for_selection": false,
+  "selection_rule": "Highest validation macro_f1; shorter training time breaks exact ties.",
+  "stop_reason": "no_validation_improvement",
+  "total_experiments": 6,
+  "llm_cost_rmb": "0.03641400",
+  "warnings": [],
+  "majority_baseline": {
+    "checked": true,
+    "validation_accuracy": 0.9868421052631579,
+    "majority_class_accuracy": 0.8660287081339713,
+    "margin_pp": 12.081339712918659,
+    "below_baseline": false
+  },
+  "solution_locked": true,
+  "locked_at": "2026-12-01T01:04:08.954902+08:00",
+  "test_evaluation_completed": true,
+  "test_accuracy": 0.9904306220095693,
+  "final_evaluation_path": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/sms_spam/runs/llm_sms_spam_20261201_005851_223787/final_evaluation.json",
+  "final_model_path": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/sms_spam/runs/llm_sms_spam_20261201_005851_223787/final/final_model.joblib",
+  "test_predictions_path": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/sms_spam/runs/llm_sms_spam_20261201_005851_223787/final/test_predictions.csv",
+  "final_fit": {
+    "refit_on_full_data": false,
+    "predictions_produced_by": "locked_artifact",
+    "refit_artifact_path": null
+  }
+}

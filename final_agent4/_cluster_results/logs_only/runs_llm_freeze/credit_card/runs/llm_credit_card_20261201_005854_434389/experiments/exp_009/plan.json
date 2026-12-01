@@ -1,0 +1,16 @@
+{
+  "experiment_id": "exp_009",
+  "adapter_name": "tabular_random_forest",
+  "hyperparameters": {
+    "n_estimators": 800,
+    "max_depth": 80,
+    "max_features": null,
+    "min_samples_leaf": 1,
+    "class_weight": "balanced",
+    "numeric_preprocessing": "none",
+    "categorical_preprocessing": "onehot",
+    "ordinal_preprocessing": "ordinal"
+  },
+  "reason": "Best macro F1 is balanced ExtraTrees at 0.931, and validation macro F1 has improved across recent nonlinear experiments while the train-validation gap remains tiny, so capacity is still the constraint rather than overfitting. The data-volume probe is flat, so more rows are unlikely to help; a different representation is the promising lever. Random Forest with sqrt features saturated between 600 and 1000 trees, but using all features per split is a distinct, non-repeated configuration that may improve minority-class recall and macro F1.",
+  "plan_source": "llm_planner"
+}

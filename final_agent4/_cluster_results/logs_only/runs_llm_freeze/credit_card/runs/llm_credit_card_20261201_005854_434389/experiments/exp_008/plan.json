@@ -1,0 +1,15 @@
+{
+  "experiment_id": "exp_008",
+  "adapter_name": "tabular_extra_trees",
+  "hyperparameters": {
+    "n_estimators": 1000,
+    "max_features": null,
+    "min_samples_leaf": 1,
+    "class_weight": "balanced",
+    "numeric_preprocessing": "none",
+    "categorical_preprocessing": "onehot",
+    "ordinal_preprocessing": "ordinal"
+  },
+  "reason": "Best macro F1 is balanced Random Forest (0.927), but its 600-to-1000-tree capacity increase produced identical predictions, so that representation is saturated. Validation macro F1 has improved across recent nonlinear experiments while the train-validation gap stays tiny, so capacity is still the constraint. The data-volume probe is flat, so a different representation is the promising lever. ExtraTrees with balanced weights previously reached 0.926; using all features per split with more trees is a distinct, non-repeated configuration aimed at improving minority-class recall and macro F1.",
+  "plan_source": "llm_planner"
+}

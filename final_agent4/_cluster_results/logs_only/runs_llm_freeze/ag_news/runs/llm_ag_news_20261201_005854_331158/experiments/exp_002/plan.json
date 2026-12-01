@@ -1,0 +1,15 @@
+{
+  "experiment_id": "exp_002",
+  "adapter_name": "text_char_tfidf_logistic",
+  "hyperparameters": {
+    "ngram_min": 3,
+    "ngram_max": 5,
+    "min_df": 2,
+    "max_features": 80000,
+    "sublinear_tf": true,
+    "C": 1.0,
+    "max_iter": 2000
+  },
+  "reason": "Test character TF-IDF for robust text patterns.",
+  "plan_source": "deterministic"
+}

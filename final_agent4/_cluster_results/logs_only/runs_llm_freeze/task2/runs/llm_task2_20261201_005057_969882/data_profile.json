@@ -1,0 +1,57 @@
+{
+  "modality": "text_pair",
+  "task_type": "binary_classification",
+  "data_format": "csv_split",
+  "train_samples": 8301,
+  "validation_samples": 940,
+  "feature_columns": [
+    "headline_A",
+    "headline_B"
+  ],
+  "target_column": "label_pairwise",
+  "text_length_summary": {
+    "headline_A": {
+      "minimum_words": 2,
+      "average_words": 14.977713528490543,
+      "maximum_words": 24,
+      "empty_count": 0
+    },
+    "headline_B": {
+      "minimum_words": 1,
+      "average_words": 14.960366220937237,
+      "maximum_words": 36,
+      "empty_count": 0
+    }
+  },
+  "class_distribution": {
+    "0": 4126,
+    "1": 4175
+  },
+  "metric": "accuracy",
+  "minority_rate": 0.49704854836766654,
+  "majority_class_accuracy": 0.5029514516323335,
+  "modality_detection": "explicit_columns",
+  "learning_signal": {
+    "available": true,
+    "signal": "still_climbing",
+    "guidance": "validation accuracy rose materially between the low and high data points, so more rows or more capacity is the binding constraint; switching family is premature",
+    "comparison": "50% vs 100% of training rows",
+    "low_fraction": 0.5,
+    "high_fraction": 1.0,
+    "low_rows": 4151,
+    "high_rows": 8301,
+    "low_accuracy": 0.674468085106383,
+    "high_accuracy": 0.7106382978723405,
+    "delta_pp": 3.6170212765957444,
+    "pp_per_doubling": 3.61764997811829,
+    "threshold_pp": 1.0,
+    "quarter_accuracy": 0.6840425531914893,
+    "quarter_to_half_pp": -0.9574468085106314,
+    "probe_seconds": 7.09,
+    "note": "Three points, not a fitted curve. The verdict uses the 50%-vs-100% pair because that is the interval where this project's text curve actually moves; a 25%-vs-50% comparison reported 'flat' for a demonstrably data-limited task. Treat as weak evidence regardless.",
+    "probe_representation": "frozen_embedding"
+  },
+  "execution_context": {
+    "measured_throughput": {}
+  }
+}

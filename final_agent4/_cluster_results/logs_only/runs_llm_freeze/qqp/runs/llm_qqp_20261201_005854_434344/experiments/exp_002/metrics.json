@@ -1,0 +1,62 @@
+{
+  "train_accuracy": 0.6727714285714286,
+  "validation_accuracy": 0.5988,
+  "balanced_accuracy": 0.4937860755577223,
+  "precision_macro": 0.48479697193582305,
+  "recall_macro": 0.4937860755577223,
+  "f1_macro": 0.44490767388606867,
+  "roc_auc": 0.54286673699306,
+  "pr_ap": 0.3761374127672841,
+  "log_loss": 0.6632208023162537,
+  "validation_accuracy_ci": {
+    "method": "wilson_score",
+    "confidence": 0.95,
+    "samples": 7500,
+    "correct": 4491,
+    "accuracy": 0.5988,
+    "ci_low": 0.5876594058985103,
+    "ci_high": 0.6098394362789084,
+    "half_width_pp": 1.1090015190199032
+  },
+  "confusion_matrix": [
+    [
+      4220,
+      526
+    ],
+    [
+      2483,
+      271
+    ]
+  ],
+  "class_recall": {
+    "0": 0.8891698272229246,
+    "1": 0.09840232389251997
+  },
+  "predicted_class_distribution": {
+    "0": 6703,
+    "1": 797
+  },
+  "majority_class_accuracy": 0.6328,
+  "generalization_gap": 0.07397142857142858,
+  "prediction_time_seconds": 0.012689940631389618,
+  "decision_rule": {
+    "threshold": 0.36,
+    "applied": true,
+    "objective": "macro_f1",
+    "reason": "macro_f1 improved 0.4449 -> 0.5266 on 7500 validation rows",
+    "baseline_value": 0.44490767388606867,
+    "tuned_value": 0.526644292723205,
+    "validation_samples": 7500,
+    "tuned_metrics": {
+      "accuracy": 0.5276,
+      "macro_f1": 0.526644292723205,
+      "macro_precision": 0.5525605730286548,
+      "macro_recall": 0.5548034028426185,
+      "balanced_accuracy": 0.5548034028426185
+    }
+  },
+  "train_samples": 35000,
+  "validation_samples": 7500,
+  "vocabulary_size": 80000,
+  "model_size_bytes": 3391650
+}

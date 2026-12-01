@@ -1,0 +1,14 @@
+{
+  "experiment_id": "exp_001",
+  "adapter_name": "tabular_one_hot_logistic",
+  "hyperparameters": {
+    "max_iter": 2000,
+    "C": 1.0,
+    "numeric_preprocessing": "standard",
+    "categorical_preprocessing": "onehot",
+    "ordinal_preprocessing": "ordinal",
+    "class_weight": null
+  },
+  "reason": "Establish a linear one-hot baseline for categorical tabular data.",
+  "plan_source": "deterministic"
+}

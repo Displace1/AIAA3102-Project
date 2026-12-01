@@ -1,0 +1,31 @@
+{
+  "task_name": "llm_trec6",
+  "run_type": "development_run",
+  "modality": "text",
+  "planner_mode": "llm",
+  "selected_experiment": "exp_010",
+  "selected_model": "text_pretrained_embedding_logistic",
+  "selection_metric": "macro_f1",
+  "validation_metric_value": 0.8552089511134456,
+  "majority_baseline": {
+    "checked": true,
+    "validation_accuracy": 0.8751418842224744,
+    "majority_class_accuracy": 0.22814982973893302,
+    "margin_pp": 64.69920544835414,
+    "below_baseline": false
+  },
+  "validation_accuracy": 0.8751418842224744,
+  "validation_macro_f1": 0.8552089511134456,
+  "validation_balanced_accuracy": 0.8321691658342397,
+  "validation_roc_auc": 0.9800497055603402,
+  "validation_log_loss": 0.4366779894819551,
+  "completed_experiments": 10,
+  "stop_reason": "planner_requested_stop",
+  "llm_cost_rmb": "0.18269200",
+  "remaining_budget_rmb": "19.81730800",
+  "run_directory": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/trec6/runs/llm_trec6_20261201_005854_432097",
+  "test_evaluated": false,
+  "warnings": [
+    "class_recall_imbalance"
+  ]
+}

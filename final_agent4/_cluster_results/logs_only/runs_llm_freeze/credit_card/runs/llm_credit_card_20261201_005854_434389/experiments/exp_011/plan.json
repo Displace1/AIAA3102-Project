@@ -1,0 +1,15 @@
+{
+  "experiment_id": "exp_011",
+  "adapter_name": "tabular_extra_trees",
+  "hyperparameters": {
+    "n_estimators": 1000,
+    "max_features": "log2",
+    "min_samples_leaf": 1,
+    "class_weight": "balanced",
+    "numeric_preprocessing": "none",
+    "categorical_preprocessing": "onehot",
+    "ordinal_preprocessing": "ordinal"
+  },
+  "reason": "Best macro F1 is balanced ExtraTrees at 0.931, and validation macro F1 has improved across recent nonlinear experiments while the train-validation gap stays tiny, so capacity is still the constraint. The data-volume probe is flat, so a different representation is the promising lever. ExtraTrees with log2 feature sampling is a distinct, non-repeated configuration aimed at improving minority-class recall and macro F1.",
+  "plan_source": "llm_planner"
+}

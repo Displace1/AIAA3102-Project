@@ -1,0 +1,15 @@
+{
+  "experiment_id": "exp_007",
+  "adapter_name": "text_char_tfidf_svm",
+  "hyperparameters": {
+    "ngram_min": 3,
+    "ngram_max": 5,
+    "min_df": 2,
+    "max_features": 80000,
+    "sublinear_tf": true,
+    "C": 1.0,
+    "max_iter": 5000
+  },
+  "reason": "Validation accuracy is still rising across completed runs (0.9088 encoder-only -> 0.9260 encoder+char -> 0.9251 encoder+word -> 0.9275 encoder+both) with a small train-validation gap (0.0156), so the model is capacity-limited rather than overfitting and the lever is added capacity/discrimination, not shrinkage. The data-volume probe is flat (+0.13pp per doubling), so more rows of the same kind will not help. The dense-encoder path is now saturated by lexical-block combinations, and the larger 1024-d encoder is not viable here because at ~89k rows its 3.5x encoding cost would exceed the timeout and silently fall back to the default, reproducing an already-completed configuration. The remaining genuinely different lever is the classifier family: a linear SVM optimises a margin-based hinge objective instead of log-loss, producing a different decision boundary on the strongest standalone sparse representation (character n-grams, 0.9177 macro F1, best-calibrated of the lexical views), and it is cheap to fit so it stays well inside the remaining budget.",
+  "plan_source": "llm_planner"
+}

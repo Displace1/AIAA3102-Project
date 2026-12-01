@@ -1,4 +1,26 @@
---extra-index-url https://download.pytorch.org/whl/cu128
+# Root-level dependency file for the submission.
+# Identical to final_agent4/requirements.txt, which pins the environment the
+# reported runs used; final_agent4/README.md is the surrounding guide.
+
+# Dependencies for the SuperAgent.
+#
+# Pinned to the environment the reported numbers were produced in -- the cluster
+# run (job 14219881), verified by `analysis/deployment_check.py`:
+#   Python 3.12.16, numpy 2.5.5, scipy 1.18.1, scikit-learn 1.9.1, joblib 1.6.0,
+#   torch 2.15.0+cpu, torchvision 0.29.1+cpu, sentence-transformers 4.1.0
+# Those runs are the results in the report, so the report is only reproducible
+# against these numbers. Verify with `python -m unittest discover -s tests`.
+#
+# CPU is the default on purpose. The reported runs used `+cpu` wheels on a node
+# with no CUDA device, and the image adapters (resnet18 / mobilenet_v3) are the
+# only consumers that could use a GPU, so a CUDA download is 3 GB spent to get
+# nothing. The `cpu` index is listed first and `cu128` second only as a fallback
+# for a machine that genuinely has a GPU.
+#
+# If a CUDA build is actually wanted, install with:
+#   pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu128
+# and replace the two torch lines with torch==2.15.0+cu128 / torchvision==0.29.1+cu128.
+--extra-index-url https://download.pytorch.org/whl/cpu
 
 numpy==2.5.5
 scipy==1.18.1
@@ -7,5 +29,25 @@ joblib==1.6.0
 requests==2.34.2
 psutil==7.2.2
 Pillow==13.0.0
-torch==2.11.0+cu128
-torchvision==0.26.0+cu128
+# Imported directly by superagent/isolated_worker.py to pin the worker's BLAS
+# thread count. scikit-learn also depends on it, so it is normally present, but
+# it is a direct import in this codebase and is declared as such rather than
+# relied on as a transitive dependency. Version left unpinned on purpose: it is
+# an ABI-compatible shim, the cluster resolved 3.8.0 while the dev box had
+# 3.5.0, and pinning either would break the other.
+threadpoolctl>=3.5
+torch==2.15.0
+torchvision==0.29.1
+
+# Needed ONLY by the pretrained-text-embedding adapter (text_embedding_*).
+# They are optional by design: adapters/text_embedding_logistic.py converts a
+# missing import into a clean, reported experiment failure, so the rest of the
+# agent keeps working without them.
+#
+# These are frozen encoders, not LLMs: no token cost, no API, no budget impact.
+# Weights are ~420 MB and are cached under $HF_HOME; set HF_HUB_OFFLINE=1 so a
+# cached model is not re-probed over the network (measured: 7s vs 150s).
+transformers==4.57.3
+sentence-transformers==4.1.0
+tokenizers==0.22.2
+safetensors==0.8.0

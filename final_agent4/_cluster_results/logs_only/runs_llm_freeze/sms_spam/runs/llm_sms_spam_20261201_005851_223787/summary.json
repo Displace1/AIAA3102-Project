@@ -1,0 +1,29 @@
+{
+  "task_name": "llm_sms_spam",
+  "run_type": "development_run",
+  "modality": "text",
+  "planner_mode": "llm",
+  "selected_experiment": "exp_006",
+  "selected_model": "text_pretrained_embedding_logistic",
+  "selection_metric": "macro_f1",
+  "validation_metric_value": 0.9704086984782812,
+  "majority_baseline": {
+    "checked": true,
+    "validation_accuracy": 0.9868421052631579,
+    "majority_class_accuracy": 0.8660287081339713,
+    "margin_pp": 12.081339712918659,
+    "below_baseline": false
+  },
+  "validation_accuracy": 0.9868421052631579,
+  "validation_macro_f1": 0.9704086984782812,
+  "validation_balanced_accuracy": 0.9508928571428572,
+  "validation_roc_auc": 0.9979281767955801,
+  "validation_log_loss": 0.062776079734591,
+  "completed_experiments": 6,
+  "stop_reason": "no_validation_improvement",
+  "llm_cost_rmb": "0.03641400",
+  "remaining_budget_rmb": "19.96358600",
+  "run_directory": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/sms_spam/runs/llm_sms_spam_20261201_005851_223787",
+  "test_evaluated": false,
+  "warnings": []
+}

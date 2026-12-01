@@ -1,0 +1,16 @@
+{
+  "experiment_id": "exp_006",
+  "adapter_name": "tabular_random_forest",
+  "hyperparameters": {
+    "n_estimators": 1000,
+    "max_depth": 60,
+    "max_features": "sqrt",
+    "min_samples_leaf": 1,
+    "class_weight": "balanced",
+    "numeric_preprocessing": "none",
+    "categorical_preprocessing": "onehot",
+    "ordinal_preprocessing": "ordinal"
+  },
+  "reason": "The best completed model is balanced Random Forest (macro F1 0.927), and validation macro F1 has improved across the recent nonlinear experiments (0.922 -> 0.926 -> 0.927) while the train-validation gap remains tiny, so capacity is still the constraint rather than overfitting. The data-volume probe is flat, so more rows are unlikely to help; increasing ensemble size and tree depth is a distinct, non-repeated configuration aimed at improving minority-class recall and macro F1.",
+  "plan_source": "llm_planner"
+}

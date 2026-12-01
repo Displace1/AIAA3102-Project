@@ -1,0 +1,8 @@
+{
+  "source_model_sha256": "60c5df0f09894e9a76f8ad383c7f4a1247ecc7fbb181d40a7a540bbd34ef08ed",
+  "final_model_sha256": "60c5df0f09894e9a76f8ad383c7f4a1247ecc7fbb181d40a7a540bbd34ef08ed",
+  "test_predictions_npy_sha256": "aa5613cae56d3bfbee686ac63aaf6b737f878453a84d14646a21b7370778df38",
+  "test_predictions_csv_sha256": "139310936287ba000492fc9abba6238919530e134b99bc26ab4df84b997ae2a8",
+  "test_metrics_sha256": "0554b4e7ed25b381a4e0f3508a9cfa7ac943b87f1aaf95ade5ba56a495b1a27c",
+  "final_solution_sha256": "caef222e15976c8002ee7383d03c4c49bef1244f973cdc14ac776421757e82b5"
+}

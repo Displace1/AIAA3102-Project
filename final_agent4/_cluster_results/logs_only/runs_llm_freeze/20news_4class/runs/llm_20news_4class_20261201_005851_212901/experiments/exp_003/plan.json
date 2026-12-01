@@ -1,0 +1,12 @@
+{
+  "experiment_id": "exp_003",
+  "adapter_name": "text_embedding_logistic",
+  "hyperparameters": {
+    "C": 1.0,
+    "max_iter": 2000,
+    "embedding_model": "BAAI/bge-large-en-v1.5",
+    "embedding_cache_dir": "/hpc2hdd/home/dsaa2012_065/final_agent_cluster/fa4/runs_llm_freeze/20news_4class/runs/llm_20news_4class_20261201_005851_212901/embedding_cache"
+  },
+  "reason": "Both completed experiments are sparse lexical representations (word TF-IDF 0.8856, char TF-IDF 0.8956 macro-F1) and the data-volume probe is flat, so additional rows or further hyper-parameter nudges within the same representation are unlikely to move accuracy. The most promising lever is a genuinely different feature representation: dense semantic sentence embeddings, which capture meaning rather than literal token overlap and are far lower-dimensional (1024 vs 50-80k), so they generalise differently on this 2.3k-row table. Requesting the larger encoder is worthwhile at this row count, and C=1.0 is an appropriate starting regularisation for a few thousand dense columns without any sparse lexical block.",
+  "plan_source": "llm_planner"
+}

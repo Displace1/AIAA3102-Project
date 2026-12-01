@@ -1,0 +1,16 @@
+{
+  "experiment_id": "exp_008",
+  "adapter_name": "text_word_tfidf_logistic",
+  "hyperparameters": {
+    "ngram_min": 1,
+    "ngram_max": 3,
+    "min_df": 2,
+    "max_df": 0.98,
+    "max_features": 200000,
+    "sublinear_tf": true,
+    "C": 2.0,
+    "max_iter": 3000
+  },
+  "reason": "Validation accuracy is still rising across completed runs (0.9088 encoder-only -> 0.9260 encoder+char -> 0.9251 encoder+word -> 0.9275 encoder+both) with a small train-validation gap, so the model is capacity-limited rather than overfitting and the lever is added discriminative information, not shrinkage. The data-volume probe is flat (+0.13pp per doubling), so more rows of the same kind will not help. The larger 1024-d encoder is not viable at ~89k rows (its 3.5x encoding cost would exceed the timeout and silently fall back to the default, reproducing an already-completed configuration), and the char-SVM classifier swap already underperformed its logistic counterpart. The untested lever is phrase-level lexical structure: the word view has only been run with unigrams+bigrams at 50k features, while trigrams capture short multi-word expressions that neither the bigram model nor the pooled sentence encoder represents. This run widens the word vocabulary to 200k and raises C to 2.0 in one coordinated step to exploit the larger, sparser feature space, and it is cheap to fit so it stays well inside the remaining budget.",
+  "plan_source": "llm_planner"
+}

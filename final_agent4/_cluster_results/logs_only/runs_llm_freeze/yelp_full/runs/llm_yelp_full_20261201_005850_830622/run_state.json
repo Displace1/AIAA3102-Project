@@ -1,0 +1,20 @@
+{
+  "task_name": "llm_yelp_full",
+  "status": "completed",
+  "completed_experiment_ids": [
+    "exp_001",
+    "exp_002",
+    "exp_003",
+    "exp_004",
+    "exp_005",
+    "exp_006",
+    "exp_007"
+  ],
+  "in_progress_experiment_id": null,
+  "next_experiment_number": 8,
+  "accumulated_runtime_seconds": 7625.613674547523,
+  "resume_count": 0,
+  "stop_reason": "no_validation_improvement",
+  "schema_version": 1,
+  "updated_at": "2026-12-01T03:05:56.440418+08:00"
+}

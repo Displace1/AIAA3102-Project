@@ -1,0 +1,29 @@
+{
+  "run_type": "development_run",
+  "task": {
+    "name": "llm_cifar10",
+    "metric": "accuracy"
+  },
+  "data": {
+    "format": "image_directory_split",
+    "train_directory": "/hpc2hdd/home/dsaa2012_065/unc_full/try_4/benchmarks/cifar10/data/train",
+    "validation_directory": "/hpc2hdd/home/dsaa2012_065/unc_full/try_4/benchmarks/cifar10/data/validation",
+    "test_directory": "/hpc2hdd/home/dsaa2012_065/unc_full/try_4/benchmarks/cifar10/data/test"
+  },
+  "execution": {
+    "random_seed": 42,
+    "evaluate_test": false,
+    "planner_mode": "llm",
+    "initial_deterministic_experiments": 2,
+    "max_experiments": 12,
+    "max_runtime_minutes": 90,
+    "no_improvement_patience": 3,
+    "minimum_improvement": 0.001,
+    "maximum_planner_errors": 2,
+    "maximum_same_experiment_errors": 2,
+    "experiment_timeout_seconds": 7200,
+    "maximum_memory_mb": 16384,
+    "maximum_cpu_threads": 8,
+    "resource_poll_interval_seconds": 0.2
+  }
+}
