@@ -1,0 +1,1919 @@
+{
+  "cases": {
+    "partial_success_then_timeout": {
+      "exit_code": 0,
+      "timed_out_by_probe": false,
+      "seconds": 63.0,
+      "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\partial_success\\runs\\executability_probe_20261130_220648_693746",
+      "stdout_tail": "[1/7] Loading task configuration\n[2/7] Inspecting data\n      Detected modality: tabular\n[3/7] Running initial deterministic experiments\n      exp_001: one_hot_logistic_regression (deterministic)\n      validation accuracy: 1.000000\n      exp_002: one_hot_extra_trees (deterministic)\n      experiment failed: Experiment exceeded timeout: 45 seconds. Peak memory: 346.2 MB.\n[4/7] Deterministic planner mode selected\n[6/7] Selecting best model by validation accuracy\n[7/7] Saving run summary\n\nRun completed successfully.\nDetected modality: tabular\nSelected model: one_hot_logistic_regression\nValidation accuracy: 1.000000\nRun directory: D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\partial_success\\runs\\executability_probe_20261130_220648_693746\n",
+      "stop_reason.json": {
+        "run_type": "development_run",
+        "reason": "deterministic_mode_completed",
+        "stop_detail": null,
+        "adapter_families_seen": [
+          "one_hot",
+          "extra"
+        ],
+        "completed_experiments": 2,
+        "successful_experiments": 1,
+        "failed_experiments": 1,
+        "elapsed_seconds": 53.94887700001709,
+        "llm_cost_rmb": "0.00000000",
+        "remaining_budget_rmb": null
+      },
+      "summary.json": {
+        "task_name": "executability_probe",
+        "run_type": "development_run",
+        "modality": "tabular",
+        "planner_mode": "deterministic",
+        "selected_experiment": "exp_001",
+        "selected_model": "one_hot_logistic_regression",
+        "selection_metric": "accuracy",
+        "validation_metric_value": 1.0,
+        "majority_baseline": {
+          "checked": true,
+          "validation_accuracy": 1.0,
+          "majority_class_accuracy": 0.5,
+          "margin_pp": 50.0,
+          "below_baseline": false
+        },
+        "validation_accuracy": 1.0,
+        "validation_macro_f1": 1.0,
+        "validation_balanced_accuracy": 1.0,
+        "validation_roc_auc": 1.0,
+        "validation_log_loss": 0.08944390670188622,
+        "completed_experiments": 2,
+        "stop_reason": "deterministic_mode_completed",
+        "llm_cost_rmb": "0.00000000",
+        "remaining_budget_rmb": null,
+        "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\partial_success\\runs\\executability_probe_20261130_220648_693746",
+        "test_evaluated": false,
+        "warnings": []
+      },
+      "solution_lock.json": {
+        "run_type": "development_run",
+        "selected_experiment": "exp_001",
+        "selected_model": "one_hot_logistic_regression",
+        "selection_metric": "accuracy",
+        "validation_metric_value": 1.0,
+        "validation_accuracy": 1.0,
+        "validation_macro_f1": 1.0,
+        "validation_balanced_accuracy": 1.0,
+        "validation_roc_auc": 1.0,
+        "validation_log_loss": 0.08944390670188622,
+        "decision_rule": {
+          "threshold": null,
+          "applied": false,
+          "objective": "macro_f1",
+          "reason": "validation split has 80 rows, below the 200-row floor for a reliable threshold search",
+          "baseline_value": null,
+          "tuned_value": null,
+          "validation_samples": 80
+        },
+        "selection_test": {
+          "method": "mcnemar_exact",
+          "alpha": 0.05,
+          "n_rows": 80,
+          "selected": "exp_001",
+          "selected_value": 1.0,
+          "significant_over": [],
+          "tied_with": [],
+          "skipped_reason": null,
+          "verdict": "selected_clearly"
+        },
+        "artifact_path": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\partial_success\\runs\\executability_probe_20261130_220648_693746\\experiments\\exp_001\\pipeline.joblib",
+        "selected_automatically": true,
+        "test_used_for_selection": false,
+        "selection_rule": "Highest validation accuracy; shorter training time breaks exact ties.",
+        "stop_reason": "deterministic_mode_completed",
+        "total_experiments": 2,
+        "llm_cost_rmb": "0.00000000",
+        "warnings": [],
+        "majority_baseline": {
+          "checked": true,
+          "validation_accuracy": 1.0,
+          "majority_class_accuracy": 0.5,
+          "margin_pp": 50.0,
+          "below_baseline": false
+        },
+        "solution_locked": true,
+        "locked_at": "2026-11-30T22:07:42.645020+08:00",
+        "test_evaluation_completed": false
+      },
+      "run_state.json": {
+        "task_name": "executability_probe",
+        "status": "completed",
+        "completed_experiment_ids": [
+          "exp_001",
+          "exp_002"
+        ],
+        "in_progress_experiment_id": null,
+        "next_experiment_number": 3,
+        "accumulated_runtime_seconds": 53.95746790000703,
+        "resume_count": 0,
+        "stop_reason": "deterministic_mode_completed",
+        "schema_version": 1,
+        "updated_at": "2026-11-30T22:07:42.648526+08:00"
+      },
+      "errors": "{\"timestamp\": \"2026-11-30T22:07:42.634022+08:00\", \"stage\": \"experiment\", \"error_type\": \"experiment_timeout\", \"error_message\": \"Experiment exceeded timeout: 45 seconds. Peak memory: 346.2 MB.\", \"experiment_id\": \"exp_002\", \"raw_error_type\": \"ResourceLimitExceeded\"}\n",
+      "ledger": [],
+      "stray_workers_after": [],
+      "verdict": {
+        "passed": true,
+        "failed_checks": [],
+        "checks": {
+          "process_exited": {
+            "ok": true,
+            "detail": 63.0
+          },
+          "exit_ok": {
+            "ok": true,
+            "detail": 0
+          },
+          "exp001_locked": {
+            "ok": true,
+            "detail": "exp_001"
+          },
+          "exp002_timed_out": {
+            "ok": true,
+            "detail": "experiment_timeout"
+          },
+          "not_all_failed": {
+            "ok": true,
+            "detail": "deterministic_mode_completed"
+          },
+          "no_stray_workers": {
+            "ok": true,
+            "detail": []
+          }
+        }
+      },
+      "timeout_failures_on_summary": []
+    },
+    "true_worker_hang": {
+      "exit_code": 0,
+      "timed_out_by_probe": false,
+      "seconds": 58.3,
+      "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\worker_hang\\runs\\executability_probe_20261130_220755_339227",
+      "stdout_tail": "[1/7] Loading task configuration\n[2/7] Inspecting data\n      Detected modality: tabular\n[3/7] Running initial deterministic experiments\n      exp_001: one_hot_logistic_regression (deterministic)\n      experiment failed: Experiment exceeded timeout: 45 seconds. Peak memory: 346.7 MB.\n      exp_002: one_hot_extra_trees (deterministic)\n      validation accuracy: 0.987500\n[4/7] Deterministic planner mode selected\n[6/7] Selecting best model by validation accuracy\n[7/7] Saving run summary\n\nRun completed successfully.\nDetected modality: tabular\nSelected model: one_hot_extra_trees\nValidation accuracy: 0.987500\nRun directory: D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\worker_hang\\runs\\executability_probe_20261130_220755_339227\n",
+      "stop_reason.json": {
+        "run_type": "development_run",
+        "reason": "deterministic_mode_completed",
+        "stop_detail": null,
+        "adapter_families_seen": [
+          "one_hot",
+          "extra"
+        ],
+        "completed_experiments": 2,
+        "successful_experiments": 1,
+        "failed_experiments": 1,
+        "elapsed_seconds": 52.762355000013486,
+        "llm_cost_rmb": "0.00000000",
+        "remaining_budget_rmb": null
+      },
+      "summary.json": {
+        "task_name": "executability_probe",
+        "run_type": "development_run",
+        "modality": "tabular",
+        "planner_mode": "deterministic",
+        "selected_experiment": "exp_002",
+        "selected_model": "one_hot_extra_trees",
+        "selection_metric": "accuracy",
+        "validation_metric_value": 0.9875,
+        "majority_baseline": {
+          "checked": true,
+          "validation_accuracy": 0.9875,
+          "majority_class_accuracy": 0.5,
+          "margin_pp": 48.75000000000001,
+          "below_baseline": false
+        },
+        "validation_accuracy": 0.9875,
+        "validation_macro_f1": 0.9874980465697765,
+        "validation_balanced_accuracy": 0.9875,
+        "validation_roc_auc": 1.0,
+        "validation_log_loss": 0.2850064017761957,
+        "completed_experiments": 2,
+        "stop_reason": "deterministic_mode_completed",
+        "llm_cost_rmb": "0.00000000",
+        "remaining_budget_rmb": null,
+        "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\worker_hang\\runs\\executability_probe_20261130_220755_339227",
+        "test_evaluated": false,
+        "warnings": []
+      },
+      "solution_lock.json": {
+        "run_type": "development_run",
+        "selected_experiment": "exp_002",
+        "selected_model": "one_hot_extra_trees",
+        "selection_metric": "accuracy",
+        "validation_metric_value": 0.9875,
+        "validation_accuracy": 0.9875,
+        "validation_macro_f1": 0.9874980465697765,
+        "validation_balanced_accuracy": 0.9875,
+        "validation_roc_auc": 1.0,
+        "validation_log_loss": 0.2850064017761957,
+        "decision_rule": {
+          "threshold": null,
+          "applied": false,
+          "objective": "macro_f1",
+          "reason": "validation split has 80 rows, below the 200-row floor for a reliable threshold search",
+          "baseline_value": null,
+          "tuned_value": null,
+          "validation_samples": 80
+        },
+        "selection_test": {
+          "method": "mcnemar_exact",
+          "alpha": 0.05,
+          "n_rows": 80,
+          "selected": "exp_002",
+          "selected_value": 0.9875,
+          "significant_over": [],
+          "tied_with": [],
+          "skipped_reason": null,
+          "verdict": "selected_clearly"
+        },
+        "artifact_path": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\worker_hang\\runs\\executability_probe_20261130_220755_339227\\experiments\\exp_002\\pipeline.joblib",
+        "selected_automatically": true,
+        "test_used_for_selection": false,
+        "selection_rule": "Highest validation accuracy; shorter training time breaks exact ties.",
+        "stop_reason": "deterministic_mode_completed",
+        "total_experiments": 2,
+        "llm_cost_rmb": "0.00000000",
+        "warnings": [],
+        "majority_baseline": {
+          "checked": true,
+          "validation_accuracy": 0.9875,
+          "majority_class_accuracy": 0.5,
+          "margin_pp": 48.75000000000001,
+          "below_baseline": false
+        },
+        "solution_locked": true,
+        "locked_at": "2026-11-30T22:08:48.114208+08:00",
+        "test_evaluation_completed": false
+      },
+      "run_state.json": {
+        "task_name": "executability_probe",
+        "status": "completed",
+        "completed_experiment_ids": [
+          "exp_001",
+          "exp_002"
+        ],
+        "in_progress_experiment_id": null,
+        "next_experiment_number": 3,
+        "accumulated_runtime_seconds": 52.778900300036184,
+        "resume_count": 0,
+        "stop_reason": "deterministic_mode_completed",
+        "schema_version": 1,
+        "updated_at": "2026-11-30T22:08:48.116207+08:00"
+      },
+      "errors": "{\"timestamp\": \"2026-11-30T22:08:42.132751+08:00\", \"stage\": \"experiment\", \"error_type\": \"experiment_timeout\", \"error_message\": \"Experiment exceeded timeout: 45 seconds. Peak memory: 346.7 MB.\", \"experiment_id\": \"exp_001\", \"raw_error_type\": \"ResourceLimitExceeded\"}\n",
+      "ledger": [],
+      "stray_workers_after": [],
+      "verdict": {
+        "passed": true,
+        "failed_checks": [],
+        "checks": {
+          "process_exited": {
+            "ok": true,
+            "detail": 58.3
+          },
+          "exp001_killed": {
+            "ok": true,
+            "detail": "experiment_timeout"
+          },
+          "exp002_ran": {
+            "ok": true,
+            "detail": "success"
+          },
+          "finished_under_120s": {
+            "ok": true,
+            "detail": 58.3
+          },
+          "no_stray_workers": {
+            "ok": true,
+            "detail": []
+          }
+        }
+      }
+    },
+    "memory_limit": {
+      "exit_code": 2,
+      "timed_out_by_probe": false,
+      "seconds": 7.9,
+      "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\memory_limit\\runs\\executability_probe_20261130_220859_294104",
+      "stdout_tail": "[1/7] Loading task configuration\n[2/7] Inspecting data\n      Detected modality: tabular\n[3/7] Running initial deterministic experiments\n      exp_001: one_hot_logistic_regression (deterministic)\n      experiment failed: Experiment exceeded memory limit: 64 MB. Observed memory: 65.3 MB; peak memory: 65.3 MB.\n      exp_002: one_hot_extra_trees (deterministic)\n      experiment failed: Experiment exceeded memory limit: 64 MB. Observed memory: 87.3 MB; peak memory: 87.3 MB.\n[4/7] Deterministic planner mode selected\n[6/7] Selecting best model by validation accuracy\n[7/7] Saving failed run summary\n\nRun finished without a successful experiment.\nStop reason: all_experiments_failed\nRun directory: D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\memory_limit\\runs\\executability_probe_20261130_220859_294104\n",
+      "stop_reason.json": {
+        "run_type": "development_run",
+        "reason": "all_experiments_failed",
+        "stop_detail": null,
+        "adapter_families_seen": [
+          "one_hot",
+          "extra"
+        ],
+        "completed_experiments": 2,
+        "successful_experiments": 0,
+        "failed_experiments": 2,
+        "elapsed_seconds": 1.580951499985531,
+        "llm_cost_rmb": "0.00000000",
+        "remaining_budget_rmb": null,
+        "loop_stop_reason": "deterministic_mode_completed"
+      },
+      "summary.json": {
+        "task_name": "executability_probe",
+        "run_type": "development_run",
+        "status": "failed",
+        "modality": "tabular",
+        "planner_mode": "deterministic",
+        "selection_metric": "accuracy",
+        "selected_experiment": null,
+        "selected_model": null,
+        "validation_metric_value": null,
+        "completed_experiments": 2,
+        "successful_experiments": 0,
+        "failed_experiments": 2,
+        "stop_reason": "all_experiments_failed",
+        "loop_stop_reason": "deterministic_mode_completed",
+        "failures": [
+          {
+            "experiment_id": "exp_001",
+            "model_name": "one_hot_logistic_regression",
+            "error_type": "memory_limit_exceeded",
+            "raw_error_type": "ResourceLimitExceeded",
+            "error_message": "Experiment exceeded memory limit: 64 MB. Observed memory: 65.3 MB; peak memory: 65.3 MB."
+          },
+          {
+            "experiment_id": "exp_002",
+            "model_name": "one_hot_extra_trees",
+            "error_type": "memory_limit_exceeded",
+            "raw_error_type": "ResourceLimitExceeded",
+            "error_message": "Experiment exceeded memory limit: 64 MB. Observed memory: 87.3 MB; peak memory: 87.3 MB."
+          }
+        ],
+        "llm_cost_rmb": "0.00000000",
+        "remaining_budget_rmb": null,
+        "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\memory_limit\\runs\\executability_probe_20261130_220859_294104",
+        "test_evaluated": false
+      },
+      "solution_lock.json": null,
+      "run_state.json": {
+        "task_name": "executability_probe",
+        "status": "failed",
+        "completed_experiment_ids": [
+          "exp_001",
+          "exp_002"
+        ],
+        "in_progress_experiment_id": null,
+        "next_experiment_number": 3,
+        "accumulated_runtime_seconds": 1.5857037000823766,
+        "resume_count": 0,
+        "stop_reason": "all_experiments_failed",
+        "schema_version": 1,
+        "updated_at": "2026-11-30T22:09:00.877223+08:00"
+      },
+      "errors": "{\"timestamp\": \"2026-11-30T22:08:59.997460+08:00\", \"stage\": \"experiment\", \"error_type\": \"memory_limit_exceeded\", \"error_message\": \"Experiment exceeded memory limit: 64 MB. Observed memory: 65.3 MB; peak memory: 65.3 MB.\", \"experiment_id\": \"exp_001\", \"raw_error_type\": \"ResourceLimitExceeded\"}\n{\"timestamp\": \"2026-11-30T22:09:00.869868+08:00\", \"stage\": \"experiment\", \"error_type\": \"memory_limit_exceeded\", \"error_message\": \"Experiment exceeded memory limit: 64 MB. Observed memory: 87.3 MB; peak memory: 87.3 MB.\", \"experiment_id\": \"exp_002\", \"raw_error_type\": \"ResourceLimitExceeded\"}\n",
+      "ledger": [],
+      "stray_workers_after": [],
+      "verdict": {
+        "passed": true,
+        "failed_checks": [],
+        "checks": {
+          "process_exited": {
+            "ok": true,
+            "detail": 7.9
+          },
+          "both_experiments_recorded": {
+            "ok": true,
+            "detail": [
+              "memory_limit_exceeded",
+              "memory_limit_exceeded"
+            ]
+          },
+          "no_stray_workers": {
+            "ok": true,
+            "detail": []
+          }
+        }
+      }
+    },
+    "planner_errors": {
+      "exit_code": 0,
+      "timed_out_by_probe": false,
+      "seconds": 20.4,
+      "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\planner_errors\\runs\\executability_probe_20261130_220915_751272",
+      "stdout_tail": "ion accuracy: 1.000000\n[4/7] Initializing budgeted LLM planner\n[5/7] Starting autonomous experiment loop\n      Planning exp_002; remaining budget: 20.00000000 RMB\n      Planner error 1/2: Planner response remained unusable after 1 audited API calls: Planner response did not contain a JSON object.\n      Planning exp_002; remaining budget: 19.99999000 RMB\n      Planner error 2/2: Planner response remained unusable after 1 audited API calls: Planner response did not contain a JSON object.\n      Autonomous loop stopped: planner error limit reached\n[6/7] Selecting best model by validation accuracy\n[7/7] Saving run summary\n\nRun completed successfully.\nDetected modality: tabular\nSelected model: one_hot_logistic_regression\nValidation accuracy: 1.000000\nRun directory: D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\planner_errors\\runs\\executability_probe_20261130_220915_751272\n",
+      "stop_reason.json": {
+        "run_type": "development_run",
+        "reason": "maximum_planner_errors_reached",
+        "stop_detail": null,
+        "adapter_families_seen": [
+          "one_hot"
+        ],
+        "completed_experiments": 1,
+        "successful_experiments": 1,
+        "failed_experiments": 0,
+        "elapsed_seconds": 10.553681700024754,
+        "llm_cost_rmb": "0.00002000",
+        "remaining_budget_rmb": "19.99998000"
+      },
+      "summary.json": {
+        "task_name": "executability_probe",
+        "run_type": "development_run",
+        "modality": "tabular",
+        "planner_mode": "llm",
+        "selected_experiment": "exp_001",
+        "selected_model": "one_hot_logistic_regression",
+        "selection_metric": "accuracy",
+        "validation_metric_value": 1.0,
+        "majority_baseline": {
+          "checked": true,
+          "validation_accuracy": 1.0,
+          "majority_class_accuracy": 0.5,
+          "margin_pp": 50.0,
+          "below_baseline": false
+        },
+        "validation_accuracy": 1.0,
+        "validation_macro_f1": 1.0,
+        "validation_balanced_accuracy": 1.0,
+        "validation_roc_auc": 1.0,
+        "validation_log_loss": 0.08944390670188622,
+        "completed_experiments": 1,
+        "stop_reason": "maximum_planner_errors_reached",
+        "llm_cost_rmb": "0.00002000",
+        "remaining_budget_rmb": "19.99998000",
+        "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\planner_errors\\runs\\executability_probe_20261130_220915_751272",
+        "test_evaluated": false,
+        "warnings": []
+      },
+      "solution_lock.json": {
+        "run_type": "development_run",
+        "selected_experiment": "exp_001",
+        "selected_model": "one_hot_logistic_regression",
+        "selection_metric": "accuracy",
+        "validation_metric_value": 1.0,
+        "validation_accuracy": 1.0,
+        "validation_macro_f1": 1.0,
+        "validation_balanced_accuracy": 1.0,
+        "validation_roc_auc": 1.0,
+        "validation_log_loss": 0.08944390670188622,
+        "decision_rule": {
+          "threshold": null,
+          "applied": false,
+          "objective": "macro_f1",
+          "reason": "validation split has 80 rows, below the 200-row floor for a reliable threshold search",
+          "baseline_value": null,
+          "tuned_value": null,
+          "validation_samples": 80
+        },
+        "selection_test": {
+          "method": "mcnemar_exact",
+          "alpha": 0.05,
+          "n_rows": 80,
+          "selected": "exp_001",
+          "selected_value": 1.0,
+          "significant_over": [],
+          "tied_with": [],
+          "skipped_reason": null,
+          "verdict": "selected_clearly"
+        },
+        "artifact_path": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\planner_errors\\runs\\executability_probe_20261130_220915_751272\\experiments\\exp_001\\pipeline.joblib",
+        "selected_automatically": true,
+        "test_used_for_selection": false,
+        "selection_rule": "Highest validation accuracy; shorter training time breaks exact ties.",
+        "stop_reason": "maximum_planner_errors_reached",
+        "total_experiments": 1,
+        "llm_cost_rmb": "0.00002000",
+        "warnings": [],
+        "majority_baseline": {
+          "checked": true,
+          "validation_accuracy": 1.0,
+          "majority_class_accuracy": 0.5,
+          "margin_pp": 50.0,
+          "below_baseline": false
+        },
+        "solution_locked": true,
+        "locked_at": "2026-11-30T22:09:26.315393+08:00",
+        "test_evaluation_completed": false
+      },
+      "run_state.json": {
+        "task_name": "executability_probe",
+        "status": "completed",
+        "completed_experiment_ids": [
+          "exp_001"
+        ],
+        "in_progress_experiment_id": null,
+        "next_experiment_number": 2,
+        "accumulated_runtime_seconds": 10.57193630002439,
+        "resume_count": 0,
+        "stop_reason": "maximum_planner_errors_reached",
+        "schema_version": 1,
+        "updated_at": "2026-11-30T22:09:26.320085+08:00"
+      },
+      "errors": "{\"timestamp\": \"2026-11-30T22:09:26.272210+08:00\", \"stage\": \"planner\", \"error_type\": \"PlannerResponseError\", \"error_message\": \"Planner response remained unusable after 1 audited API calls: Planner response did not contain a JSON object.\", \"next_experiment_id\": \"exp_002\", \"consecutive_planner_errors\": 1}\n{\"timestamp\": \"2026-11-30T22:09:26.299425+08:00\", \"stage\": \"planner\", \"error_type\": \"PlannerResponseError\", \"error_message\": \"Planner response remained unusable after 1 audited API calls: Planner response did not contain a JSON object.\", \"next_experiment_id\": \"exp_002\", \"consecutive_planner_errors\": 2}\n",
+      "ledger": [
+        {
+          "call_id": "1db9b4cd-67a7-4d07-89fd-c39b50536725",
+          "model": "DeepSeek-V4.1-Flash",
+          "purpose": "exploration",
+          "input_tokens": 10,
+          "output_tokens": 10,
+          "input_price_rmb_per_million": "0.000001",
+          "output_price_rmb_per_million": "1.00",
+          "input_cost_rmb": "0E-8",
+          "output_cost_rmb": "0.00001000",
+          "total_cost_rmb": "0.00001000",
+          "cumulative_cost_rmb": "0.00001000",
+          "remaining_budget_rmb": "19.99999000",
+          "over_budget": false,
+          "pricing_snapshot_date": "2026-10-21",
+          "official_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+        },
+        {
+          "call_id": "c39a18a3-9fc8-4ab6-930a-7a31db14b5d9",
+          "model": "DeepSeek-V4.1-Flash",
+          "purpose": "exploration",
+          "input_tokens": 10,
+          "output_tokens": 10,
+          "input_price_rmb_per_million": "0.000001",
+          "output_price_rmb_per_million": "1.00",
+          "input_cost_rmb": "0E-8",
+          "output_cost_rmb": "0.00001000",
+          "total_cost_rmb": "0.00001000",
+          "cumulative_cost_rmb": "0.00002000",
+          "remaining_budget_rmb": "19.99998000",
+          "over_budget": false,
+          "pricing_snapshot_date": "2026-10-21",
+          "official_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+        }
+      ],
+      "stray_workers_after": [],
+      "mock_calls": 2,
+      "verdict": {
+        "passed": true,
+        "failed_checks": [],
+        "checks": {
+          "process_exited": {
+            "ok": true,
+            "detail": 20.4
+          },
+          "exit_ok": {
+            "ok": true,
+            "detail": 0
+          },
+          "stop_is_planner_errors": {
+            "ok": true,
+            "detail": "maximum_planner_errors_reached"
+          },
+          "model_locked": {
+            "ok": true,
+            "detail": "exp_001"
+          },
+          "two_failed_calls": {
+            "ok": true,
+            "detail": 2
+          },
+          "errors_logged": {
+            "ok": true,
+            "detail": "{\"timestamp\": \"2026-11-30T22:09:26.272210+08:00\", \"stage\": \"planner\", \"error_type\": \"PlannerResponseError\", \"error_message\": \"Planner response remained unusable after 1 audited API calls: Planner resp"
+          }
+        }
+      }
+    },
+    "same_experiment_errors": {
+      "exit_code": 0,
+      "timed_out_by_probe": false,
+      "seconds": 41.7,
+      "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\same_experiment_errors\\runs\\executability_probe_20261130_220942_507981",
+      "stdout_tail": "re\n      Experiment failed; the failure is now part of the planner history.\n      Planning exp_003; remaining budget: 19.99999000 RMB\n      Planner selected: tabular_random_forest\n      Reason: Probe a second model family after the linear baseline.\n      exp_003: one_hot_random_forest (llm_planner)\n      experiment failed: probe injected training failure\n      Experiment failed; the failure is now part of the planner history.\n      Autonomous loop stopped: repeated experiment error limit reached (tabular_random_forest / training_error)\n[6/7] Selecting best model by validation accuracy\n[7/7] Saving run summary\n\nRun completed successfully.\nDetected modality: tabular\nSelected model: one_hot_logistic_regression\nValidation accuracy: 1.000000\nRun directory: D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\same_experiment_errors\\runs\\executability_probe_20261130_220942_507981\n",
+      "stop_reason.json": {
+        "run_type": "development_run",
+        "reason": "maximum_same_experiment_errors_reached",
+        "stop_detail": null,
+        "adapter_families_seen": [
+          "one_hot",
+          "random",
+          "random"
+        ],
+        "completed_experiments": 3,
+        "successful_experiments": 1,
+        "failed_experiments": 2,
+        "elapsed_seconds": 31.488331399974413,
+        "llm_cost_rmb": "0.00002000",
+        "remaining_budget_rmb": "19.99998000"
+      },
+      "summary.json": {
+        "task_name": "executability_probe",
+        "run_type": "development_run",
+        "modality": "tabular",
+        "planner_mode": "llm",
+        "selected_experiment": "exp_001",
+        "selected_model": "one_hot_logistic_regression",
+        "selection_metric": "accuracy",
+        "validation_metric_value": 1.0,
+        "majority_baseline": {
+          "checked": true,
+          "validation_accuracy": 1.0,
+          "majority_class_accuracy": 0.5,
+          "margin_pp": 50.0,
+          "below_baseline": false
+        },
+        "validation_accuracy": 1.0,
+        "validation_macro_f1": 1.0,
+        "validation_balanced_accuracy": 1.0,
+        "validation_roc_auc": 1.0,
+        "validation_log_loss": 0.08944390670188622,
+        "completed_experiments": 3,
+        "stop_reason": "maximum_same_experiment_errors_reached",
+        "llm_cost_rmb": "0.00002000",
+        "remaining_budget_rmb": "19.99998000",
+        "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\same_experiment_errors\\runs\\executability_probe_20261130_220942_507981",
+        "test_evaluated": false,
+        "warnings": []
+      },
+      "solution_lock.json": {
+        "run_type": "development_run",
+        "selected_experiment": "exp_001",
+        "selected_model": "one_hot_logistic_regression",
+        "selection_metric": "accuracy",
+        "validation_metric_value": 1.0,
+        "validation_accuracy": 1.0,
+        "validation_macro_f1": 1.0,
+        "validation_balanced_accuracy": 1.0,
+        "validation_roc_auc": 1.0,
+        "validation_log_loss": 0.08944390670188622,
+        "decision_rule": {
+          "threshold": null,
+          "applied": false,
+          "objective": "macro_f1",
+          "reason": "validation split has 80 rows, below the 200-row floor for a reliable threshold search",
+          "baseline_value": null,
+          "tuned_value": null,
+          "validation_samples": 80
+        },
+        "selection_test": {
+          "method": "mcnemar_exact",
+          "alpha": 0.05,
+          "n_rows": 80,
+          "selected": "exp_001",
+          "selected_value": 1.0,
+          "significant_over": [],
+          "tied_with": [],
+          "skipped_reason": null,
+          "verdict": "selected_clearly"
+        },
+        "artifact_path": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\same_experiment_errors\\runs\\executability_probe_20261130_220942_507981\\experiments\\exp_001\\pipeline.joblib",
+        "selected_automatically": true,
+        "test_used_for_selection": false,
+        "selection_rule": "Highest validation accuracy; shorter training time breaks exact ties.",
+        "stop_reason": "maximum_same_experiment_errors_reached",
+        "total_experiments": 3,
+        "llm_cost_rmb": "0.00002000",
+        "warnings": [],
+        "majority_baseline": {
+          "checked": true,
+          "validation_accuracy": 1.0,
+          "majority_class_accuracy": 0.5,
+          "margin_pp": 50.0,
+          "below_baseline": false
+        },
+        "solution_locked": true,
+        "locked_at": "2026-11-30T22:10:14.001603+08:00",
+        "test_evaluation_completed": false
+      },
+      "run_state.json": {
+        "task_name": "executability_probe",
+        "status": "completed",
+        "completed_experiment_ids": [
+          "exp_001",
+          "exp_002",
+          "exp_003"
+        ],
+        "in_progress_experiment_id": null,
+        "next_experiment_number": 4,
+        "accumulated_runtime_seconds": 31.520255799987353,
+        "resume_count": 0,
+        "stop_reason": "maximum_same_experiment_errors_reached",
+        "schema_version": 1,
+        "updated_at": "2026-11-30T22:10:14.007951+08:00"
+      },
+      "errors": "{\"timestamp\": \"2026-11-30T22:10:03.460622+08:00\", \"stage\": \"experiment\", \"error_type\": \"training_error\", \"error_message\": \"probe injected training failure\", \"experiment_id\": \"exp_002\", \"raw_error_type\": \"RuntimeError\"}\n{\"timestamp\": \"2026-11-30T22:10:13.970813+08:00\", \"stage\": \"experiment\", \"error_type\": \"training_error\", \"error_message\": \"probe injected training failure\", \"experiment_id\": \"exp_003\", \"raw_error_type\": \"RuntimeError\"}\n",
+      "ledger": [
+        {
+          "call_id": "363ee9b4-6602-4cc9-9405-80cfabe6134a",
+          "model": "DeepSeek-V4.1-Flash",
+          "purpose": "exploration",
+          "input_tokens": 10,
+          "output_tokens": 10,
+          "input_price_rmb_per_million": "0.000001",
+          "output_price_rmb_per_million": "1.00",
+          "input_cost_rmb": "0E-8",
+          "output_cost_rmb": "0.00001000",
+          "total_cost_rmb": "0.00001000",
+          "cumulative_cost_rmb": "0.00001000",
+          "remaining_budget_rmb": "19.99999000",
+          "over_budget": false,
+          "pricing_snapshot_date": "2026-10-21",
+          "official_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+        },
+        {
+          "call_id": "a47e9495-5b93-45b9-87fd-beea2aa2cf5b",
+          "model": "DeepSeek-V4.1-Flash",
+          "purpose": "exploration",
+          "input_tokens": 10,
+          "output_tokens": 10,
+          "input_price_rmb_per_million": "0.000001",
+          "output_price_rmb_per_million": "1.00",
+          "input_cost_rmb": "0E-8",
+          "output_cost_rmb": "0.00001000",
+          "total_cost_rmb": "0.00001000",
+          "cumulative_cost_rmb": "0.00002000",
+          "remaining_budget_rmb": "19.99998000",
+          "over_budget": false,
+          "pricing_snapshot_date": "2026-10-21",
+          "official_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+        }
+      ],
+      "stray_workers_after": [],
+      "mock_calls": 2,
+      "verdict": {
+        "passed": true,
+        "failed_checks": [],
+        "checks": {
+          "process_exited": {
+            "ok": true,
+            "detail": 41.7
+          },
+          "stop_is_repeated_error": {
+            "ok": true,
+            "detail": "maximum_same_experiment_errors_reached"
+          },
+          "model_locked": {
+            "ok": true,
+            "detail": "exp_001"
+          },
+          "two_failing_runs": {
+            "ok": true,
+            "detail": 2
+          }
+        }
+      }
+    },
+    "exploration_limit": {
+      "exit_code": 0,
+      "timed_out_by_probe": false,
+      "seconds": 16.7,
+      "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\exploration_limit\\runs\\executability_probe_20261130_221029_256622",
+      "stdout_tail": "[1/7] Loading task configuration\n[2/7] Inspecting data\n      Detected modality: tabular\n[3/7] Running initial deterministic experiments\n      exp_001: one_hot_logistic_regression (deterministic)\n      validation accuracy: 1.000000\n[4/7] Initializing budgeted LLM planner\n[5/7] Starting autonomous experiment loop\n      Planning exp_002; remaining budget: 20.00000000 RMB\n      Autonomous loop stopped: LLM budget exhausted\n[6/7] Selecting best model by validation accuracy\n[7/7] Saving run summary\n\nRun completed successfully.\nDetected modality: tabular\nSelected model: one_hot_logistic_regression\nValidation accuracy: 1.000000\nRun directory: D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\exploration_limit\\runs\\executability_probe_20261130_221029_256622\n",
+      "stop_reason.json": {
+        "run_type": "development_run",
+        "reason": "llm_budget_exhausted",
+        "stop_detail": null,
+        "adapter_families_seen": [
+          "one_hot"
+        ],
+        "completed_experiments": 1,
+        "successful_experiments": 1,
+        "failed_experiments": 0,
+        "elapsed_seconds": 7.260811899905093,
+        "llm_cost_rmb": "0",
+        "remaining_budget_rmb": "20.00000000"
+      },
+      "summary.json": {
+        "task_name": "executability_probe",
+        "run_type": "development_run",
+        "modality": "tabular",
+        "planner_mode": "llm",
+        "selected_experiment": "exp_001",
+        "selected_model": "one_hot_logistic_regression",
+        "selection_metric": "accuracy",
+        "validation_metric_value": 1.0,
+        "majority_baseline": {
+          "checked": true,
+          "validation_accuracy": 1.0,
+          "majority_class_accuracy": 0.5,
+          "margin_pp": 50.0,
+          "below_baseline": false
+        },
+        "validation_accuracy": 1.0,
+        "validation_macro_f1": 1.0,
+        "validation_balanced_accuracy": 1.0,
+        "validation_roc_auc": 1.0,
+        "validation_log_loss": 0.08944390670188622,
+        "completed_experiments": 1,
+        "stop_reason": "llm_budget_exhausted",
+        "llm_cost_rmb": "0",
+        "remaining_budget_rmb": "20.00000000",
+        "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\exploration_limit\\runs\\executability_probe_20261130_221029_256622",
+        "test_evaluated": false,
+        "warnings": []
+      },
+      "solution_lock.json": {
+        "run_type": "development_run",
+        "selected_experiment": "exp_001",
+        "selected_model": "one_hot_logistic_regression",
+        "selection_metric": "accuracy",
+        "validation_metric_value": 1.0,
+        "validation_accuracy": 1.0,
+        "validation_macro_f1": 1.0,
+        "validation_balanced_accuracy": 1.0,
+        "validation_roc_auc": 1.0,
+        "validation_log_loss": 0.08944390670188622,
+        "decision_rule": {
+          "threshold": null,
+          "applied": false,
+          "objective": "macro_f1",
+          "reason": "validation split has 80 rows, below the 200-row floor for a reliable threshold search",
+          "baseline_value": null,
+          "tuned_value": null,
+          "validation_samples": 80
+        },
+        "selection_test": {
+          "method": "mcnemar_exact",
+          "alpha": 0.05,
+          "n_rows": 80,
+          "selected": "exp_001",
+          "selected_value": 1.0,
+          "significant_over": [],
+          "tied_with": [],
+          "skipped_reason": null,
+          "verdict": "selected_clearly"
+        },
+        "artifact_path": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\exploration_limit\\runs\\executability_probe_20261130_221029_256622\\experiments\\exp_001\\pipeline.joblib",
+        "selected_automatically": true,
+        "test_used_for_selection": false,
+        "selection_rule": "Highest validation accuracy; shorter training time breaks exact ties.",
+        "stop_reason": "llm_budget_exhausted",
+        "total_experiments": 1,
+        "llm_cost_rmb": "0",
+        "warnings": [],
+        "majority_baseline": {
+          "checked": true,
+          "validation_accuracy": 1.0,
+          "majority_class_accuracy": 0.5,
+          "margin_pp": 50.0,
+          "below_baseline": false
+        },
+        "solution_locked": true,
+        "locked_at": "2026-11-30T22:10:36.497875+08:00",
+        "test_evaluation_completed": false
+      },
+      "run_state.json": {
+        "task_name": "executability_probe",
+        "status": "completed",
+        "completed_experiment_ids": [
+          "exp_001"
+        ],
+        "in_progress_experiment_id": null,
+        "next_experiment_number": 2,
+        "accumulated_runtime_seconds": 7.2676585000008345,
+        "resume_count": 0,
+        "stop_reason": "llm_budget_exhausted",
+        "schema_version": 1,
+        "updated_at": "2026-11-30T22:10:36.501345+08:00"
+      },
+      "errors": "{\"timestamp\": \"2026-11-30T22:10:36.491829+08:00\", \"stage\": \"planner_budget\", \"error_type\": \"BudgetExceededError\", \"error_message\": \"Exploration call rejected: projected cost 0.00100001 RMB exceeds exploration limit 0.0001 RMB.\", \"next_experiment_id\": \"exp_002\", \"remaining_budget_rmb\": \"20.00000000\"}\n",
+      "ledger": [],
+      "stray_workers_after": [],
+      "mock_calls": 0,
+      "verdict": {
+        "passed": true,
+        "failed_checks": [],
+        "checks": {
+          "process_exited": {
+            "ok": true,
+            "detail": 16.7
+          },
+          "stop_is_budget": {
+            "ok": true,
+            "detail": "llm_budget_exhausted"
+          },
+          "exploration_message": {
+            "ok": true,
+            "detail": "\"timestamp\": \"2026-11-30T22:10:36.491829+08:00\", \"stage\": \"planner_budget\", \"error_type\": \"BudgetExceededError\", \"error_message\": \"Exploration call rejected: projected cost 0.00100001 RMB exceeds exploration limit 0.0001 RMB.\", \"next_experiment_id\": \"exp_002\", \"remaining_budget_rmb\": \"20.00000000\"}\n"
+          },
+          "no_call_made": {
+            "ok": true,
+            "detail": 0
+          },
+          "ledger_empty": {
+            "ok": true,
+            "detail": 0
+          },
+          "model_locked": {
+            "ok": true,
+            "detail": "exp_001"
+          }
+        }
+      }
+    },
+    "actual_over_budget": {
+      "exit_code": 0,
+      "timed_out_by_probe": false,
+      "seconds": 10.8,
+      "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\actual_over_budget\\runs\\executability_probe_20261130_221046_095147",
+      "stdout_tail": "[1/7] Loading task configuration\n[2/7] Inspecting data\n      Detected modality: tabular\n[3/7] Running initial deterministic experiments\n      exp_001: one_hot_logistic_regression (deterministic)\n      validation accuracy: 1.000000\n[4/7] Initializing budgeted LLM planner\n[5/7] Starting autonomous experiment loop\n      Planning exp_002; remaining budget: 0.00150000 RMB\n      Autonomous loop stopped: LLM budget exhausted\n[6/7] Selecting best model by validation accuracy\n[7/7] Saving run summary\n\nRun completed successfully.\nDetected modality: tabular\nSelected model: one_hot_logistic_regression\nValidation accuracy: 1.000000\nRun directory: D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\actual_over_budget\\runs\\executability_probe_20261130_221046_095147\n",
+      "stop_reason.json": {
+        "run_type": "development_run",
+        "reason": "llm_budget_exhausted",
+        "stop_detail": null,
+        "adapter_families_seen": [
+          "one_hot"
+        ],
+        "completed_experiments": 1,
+        "successful_experiments": 1,
+        "failed_experiments": 0,
+        "elapsed_seconds": 5.454117999994196,
+        "llm_cost_rmb": "0.00500000",
+        "remaining_budget_rmb": "-0.00350000"
+      },
+      "summary.json": {
+        "task_name": "executability_probe",
+        "run_type": "development_run",
+        "modality": "tabular",
+        "planner_mode": "llm",
+        "selected_experiment": "exp_001",
+        "selected_model": "one_hot_logistic_regression",
+        "selection_metric": "accuracy",
+        "validation_metric_value": 1.0,
+        "majority_baseline": {
+          "checked": true,
+          "validation_accuracy": 1.0,
+          "majority_class_accuracy": 0.5,
+          "margin_pp": 50.0,
+          "below_baseline": false
+        },
+        "validation_accuracy": 1.0,
+        "validation_macro_f1": 1.0,
+        "validation_balanced_accuracy": 1.0,
+        "validation_roc_auc": 1.0,
+        "validation_log_loss": 0.08944390670188622,
+        "completed_experiments": 1,
+        "stop_reason": "llm_budget_exhausted",
+        "llm_cost_rmb": "0.00500000",
+        "remaining_budget_rmb": "-0.00350000",
+        "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\actual_over_budget\\runs\\executability_probe_20261130_221046_095147",
+        "test_evaluated": false,
+        "warnings": []
+      },
+      "solution_lock.json": {
+        "run_type": "development_run",
+        "selected_experiment": "exp_001",
+        "selected_model": "one_hot_logistic_regression",
+        "selection_metric": "accuracy",
+        "validation_metric_value": 1.0,
+        "validation_accuracy": 1.0,
+        "validation_macro_f1": 1.0,
+        "validation_balanced_accuracy": 1.0,
+        "validation_roc_auc": 1.0,
+        "validation_log_loss": 0.08944390670188622,
+        "decision_rule": {
+          "threshold": null,
+          "applied": false,
+          "objective": "macro_f1",
+          "reason": "validation split has 80 rows, below the 200-row floor for a reliable threshold search",
+          "baseline_value": null,
+          "tuned_value": null,
+          "validation_samples": 80
+        },
+        "selection_test": {
+          "method": "mcnemar_exact",
+          "alpha": 0.05,
+          "n_rows": 80,
+          "selected": "exp_001",
+          "selected_value": 1.0,
+          "significant_over": [],
+          "tied_with": [],
+          "skipped_reason": null,
+          "verdict": "selected_clearly"
+        },
+        "artifact_path": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\actual_over_budget\\runs\\executability_probe_20261130_221046_095147\\experiments\\exp_001\\pipeline.joblib",
+        "selected_automatically": true,
+        "test_used_for_selection": false,
+        "selection_rule": "Highest validation accuracy; shorter training time breaks exact ties.",
+        "stop_reason": "llm_budget_exhausted",
+        "total_experiments": 1,
+        "llm_cost_rmb": "0.00500000",
+        "warnings": [],
+        "majority_baseline": {
+          "checked": true,
+          "validation_accuracy": 1.0,
+          "majority_class_accuracy": 0.5,
+          "margin_pp": 50.0,
+          "below_baseline": false
+        },
+        "solution_locked": true,
+        "locked_at": "2026-11-30T22:10:51.552608+08:00",
+        "test_evaluation_completed": false
+      },
+      "run_state.json": {
+        "task_name": "executability_probe",
+        "status": "completed",
+        "completed_experiment_ids": [
+          "exp_001"
+        ],
+        "in_progress_experiment_id": null,
+        "next_experiment_number": 2,
+        "accumulated_runtime_seconds": 5.462057800032198,
+        "resume_count": 0,
+        "stop_reason": "llm_budget_exhausted",
+        "schema_version": 1,
+        "updated_at": "2026-11-30T22:10:51.555155+08:00"
+      },
+      "errors": "{\"timestamp\": \"2026-11-30T22:10:51.544572+08:00\", \"stage\": \"planner_budget\", \"error_type\": \"BudgetExceededError\", \"error_message\": \"Actual usage exceeded the hard budget limit. Cumulative spend 0.00500000 RMB against a limit of 0.0015 RMB; the call is recorded and no further calls will be authorised.\", \"next_experiment_id\": \"exp_002\", \"remaining_budget_rmb\": \"-0.00350000\"}\n",
+      "ledger": [
+        {
+          "call_id": "a7df5c0c-8638-4528-9d9e-6005ec521a7b",
+          "model": "DeepSeek-V4.1-Flash",
+          "purpose": "exploration",
+          "input_tokens": 10,
+          "output_tokens": 5000,
+          "input_price_rmb_per_million": "0.000001",
+          "output_price_rmb_per_million": "1.00",
+          "input_cost_rmb": "0E-8",
+          "output_cost_rmb": "0.00500000",
+          "total_cost_rmb": "0.00500000",
+          "cumulative_cost_rmb": "0.00500000",
+          "remaining_budget_rmb": "-0.00350000",
+          "over_budget": true,
+          "pricing_snapshot_date": "2026-10-21",
+          "official_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+        }
+      ],
+      "stray_workers_after": [],
+      "mock_calls": 1,
+      "verdict": {
+        "passed": true,
+        "failed_checks": [],
+        "checks": {
+          "process_exited": {
+            "ok": true,
+            "detail": 10.8
+          },
+          "stop_is_budget": {
+            "ok": true,
+            "detail": "llm_budget_exhausted"
+          },
+          "ledger_flags_over_budget": {
+            "ok": true,
+            "detail": [
+              {
+                "call_id": "a7df5c0c-8638-4528-9d9e-6005ec521a7b",
+                "model": "DeepSeek-V4.1-Flash",
+                "purpose": "exploration",
+                "input_tokens": 10,
+                "output_tokens": 5000,
+                "input_price_rmb_per_million": "0.000001",
+                "output_price_rmb_per_million": "1.00",
+                "input_cost_rmb": "0E-8",
+                "output_cost_rmb": "0.00500000",
+                "total_cost_rmb": "0.00500000",
+                "cumulative_cost_rmb": "0.00500000",
+                "remaining_budget_rmb": "-0.00350000",
+                "over_budget": true,
+                "pricing_snapshot_date": "2026-10-21",
+                "official_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+              }
+            ]
+          },
+          "only_one_call": {
+            "ok": true,
+            "detail": 1
+          },
+          "model_locked": {
+            "ok": true,
+            "detail": "exp_001"
+          },
+          "error_names_actual_usage": {
+            "ok": true,
+            "detail": " \"error_type\": \"BudgetExceededError\", \"error_message\": \"Actual usage exceeded the hard budget limit. Cumulative spend 0.00500000 RMB against a limit of 0.0015 RMB; the call is recorded and no further calls will be authorised.\", \"next_experiment_id\": \"exp_002\", \"remaining_budget_rmb\": \"-0.00350000\"}\n"
+          }
+        }
+      }
+    },
+    "budget_after_planned_experiment": {
+      "exit_code": 0,
+      "timed_out_by_probe": false,
+      "seconds": 16.9,
+      "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\budget_after_experiment\\runs\\executability_probe_20261130_221101_092935",
+      "stdout_tail": "   validation accuracy: 1.000000\n[4/7] Initializing budgeted LLM planner\n[5/7] Starting autonomous experiment loop\n      Planning exp_002; remaining budget: 0.00150000 RMB\n      Planner selected: tabular_random_forest\n      Reason: Probe a second model family after the linear baseline.\n      exp_002: one_hot_random_forest (llm_planner)\n      validation accuracy: 0.962500\n      Experiment completed; validation accuracy: 0.962500\n      Planning exp_003; remaining budget: 0.00030000 RMB\n      Autonomous loop stopped: LLM budget exhausted\n[6/7] Selecting best model by validation accuracy\n[7/7] Saving run summary\n\nRun completed successfully.\nDetected modality: tabular\nSelected model: one_hot_logistic_regression\nValidation accuracy: 1.000000\nRun directory: D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\budget_after_experiment\\runs\\executability_probe_20261130_221101_092935\n",
+      "stop_reason.json": {
+        "run_type": "development_run",
+        "reason": "llm_budget_exhausted",
+        "stop_detail": {
+          "consecutive_without_improvement": 1,
+          "family_changes_seen": 1
+        },
+        "adapter_families_seen": [
+          "one_hot",
+          "random"
+        ],
+        "completed_experiments": 2,
+        "successful_experiments": 2,
+        "failed_experiments": 0,
+        "elapsed_seconds": 11.298920599976555,
+        "llm_cost_rmb": "0.00120000",
+        "remaining_budget_rmb": "0.00030000"
+      },
+      "summary.json": {
+        "task_name": "executability_probe",
+        "run_type": "development_run",
+        "modality": "tabular",
+        "planner_mode": "llm",
+        "selected_experiment": "exp_001",
+        "selected_model": "one_hot_logistic_regression",
+        "selection_metric": "accuracy",
+        "validation_metric_value": 1.0,
+        "majority_baseline": {
+          "checked": true,
+          "validation_accuracy": 1.0,
+          "majority_class_accuracy": 0.5,
+          "margin_pp": 50.0,
+          "below_baseline": false
+        },
+        "validation_accuracy": 1.0,
+        "validation_macro_f1": 1.0,
+        "validation_balanced_accuracy": 1.0,
+        "validation_roc_auc": 1.0,
+        "validation_log_loss": 0.08944390670188622,
+        "completed_experiments": 2,
+        "stop_reason": "llm_budget_exhausted",
+        "llm_cost_rmb": "0.00120000",
+        "remaining_budget_rmb": "0.00030000",
+        "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\budget_after_experiment\\runs\\executability_probe_20261130_221101_092935",
+        "test_evaluated": false,
+        "warnings": []
+      },
+      "solution_lock.json": {
+        "run_type": "development_run",
+        "selected_experiment": "exp_001",
+        "selected_model": "one_hot_logistic_regression",
+        "selection_metric": "accuracy",
+        "validation_metric_value": 1.0,
+        "validation_accuracy": 1.0,
+        "validation_macro_f1": 1.0,
+        "validation_balanced_accuracy": 1.0,
+        "validation_roc_auc": 1.0,
+        "validation_log_loss": 0.08944390670188622,
+        "decision_rule": {
+          "threshold": null,
+          "applied": false,
+          "objective": "macro_f1",
+          "reason": "validation split has 80 rows, below the 200-row floor for a reliable threshold search",
+          "baseline_value": null,
+          "tuned_value": null,
+          "validation_samples": 80
+        },
+        "selection_test": {
+          "method": "mcnemar_exact",
+          "alpha": 0.05,
+          "n_rows": 80,
+          "selected": "exp_001",
+          "selected_value": 1.0,
+          "significant_over": [],
+          "tied_with": [
+            {
+              "challenger": "exp_002",
+              "p_value": 0.25,
+              "value_delta": 0.03749999999999998
+            }
+          ],
+          "skipped_reason": null,
+          "verdict": "selected_but_tied"
+        },
+        "artifact_path": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\budget_after_experiment\\runs\\executability_probe_20261130_221101_092935\\experiments\\exp_001\\pipeline.joblib",
+        "selected_automatically": true,
+        "test_used_for_selection": false,
+        "selection_rule": "Highest validation accuracy; shorter training time breaks exact ties.",
+        "stop_reason": "llm_budget_exhausted",
+        "total_experiments": 2,
+        "llm_cost_rmb": "0.00120000",
+        "warnings": [],
+        "majority_baseline": {
+          "checked": true,
+          "validation_accuracy": 1.0,
+          "majority_class_accuracy": 0.5,
+          "margin_pp": 50.0,
+          "below_baseline": false
+        },
+        "solution_locked": true,
+        "locked_at": "2026-11-30T22:11:12.387871+08:00",
+        "test_evaluation_completed": false
+      },
+      "run_state.json": {
+        "task_name": "executability_probe",
+        "status": "completed",
+        "completed_experiment_ids": [
+          "exp_001",
+          "exp_002"
+        ],
+        "in_progress_experiment_id": null,
+        "next_experiment_number": 3,
+        "accumulated_runtime_seconds": 11.312694399966858,
+        "resume_count": 0,
+        "stop_reason": "llm_budget_exhausted",
+        "schema_version": 1,
+        "updated_at": "2026-11-30T22:11:12.392490+08:00"
+      },
+      "errors": "{\"timestamp\": \"2026-11-30T22:11:12.375729+08:00\", \"stage\": \"planner_budget\", \"error_type\": \"BudgetExceededError\", \"error_message\": \"Call rejected: projected cost 0.00220001 RMB exceeds hard limit 0.0015 RMB.\", \"next_experiment_id\": \"exp_003\", \"remaining_budget_rmb\": \"0.00030000\"}\n",
+      "ledger": [
+        {
+          "call_id": "ff9c21b7-e443-4612-80d5-ac0394c960ac",
+          "model": "DeepSeek-V4.1-Flash",
+          "purpose": "exploration",
+          "input_tokens": 10,
+          "output_tokens": 1200,
+          "input_price_rmb_per_million": "0.000001",
+          "output_price_rmb_per_million": "1.00",
+          "input_cost_rmb": "0E-8",
+          "output_cost_rmb": "0.00120000",
+          "total_cost_rmb": "0.00120000",
+          "cumulative_cost_rmb": "0.00120000",
+          "remaining_budget_rmb": "0.00030000",
+          "over_budget": false,
+          "pricing_snapshot_date": "2026-10-21",
+          "official_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+        }
+      ],
+      "stray_workers_after": [],
+      "mock_calls": 1,
+      "verdict": {
+        "passed": true,
+        "failed_checks": [],
+        "checks": {
+          "process_exited": {
+            "ok": true,
+            "detail": 16.9
+          },
+          "planned_experiment_succeeded": {
+            "ok": true,
+            "detail": "success"
+          },
+          "stop_is_budget": {
+            "ok": true,
+            "detail": "llm_budget_exhausted"
+          },
+          "second_call_not_sent": {
+            "ok": true,
+            "detail": 1
+          },
+          "within_cap": {
+            "ok": true,
+            "detail": [
+              {
+                "call_id": "ff9c21b7-e443-4612-80d5-ac0394c960ac",
+                "model": "DeepSeek-V4.1-Flash",
+                "purpose": "exploration",
+                "input_tokens": 10,
+                "output_tokens": 1200,
+                "input_price_rmb_per_million": "0.000001",
+                "output_price_rmb_per_million": "1.00",
+                "input_cost_rmb": "0E-8",
+                "output_cost_rmb": "0.00120000",
+                "total_cost_rmb": "0.00120000",
+                "cumulative_cost_rmb": "0.00120000",
+                "remaining_budget_rmb": "0.00030000",
+                "over_budget": false,
+                "pricing_snapshot_date": "2026-10-21",
+                "official_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+              }
+            ]
+          },
+          "model_locked": {
+            "ok": true,
+            "detail": "exp_001"
+          }
+        }
+      }
+    },
+    "resume_after_kill": {
+      "exit_code": 0,
+      "timed_out_by_probe": false,
+      "seconds": 14.6,
+      "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\resume_after_kill\\runs\\executability_probe_20261130_221122_734452",
+      "stdout_tail": "[1/7] Loading task configuration\n[2/7] Inspecting data\n      Detected modality: tabular\n      Recovered 1 completed experiments; resume count: 1\n      Resuming incomplete experiment: exp_002\n      exp_002: one_hot_extra_trees (deterministic)\n      validation accuracy: 0.987500\n[3/7] Running initial deterministic experiments\n      exp_001: already completed; skipping\n      exp_002: already completed; skipping\n[4/7] Deterministic planner mode selected\n[6/7] Selecting best model by validation accuracy\n[7/7] Saving run summary\n\nRun completed successfully.\nDetected modality: tabular\nSelected model: one_hot_logistic_regression\nValidation accuracy: 1.000000\nRun directory: D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\resume_after_kill\\runs\\executability_probe_20261130_221122_734452\n",
+      "stop_reason.json": {
+        "run_type": "development_run",
+        "reason": "deterministic_mode_completed",
+        "stop_detail": null,
+        "adapter_families_seen": [
+          "one_hot",
+          "extra"
+        ],
+        "completed_experiments": 2,
+        "successful_experiments": 2,
+        "failed_experiments": 0,
+        "elapsed_seconds": 14.066450800048187,
+        "llm_cost_rmb": "0.00000000",
+        "remaining_budget_rmb": null
+      },
+      "summary.json": {
+        "task_name": "executability_probe",
+        "run_type": "development_run",
+        "modality": "tabular",
+        "planner_mode": "deterministic",
+        "selected_experiment": "exp_001",
+        "selected_model": "one_hot_logistic_regression",
+        "selection_metric": "accuracy",
+        "validation_metric_value": 1.0,
+        "majority_baseline": {
+          "checked": true,
+          "validation_accuracy": 1.0,
+          "majority_class_accuracy": 0.5,
+          "margin_pp": 50.0,
+          "below_baseline": false
+        },
+        "validation_accuracy": 1.0,
+        "validation_macro_f1": 1.0,
+        "validation_balanced_accuracy": 1.0,
+        "validation_roc_auc": 1.0,
+        "validation_log_loss": 0.08944390670188622,
+        "completed_experiments": 2,
+        "stop_reason": "deterministic_mode_completed",
+        "llm_cost_rmb": "0.00000000",
+        "remaining_budget_rmb": null,
+        "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\resume_after_kill\\runs\\executability_probe_20261130_221122_734452",
+        "test_evaluated": false,
+        "warnings": []
+      },
+      "solution_lock.json": {
+        "run_type": "development_run",
+        "selected_experiment": "exp_001",
+        "selected_model": "one_hot_logistic_regression",
+        "selection_metric": "accuracy",
+        "validation_metric_value": 1.0,
+        "validation_accuracy": 1.0,
+        "validation_macro_f1": 1.0,
+        "validation_balanced_accuracy": 1.0,
+        "validation_roc_auc": 1.0,
+        "validation_log_loss": 0.08944390670188622,
+        "decision_rule": {
+          "threshold": null,
+          "applied": false,
+          "objective": "macro_f1",
+          "reason": "validation split has 80 rows, below the 200-row floor for a reliable threshold search",
+          "baseline_value": null,
+          "tuned_value": null,
+          "validation_samples": 80
+        },
+        "selection_test": {
+          "method": "mcnemar_exact",
+          "alpha": 0.05,
+          "n_rows": 80,
+          "selected": "exp_001",
+          "selected_value": 1.0,
+          "significant_over": [],
+          "tied_with": [
+            {
+              "challenger": "exp_002",
+              "p_value": 1.0,
+              "value_delta": 0.012499999999999956
+            }
+          ],
+          "skipped_reason": null,
+          "verdict": "selected_but_tied"
+        },
+        "artifact_path": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\resume_after_kill\\runs\\executability_probe_20261130_221122_734452\\experiments\\exp_001\\pipeline.joblib",
+        "selected_automatically": true,
+        "test_used_for_selection": false,
+        "selection_rule": "Highest validation accuracy; shorter training time breaks exact ties.",
+        "stop_reason": "deterministic_mode_completed",
+        "total_experiments": 2,
+        "llm_cost_rmb": "0.00000000",
+        "warnings": [],
+        "majority_baseline": {
+          "checked": true,
+          "validation_accuracy": 1.0,
+          "majority_class_accuracy": 0.5,
+          "margin_pp": 50.0,
+          "below_baseline": false
+        },
+        "solution_locked": true,
+        "locked_at": "2026-11-30T22:11:46.113203+08:00",
+        "test_evaluation_completed": false
+      },
+      "run_state.json": {
+        "task_name": "executability_probe",
+        "status": "completed",
+        "completed_experiment_ids": [
+          "exp_001",
+          "exp_002"
+        ],
+        "in_progress_experiment_id": null,
+        "next_experiment_number": 3,
+        "accumulated_runtime_seconds": 14.080947400070727,
+        "resume_count": 1,
+        "stop_reason": "deterministic_mode_completed",
+        "schema_version": 1,
+        "updated_at": "2026-11-30T22:11:46.119795+08:00"
+      },
+      "errors": "",
+      "ledger": [],
+      "first_phase_seconds": 29.3,
+      "stray_workers_after_kill": [],
+      "stray_workers_after": [],
+      "verdict": {
+        "passed": true,
+        "failed_checks": [],
+        "checks": {
+          "killed_clean": {
+            "ok": true,
+            "detail": []
+          },
+          "resume_exited": {
+            "ok": true,
+            "detail": 0
+          },
+          "skipped_exp001": {
+            "ok": true,
+            "detail": "ping\n[4/7] Deterministic planner mode selected\n[6/7] Selecting best model by validation accuracy\n[7/7] Saving run summary\n\nRun completed successfully.\nDetected modality: tabular\nSelected model: one_hot_logistic_regression\nValidation accuracy: 1.000000\nRun directory: D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\resume_after_kill\\runs\\executability_probe_20261130_221122_734452\n"
+          },
+          "exp001_not_rewritten": {
+            "ok": true,
+            "detail": [
+              1796047888.3855467,
+              1796047888.3855467
+            ]
+          },
+          "resume_count": {
+            "ok": true,
+            "detail": 1
+          },
+          "model_locked": {
+            "ok": true,
+            "detail": "exp_001"
+          }
+        }
+      }
+    },
+    "resume_no_double_charge": {
+      "exit_code": 0,
+      "timed_out_by_probe": false,
+      "seconds": 23.0,
+      "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\resume_ledger\\runs\\executability_probe_20261130_221202_480749",
+      "stdout_tail": "[1/7] Loading task configuration\n[2/7] Inspecting data\n      Detected modality: tabular\n      Recovered 1 completed experiments; resume count: 1\n      Resuming incomplete experiment: exp_002\n      exp_002: one_hot_random_forest (llm_planner)\n      validation accuracy: 0.962500\n[3/7] Running initial deterministic experiments\n      exp_001: already completed; skipping\n[4/7] Initializing budgeted LLM planner\n[5/7] Starting autonomous experiment loop\n      Autonomous loop stopped: maximum_experiments_reached\n[6/7] Selecting best model by validation accuracy\n[7/7] Saving run summary\n\nRun completed successfully.\nDetected modality: tabular\nSelected model: one_hot_logistic_regression\nValidation accuracy: 1.000000\nRun directory: D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\resume_ledger\\runs\\executability_probe_20261130_221202_480749\n",
+      "stop_reason.json": {
+        "run_type": "development_run",
+        "reason": "maximum_experiments_reached",
+        "stop_detail": {
+          "experiments": 2,
+          "limit": 2
+        },
+        "adapter_families_seen": [
+          "one_hot",
+          "random"
+        ],
+        "completed_experiments": 2,
+        "successful_experiments": 2,
+        "failed_experiments": 0,
+        "elapsed_seconds": 22.866959500010125,
+        "llm_cost_rmb": "0.00002000",
+        "remaining_budget_rmb": "19.99998000"
+      },
+      "summary.json": {
+        "task_name": "executability_probe",
+        "run_type": "development_run",
+        "modality": "tabular",
+        "planner_mode": "llm",
+        "selected_experiment": "exp_001",
+        "selected_model": "one_hot_logistic_regression",
+        "selection_metric": "accuracy",
+        "validation_metric_value": 1.0,
+        "majority_baseline": {
+          "checked": true,
+          "validation_accuracy": 1.0,
+          "majority_class_accuracy": 0.5,
+          "margin_pp": 50.0,
+          "below_baseline": false
+        },
+        "validation_accuracy": 1.0,
+        "validation_macro_f1": 1.0,
+        "validation_balanced_accuracy": 1.0,
+        "validation_roc_auc": 1.0,
+        "validation_log_loss": 0.08944390670188622,
+        "completed_experiments": 2,
+        "stop_reason": "maximum_experiments_reached",
+        "llm_cost_rmb": "0.00002000",
+        "remaining_budget_rmb": "19.99998000",
+        "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\resume_ledger\\runs\\executability_probe_20261130_221202_480749",
+        "test_evaluated": false,
+        "warnings": []
+      },
+      "solution_lock.json": {
+        "run_type": "development_run",
+        "selected_experiment": "exp_001",
+        "selected_model": "one_hot_logistic_regression",
+        "selection_metric": "accuracy",
+        "validation_metric_value": 1.0,
+        "validation_accuracy": 1.0,
+        "validation_macro_f1": 1.0,
+        "validation_balanced_accuracy": 1.0,
+        "validation_roc_auc": 1.0,
+        "validation_log_loss": 0.08944390670188622,
+        "decision_rule": {
+          "threshold": null,
+          "applied": false,
+          "objective": "macro_f1",
+          "reason": "validation split has 80 rows, below the 200-row floor for a reliable threshold search",
+          "baseline_value": null,
+          "tuned_value": null,
+          "validation_samples": 80
+        },
+        "selection_test": {
+          "method": "mcnemar_exact",
+          "alpha": 0.05,
+          "n_rows": 80,
+          "selected": "exp_001",
+          "selected_value": 1.0,
+          "significant_over": [],
+          "tied_with": [
+            {
+              "challenger": "exp_002",
+              "p_value": 0.25,
+              "value_delta": 0.03749999999999998
+            }
+          ],
+          "skipped_reason": null,
+          "verdict": "selected_but_tied"
+        },
+        "artifact_path": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\resume_ledger\\runs\\executability_probe_20261130_221202_480749\\experiments\\exp_001\\pipeline.joblib",
+        "selected_automatically": true,
+        "test_used_for_selection": false,
+        "selection_rule": "Highest validation accuracy; shorter training time breaks exact ties.",
+        "stop_reason": "maximum_experiments_reached",
+        "total_experiments": 2,
+        "llm_cost_rmb": "0.00002000",
+        "warnings": [],
+        "majority_baseline": {
+          "checked": true,
+          "validation_accuracy": 1.0,
+          "majority_class_accuracy": 0.5,
+          "margin_pp": 50.0,
+          "below_baseline": false
+        },
+        "solution_locked": true,
+        "locked_at": "2026-11-30T22:12:36.108789+08:00",
+        "test_evaluation_completed": false
+      },
+      "run_state.json": {
+        "task_name": "executability_probe",
+        "status": "completed",
+        "completed_experiment_ids": [
+          "exp_001",
+          "exp_002"
+        ],
+        "in_progress_experiment_id": null,
+        "next_experiment_number": 3,
+        "accumulated_runtime_seconds": 22.881210300023668,
+        "resume_count": 1,
+        "stop_reason": "maximum_experiments_reached",
+        "schema_version": 1,
+        "updated_at": "2026-11-30T22:12:36.113621+08:00"
+      },
+      "errors": "",
+      "ledger": [
+        {
+          "call_id": "d647a5b4-4c30-4582-8ca8-f4cc89ea7c05",
+          "model": "DeepSeek-V4.1-Flash",
+          "purpose": "exploration",
+          "input_tokens": 10,
+          "output_tokens": 20,
+          "input_price_rmb_per_million": "0.000001",
+          "output_price_rmb_per_million": "1.00",
+          "input_cost_rmb": "0E-8",
+          "output_cost_rmb": "0.00002000",
+          "total_cost_rmb": "0.00002000",
+          "cumulative_cost_rmb": "0.00002000",
+          "remaining_budget_rmb": "19.99998000",
+          "over_budget": false,
+          "pricing_snapshot_date": "2026-10-21",
+          "official_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+        }
+      ],
+      "lines_before": 1,
+      "calls_before": 1,
+      "mock_calls_after": 1,
+      "verdict": {
+        "passed": true,
+        "failed_checks": [],
+        "checks": {
+          "resume_exited": {
+            "ok": true,
+            "detail": 0
+          },
+          "ledger_not_duplicated": {
+            "ok": true,
+            "detail": [
+              1,
+              1
+            ]
+          },
+          "no_second_api_call": {
+            "ok": true,
+            "detail": [
+              1,
+              1
+            ]
+          },
+          "cost_unchanged": {
+            "ok": true,
+            "detail": [
+              "0.00002000",
+              "0.00002000"
+            ]
+          },
+          "stop_reason_matches_ledger": {
+            "ok": true,
+            "detail": [
+              "0.00002000",
+              "0.00002000"
+            ]
+          },
+          "model_locked": {
+            "ok": true,
+            "detail": "exp_001"
+          }
+        }
+      }
+    },
+    "maximum_runtime": {
+      "exit_code": 0,
+      "timed_out_by_probe": false,
+      "seconds": 93.5,
+      "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\runtime_limit\\runs\\executability_probe_20261130_221248_496266",
+      "stdout_tail": "[1/7] Loading task configuration\n[2/7] Inspecting data\n      Detected modality: tabular\n[3/7] Running initial deterministic experiments\n      exp_001: one_hot_logistic_regression (deterministic)\n      validation accuracy: 1.000000\n[4/7] Initializing budgeted LLM planner\n[5/7] Starting autonomous experiment loop\n      Autonomous loop stopped: maximum_runtime_reached\n[6/7] Selecting best model by validation accuracy\n[7/7] Saving run summary\n\nRun completed successfully.\nDetected modality: tabular\nSelected model: one_hot_logistic_regression\nValidation accuracy: 1.000000\nRun directory: D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\runtime_limit\\runs\\executability_probe_20261130_221248_496266\n",
+      "stop_reason.json": {
+        "run_type": "development_run",
+        "reason": "maximum_runtime_reached",
+        "stop_detail": {
+          "elapsed_seconds": 81.8,
+          "limit_seconds": 60
+        },
+        "adapter_families_seen": [
+          "one_hot"
+        ],
+        "completed_experiments": 1,
+        "successful_experiments": 1,
+        "failed_experiments": 0,
+        "elapsed_seconds": 81.7935139000183,
+        "llm_cost_rmb": "0",
+        "remaining_budget_rmb": "20.00000000"
+      },
+      "summary.json": {
+        "task_name": "executability_probe",
+        "run_type": "development_run",
+        "modality": "tabular",
+        "planner_mode": "llm",
+        "selected_experiment": "exp_001",
+        "selected_model": "one_hot_logistic_regression",
+        "selection_metric": "accuracy",
+        "validation_metric_value": 1.0,
+        "majority_baseline": {
+          "checked": true,
+          "validation_accuracy": 1.0,
+          "majority_class_accuracy": 0.5,
+          "margin_pp": 50.0,
+          "below_baseline": false
+        },
+        "validation_accuracy": 1.0,
+        "validation_macro_f1": 1.0,
+        "validation_balanced_accuracy": 1.0,
+        "validation_roc_auc": 1.0,
+        "validation_log_loss": 0.08944390670188622,
+        "completed_experiments": 1,
+        "stop_reason": "maximum_runtime_reached",
+        "llm_cost_rmb": "0",
+        "remaining_budget_rmb": "20.00000000",
+        "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\runtime_limit\\runs\\executability_probe_20261130_221248_496266",
+        "test_evaluated": false,
+        "warnings": []
+      },
+      "solution_lock.json": {
+        "run_type": "development_run",
+        "selected_experiment": "exp_001",
+        "selected_model": "one_hot_logistic_regression",
+        "selection_metric": "accuracy",
+        "validation_metric_value": 1.0,
+        "validation_accuracy": 1.0,
+        "validation_macro_f1": 1.0,
+        "validation_balanced_accuracy": 1.0,
+        "validation_roc_auc": 1.0,
+        "validation_log_loss": 0.08944390670188622,
+        "decision_rule": {
+          "threshold": null,
+          "applied": false,
+          "objective": "macro_f1",
+          "reason": "validation split has 80 rows, below the 200-row floor for a reliable threshold search",
+          "baseline_value": null,
+          "tuned_value": null,
+          "validation_samples": 80
+        },
+        "selection_test": {
+          "method": "mcnemar_exact",
+          "alpha": 0.05,
+          "n_rows": 80,
+          "selected": "exp_001",
+          "selected_value": 1.0,
+          "significant_over": [],
+          "tied_with": [],
+          "skipped_reason": null,
+          "verdict": "selected_clearly"
+        },
+        "artifact_path": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\runtime_limit\\runs\\executability_probe_20261130_221248_496266\\experiments\\exp_001\\pipeline.joblib",
+        "selected_automatically": true,
+        "test_used_for_selection": false,
+        "selection_rule": "Highest validation accuracy; shorter training time breaks exact ties.",
+        "stop_reason": "maximum_runtime_reached",
+        "total_experiments": 1,
+        "llm_cost_rmb": "0",
+        "warnings": [],
+        "majority_baseline": {
+          "checked": true,
+          "validation_accuracy": 1.0,
+          "majority_class_accuracy": 0.5,
+          "margin_pp": 50.0,
+          "below_baseline": false
+        },
+        "solution_locked": true,
+        "locked_at": "2026-11-30T22:14:10.274328+08:00",
+        "test_evaluation_completed": false
+      },
+      "run_state.json": {
+        "task_name": "executability_probe",
+        "status": "completed",
+        "completed_experiment_ids": [
+          "exp_001"
+        ],
+        "in_progress_experiment_id": null,
+        "next_experiment_number": 2,
+        "accumulated_runtime_seconds": 81.8046796999406,
+        "resume_count": 0,
+        "stop_reason": "maximum_runtime_reached",
+        "schema_version": 1,
+        "updated_at": "2026-11-30T22:14:10.279230+08:00"
+      },
+      "errors": "",
+      "ledger": [],
+      "stray_workers_after": [],
+      "mock_calls": 0,
+      "verdict": {
+        "passed": true,
+        "failed_checks": [],
+        "checks": {
+          "process_exited": {
+            "ok": true,
+            "detail": 93.5
+          },
+          "stop_is_runtime": {
+            "ok": true,
+            "detail": "maximum_runtime_reached"
+          },
+          "model_locked": {
+            "ok": true,
+            "detail": "exp_001"
+          },
+          "planner_not_called": {
+            "ok": true,
+            "detail": 0
+          }
+        }
+      }
+    },
+    "shipped_llm_hang": {
+      "exit_code": 0,
+      "timed_out_by_probe": false,
+      "seconds": 47.7,
+      "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\shipped_llm_hang\\runs\\executability_probe_20261130_221424_523284",
+      "stdout_tail": "c)\n      validation accuracy: 1.000000\n[4/7] Initializing budgeted LLM planner\n[5/7] Starting autonomous experiment loop\n      Planning exp_002; remaining budget: 20.00000000 RMB\n      Planner error 1/1: LLM API request failed: HTTPConnectionPool(host='10.255.255.1', port=9): Max retries exceeded with url: /v1/chat/completions (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x000002754A650DA0>, 'Connection to 10.255.255.1 timed out. (connect timeout=10)'))\n      Autonomous loop stopped: planner error limit reached\n[6/7] Selecting best model by validation accuracy\n[7/7] Saving run summary\n\nRun completed successfully.\nDetected modality: tabular\nSelected model: one_hot_logistic_regression\nValidation accuracy: 1.000000\nRun directory: D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\shipped_llm_hang\\runs\\executability_probe_20261130_221424_523284\n",
+      "stop_reason.json": {
+        "run_type": "development_run",
+        "reason": "maximum_planner_errors_reached",
+        "stop_detail": null,
+        "adapter_families_seen": [
+          "one_hot"
+        ],
+        "completed_experiments": 1,
+        "successful_experiments": 1,
+        "failed_experiments": 0,
+        "elapsed_seconds": 39.60304190008901,
+        "llm_cost_rmb": "0",
+        "remaining_budget_rmb": "20.00000000"
+      },
+      "summary.json": {
+        "task_name": "executability_probe",
+        "run_type": "development_run",
+        "modality": "tabular",
+        "planner_mode": "llm",
+        "selected_experiment": "exp_001",
+        "selected_model": "one_hot_logistic_regression",
+        "selection_metric": "accuracy",
+        "validation_metric_value": 1.0,
+        "majority_baseline": {
+          "checked": true,
+          "validation_accuracy": 1.0,
+          "majority_class_accuracy": 0.5,
+          "margin_pp": 50.0,
+          "below_baseline": false
+        },
+        "validation_accuracy": 1.0,
+        "validation_macro_f1": 1.0,
+        "validation_balanced_accuracy": 1.0,
+        "validation_roc_auc": 1.0,
+        "validation_log_loss": 0.08944390670188622,
+        "completed_experiments": 1,
+        "stop_reason": "maximum_planner_errors_reached",
+        "llm_cost_rmb": "0",
+        "remaining_budget_rmb": "20.00000000",
+        "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\shipped_llm_hang\\runs\\executability_probe_20261130_221424_523284",
+        "test_evaluated": false,
+        "warnings": []
+      },
+      "solution_lock.json": {
+        "run_type": "development_run",
+        "selected_experiment": "exp_001",
+        "selected_model": "one_hot_logistic_regression",
+        "selection_metric": "accuracy",
+        "validation_metric_value": 1.0,
+        "validation_accuracy": 1.0,
+        "validation_macro_f1": 1.0,
+        "validation_balanced_accuracy": 1.0,
+        "validation_roc_auc": 1.0,
+        "validation_log_loss": 0.08944390670188622,
+        "decision_rule": {
+          "threshold": null,
+          "applied": false,
+          "objective": "macro_f1",
+          "reason": "validation split has 80 rows, below the 200-row floor for a reliable threshold search",
+          "baseline_value": null,
+          "tuned_value": null,
+          "validation_samples": 80
+        },
+        "selection_test": {
+          "method": "mcnemar_exact",
+          "alpha": 0.05,
+          "n_rows": 80,
+          "selected": "exp_001",
+          "selected_value": 1.0,
+          "significant_over": [],
+          "tied_with": [],
+          "skipped_reason": null,
+          "verdict": "selected_clearly"
+        },
+        "artifact_path": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_executability_probe\\shipped_llm_hang\\runs\\executability_probe_20261130_221424_523284\\experiments\\exp_001\\pipeline.joblib",
+        "selected_automatically": true,
+        "test_used_for_selection": false,
+        "selection_rule": "Highest validation accuracy; shorter training time breaks exact ties.",
+        "stop_reason": "maximum_planner_errors_reached",
+        "total_experiments": 1,
+        "llm_cost_rmb": "0",
+        "warnings": [],
+        "majority_baseline": {
+          "checked": true,
+          "validation_accuracy": 1.0,
+          "majority_class_accuracy": 0.5,
+          "margin_pp": 50.0,
+          "below_baseline": false
+        },
+        "solution_locked": true,
+        "locked_at": "2026-11-30T22:15:04.129523+08:00",
+        "test_evaluation_completed": false
+      },
+      "run_state.json": {
+        "task_name": "executability_probe",
+        "status": "completed",
+        "completed_experiment_ids": [
+          "exp_001"
+        ],
+        "in_progress_experiment_id": null,
+        "next_experiment_number": 2,
+        "accumulated_runtime_seconds": 39.61343840009067,
+        "resume_count": 0,
+        "stop_reason": "maximum_planner_errors_reached",
+        "schema_version": 1,
+        "updated_at": "2026-11-30T22:15:04.134650+08:00"
+      },
+      "errors": "{\"timestamp\": \"2026-11-30T22:15:04.118903+08:00\", \"stage\": \"planner\", \"error_type\": \"LLMClientError\", \"error_message\": \"LLM API request failed: HTTPConnectionPool(host='10.255.255.1', port=9): Max retries exceeded with url: /v1/chat/completions (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x000002754A650DA0>, 'Connection to 10.255.255.1 timed out. (connect timeout=10)'))\", \"next_experiment_id\": \"exp_002\", \"consecutive_planner_errors\": 1}\n",
+      "ledger": [],
+      "stray_workers_after": [],
+      "verdict": {
+        "passed": true,
+        "failed_checks": [],
+        "checks": {
+          "process_exited_itself": {
+            "ok": true,
+            "detail": 47.7
+          },
+          "stop_is_planner_errors": {
+            "ok": true,
+            "detail": "maximum_planner_errors_reached"
+          },
+          "model_locked": {
+            "ok": true,
+            "detail": "exp_001"
+          },
+          "bounded_under_180s": {
+            "ok": true,
+            "detail": 47.7
+          }
+        }
+      }
+    }
+  }
+}

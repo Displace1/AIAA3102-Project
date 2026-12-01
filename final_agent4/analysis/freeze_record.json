@@ -1,0 +1,350 @@
+{
+  "frozen_at": "2026-11-30T13:39:46+0800",
+  "code_sha256": "879ab8af330f629aba8f1f4b774408f874ece1c751ee30b4dd8562c055a21f13",
+  "file_count": 63,
+  "per_file_sha256": {
+    "main.py": "1f7bd8c9ffdccfd47f2c9d4fb54ea5ac32b8fc1836eeb99401fa9e918646bd48",
+    "superagent\\__init__.py": "943c8f08967b493e8fcad047acf7a7541f3cd7f0dfcf8b7ae854d47ff38872a3",
+    "superagent\\controller.py": "2307310617ea19ab5ae248a0ec9dc5933212aacbb96c17a953adc976861f3533",
+    "superagent\\cross_validation.py": "c107f3d94dbb60b97379e498ac1449bb9d90f9ae83d2dbce4686edbba9b27e83",
+    "superagent\\data_inspector.py": "053e7d3f370ef6fb11183e3060b66a400241b6ea4b230d845d910cc0e0cb38cc",
+    "superagent\\error_classifier.py": "8a52e7e547b023e9098bd2c77395ba7f6630713696a15d25cf16f62fa14263fe",
+    "superagent\\evaluation.py": "8701180f808be6c3e29dc0d10ff62840aff6fba96e628db8dbd7a5e62c31ef3d",
+    "superagent\\executor.py": "c8cb26037cc52f4cb5eab4dfd4b0d681dac328942a7b9871467cd12c37759eaf",
+    "superagent\\experiment_plan.py": "3c1286fcf3de4c14d1729beb1dbbf3cc4df49065eecc464d05164f5387143aee",
+    "superagent\\experiment_registry.py": "cab1c2e253b57f0c783d4850751b7f6b15c722f7dbb48c5b27de8b08f423560c",
+    "superagent\\final_evaluator.py": "563878610fe1e0809991edc0f56ce8f25aefe44ce36058323c1de3b4c3408b55",
+    "superagent\\final_model_runner.py": "c8a091ba7e2683ea74a9e14fe29777d790d6a401e634ad2214b752876dd9cd44",
+    "superagent\\image_artifact.py": "fc3ee4db9bffb8475be6daec0139ed024d5249aa8f180f75d654a057526de00f",
+    "superagent\\image_dataset.py": "9188418db896a2b7643da9acf21141b5d35b2b3db6bf55263f4d1beceb42b66a",
+    "superagent\\image_inspector.py": "f7ce7288cec0746714d590a5a0057df668c2f5cdff39a1b04f713ebfcf973bed",
+    "superagent\\image_runtime.py": "9789371cedf9b7230fc6fa9396b2989d72c9f642da3cfed77c78b0fdac53ff22",
+    "superagent\\image_training.py": "7d799d69f5928ec0c625dc486be7e640cc9482f1f5e4dd626b6515da9a7eb9df",
+    "superagent\\isolated_worker.py": "c69933c9f394a1f5bad6c2477d4a742ebc7a88c56ce08ffb99be0b89a3625a98",
+    "superagent\\label_encoding.py": "d909abe7cdd23bfb3e68303ac37996ceb78f91b14a04098e3f44c021dc155bd5",
+    "superagent\\learning_probe.py": "f96dadf907bd1806dbdbf97d9babc151af06480805de5083496e8fce0069ab39",
+    "superagent\\learning_signal.py": "e976186fa41938fbfb3d0da7e13f98fa2d90aa724ca6107cfc9bf343e7d5a8b7",
+    "superagent\\llm\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "superagent\\llm\\budget_manager.py": "9ea01ef14d35177477daaf0b22b8b8d21feb5162d5b6cc1404bcdd99ecef7aa3",
+    "superagent\\llm\\budgeted_client.py": "8208b16d36bd41863787dcea69bd391afbb198b9748aea4b8beae969a79f568d",
+    "superagent\\llm\\client.py": "36a8a0fab481768fad7e5da83e870503b875d10f2f74557c9e745c0568a5923f",
+    "superagent\\llm\\experiment_planner.py": "a3493e1593282d481f27cd72537ef8f2a5c4aad7e0c47d4ec11b82659a1b622d",
+    "superagent\\llm\\factory.py": "62adaebdc395d16359b42b4d154ada53eb2e51e32dc7d86da5735a8ed032eb6a",
+    "superagent\\llm\\planner_lessons.py": "af1f7931f36fcb3e940936d5f9b21e77333ef54d2e21836c34bd662e85029a14",
+    "superagent\\logger.py": "dcc6234ca6edc7f4e0c947e5db16fb4733c97bb9944b1fcccb50b643527a8c5c",
+    "superagent\\metrics.py": "a90b0b7c1764ffd518514b572e6630457ad8c842d30ee3b07fe5bc4e61b0de2f",
+    "superagent\\model_selector.py": "7b79cb4b8cf103cae85de5cd5c7fb21a8aa30612ee7286b2cb84170a8404d765",
+    "superagent\\plan_validator.py": "16fc9c59b22bb5dc5cacdab39ad1a8545853928c42ba367cc583bf66d62adcf8",
+    "superagent\\predictor.py": "f8bb106aab80d2fe23b395e45b68e6bbcc08c7aea8a87361b2f4f4d29d0a9a25",
+    "superagent\\recovery.py": "838314ae775d964ba7f4f5718f7b29b7191575f59e4cbbd026d9cb71bc10f026",
+    "superagent\\refit.py": "1bd69f26bfbf9621268c4de24df9874b80fbbe0c5d400eb2ca48e89b7c6a6f8c",
+    "superagent\\resource_monitor.py": "90ddab685df636aa1876bf35272491f25e740c8bd04ac27919a59d33ae8d4be7",
+    "superagent\\result_analyzer.py": "5ce2bf7a67f8d2a99177e0f355188a9ae975fb19d87c0d45f332e1f7d8dd5957",
+    "superagent\\runtime_environment.py": "2a354ab7dd58dcb564d4be0314d0ea3f2edf2c01830217bfbc5404466fb5c7c6",
+    "superagent\\selection_labels.py": "03713b068f8c915babae925ad8e20057cbea3a78f55254b24a49d328fe22bfa0",
+    "superagent\\selection_test.py": "37b7967902f224aabed6ad437d7af7a45d11eba51596ba081f1185955090bc71",
+    "superagent\\stop_policy.py": "991b17de27a909ae92be7a7034c02a4f2c9b8ab6f4a0895dbd27300effa102f2",
+    "superagent\\tabular_data.py": "f376796f5740d936d62548dd970bdd709f66f99a51e1227e0a39fa2e7a501bbc",
+    "superagent\\target_encoding.py": "37addc42b0dfc3eb8803e3aef1daa00c118840e45f01ed5cd472c83f75e3d74a",
+    "superagent\\task_config.py": "3d5b85cae74224f782ee53444cb91db7b7cfbe905830b07ea2a1de3bae042b6e",
+    "superagent\\threshold.py": "c91023e1870c3aeff4afed8c56bd21a7cb32d38021c51aadb22739a0a0f097cb",
+    "superagent\\throughput_cache.py": "57fbde7799af9cef4e43440c5c61617311deb4a2d283080a9a48e0979279dc48",
+    "superagent\\uncertainty.py": "2a80d18e81423bdf4b12ed568b3e246b227b121bb7e03726cc38b0260e625efc",
+    "adapters\\__init__.py": "fe078e99ad512dd5b2bd373ecb3a0e24c481018298cf874c54970c3b367f03e6",
+    "adapters\\base.py": "45e049f1256810a7c46e67779cab892b48bcc8ea7d9625b6b9c5a9904bcf8c72",
+    "adapters\\cv_support.py": "23539cd888c07af50ae13ce8cfea89268182789d10249c0289fe7cd5d5ac8d46",
+    "adapters\\embedding_cache.py": "14996299d06fa2deda99614756c3c8a586bbc5425e059763419c37fbeb467a36",
+    "adapters\\image_base.py": "25c6e74c973bd733c91df8f81dccedbf2215c00e80875e13a1dec790d05fa0d6",
+    "adapters\\image_mobilenet_v3.py": "df4a033cd130fde876ab8fe7cd372526d7b44178bfe669d9eaf3c2748aaae82c",
+    "adapters\\image_resnet18.py": "61adc82dfadf20be40433e1770c9936efc2450be24569c7e4d9fe4f262472cd6",
+    "adapters\\image_small_cnn.py": "8c64970a28c60369fe5c6205b301e1a4918e1e165e924d65118a86c0dfcaad7c",
+    "adapters\\tabular_baseline.py": "678fee0be41ee39a77dd6146750fc36376dc8f1d56a68465ea5e11220371c4b5",
+    "adapters\\tabular_extra_trees.py": "5abaf882b8371f62ca61b54204fdcea8c74eb74a2b562557921e36074b2ddf5b",
+    "adapters\\tabular_hgb.py": "9cf763c3eb4a91bd19d5714e591b73681acf438e14963205826edcf5c12ed288",
+    "adapters\\tabular_random_forest.py": "9f09c03c108ffee92d95180dddde4264f30cf8a2921daa0eca5e44cd3c4becac",
+    "adapters\\text_embedding_logistic.py": "6ef6b3cf585dd3905b42850c1046ff837d2cfc26a34ead6ea3297354edaf1a7d",
+    "adapters\\text_pair_baseline.py": "8c9b66eca5036decf0fe4d9ad94f9154b6a61626efd0ea7509b9892a3c5b9f51",
+    "adapters\\text_pair_char_svm.py": "42376de3c95ef24ab081208c1573a37347fe5809cc1178f44a288c90fb9e369d",
+    "adapters\\text_pair_char_tfidf.py": "453cae66e492e10cc3f754ec76d04ac1c5239869c232c05ba35c38117c5f6eb2"
+  },
+  "environment": {
+    "python": "3.12.5",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "numpy": "2.1.2",
+    "sklearn": "1.5.2",
+    "scipy": "1.14.1",
+    "torch": "2.5.1+cpu",
+    "sentence_transformers": "4.1.0"
+  },
+  "planner_mode": "deterministic",
+  "planner_mode_note": "Deterministic: measures what the fixed baseline list achieves. An LLM planner may explore differently; these numbers do not describe that.",
+  "tasks": {
+    "task1": {
+      "config": {
+        "run_type": "official_report_run",
+        "task": {
+          "name": "frozen_task1",
+          "metric": "accuracy"
+        },
+        "data": {
+          "format": "npy_split",
+          "train_features": "d:\\nya\\AIAA3102\\Final Project\\Released_Task1-In_Vehicle_Coupon_Recommendation\\in_vehicle_coupon_recommendation\\C_train.npy",
+          "train_labels": "d:\\nya\\AIAA3102\\Final Project\\Released_Task1-In_Vehicle_Coupon_Recommendation\\in_vehicle_coupon_recommendation\\y_train.npy",
+          "validation_features": "d:\\nya\\AIAA3102\\Final Project\\Released_Task1-In_Vehicle_Coupon_Recommendation\\in_vehicle_coupon_recommendation\\C_val.npy",
+          "validation_labels": "d:\\nya\\AIAA3102\\Final Project\\Released_Task1-In_Vehicle_Coupon_Recommendation\\in_vehicle_coupon_recommendation\\y_val.npy",
+          "test_features": "d:\\nya\\AIAA3102\\Final Project\\Released_Task1-In_Vehicle_Coupon_Recommendation\\in_vehicle_coupon_recommendation\\C_test.npy",
+          "test_labels": "d:\\nya\\AIAA3102\\Final Project\\Released_Task1-In_Vehicle_Coupon_Recommendation\\in_vehicle_coupon_recommendation\\y_test.npy"
+        },
+        "execution": {
+          "random_seed": 42,
+          "evaluate_test": false,
+          "planner_mode": "deterministic",
+          "initial_deterministic_experiments": 2,
+          "max_experiments": 2,
+          "max_runtime_minutes": 120,
+          "no_improvement_patience": 3,
+          "minimum_improvement": 0.001,
+          "maximum_planner_errors": 2,
+          "maximum_same_experiment_errors": 2,
+          "experiment_timeout_seconds": 3600,
+          "maximum_memory_mb": 8192,
+          "maximum_cpu_threads": 8,
+          "resource_poll_interval_seconds": 0.2
+        }
+      },
+      "agent_exit_code": 0,
+      "agent_seconds": 32.3,
+      "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_frozen\\task1\\runs\\frozen_task1_20261130_133951_286563",
+      "test_exit_code": 0,
+      "test_seconds": 6.3,
+      "experiments": [
+        {
+          "experiment": "exp_001",
+          "adapter": "tabular_one_hot_logistic",
+          "hyperparameters": {
+            "max_iter": 2000,
+            "C": 1.0,
+            "numeric_preprocessing": "standard",
+            "categorical_preprocessing": "onehot",
+            "ordinal_preprocessing": "ordinal",
+            "class_weight": null
+          },
+          "validation_accuracy": 0.6640394088669951,
+          "feature_count": 106
+        },
+        {
+          "experiment": "exp_002",
+          "adapter": "tabular_extra_trees",
+          "hyperparameters": {
+            "n_estimators": 400,
+            "max_features": "sqrt",
+            "min_samples_leaf": 2,
+            "class_weight": null,
+            "numeric_preprocessing": "none",
+            "categorical_preprocessing": "onehot",
+            "ordinal_preprocessing": "ordinal"
+          },
+          "validation_accuracy": 0.7482758620689656,
+          "feature_count": 106
+        }
+      ],
+      "lock": {
+        "selected_experiment": "exp_002",
+        "selected_model": "one_hot_extra_trees",
+        "validation_accuracy": 0.7482758620689656,
+        "selection_metric": "accuracy",
+        "test_used_for_selection": false,
+        "decision_threshold": 0.54,
+        "majority_baseline": {
+          "checked": true,
+          "validation_accuracy": 0.7482758620689656,
+          "majority_class_accuracy": 0.5684729064039409,
+          "margin_pp": 17.98029556650247,
+          "below_baseline": false
+        },
+        "warnings": [
+          "class_recall_imbalance"
+        ]
+      },
+      "stop": {
+        "reason": "deterministic_mode_completed",
+        "completed_experiments": 2,
+        "llm_cost_rmb": "0.00000000"
+      },
+      "test": {
+        "accuracy": 0.7564052029956642,
+        "samples": 2537,
+        "ci": {
+          "method": "wilson_score",
+          "confidence": 0.95,
+          "samples": 2537,
+          "correct": 1919,
+          "accuracy": 0.7564052029956642,
+          "ci_low": 0.7393224998972094,
+          "ci_high": 0.7727125959894288,
+          "half_width_pp": 1.6695048046109662
+        },
+        "pr_ap": 0.8598003872866127,
+        "roc_auc": 0.835889714311047,
+        "f1_macro": 0.7525417148052046
+      },
+      "completed": true
+    },
+    "task2": {
+      "config": {
+        "run_type": "official_report_run",
+        "task": {
+          "name": "frozen_task2",
+          "metric": "accuracy"
+        },
+        "data": {
+          "format": "csv_split",
+          "train": "d:\\nya\\AIAA3102\\Final Project\\Released_Task2-Headlines_CTR\\Released_Task2-Headlines_CTR\\train.csv",
+          "validation": "d:\\nya\\AIAA3102\\Final Project\\Released_Task2-Headlines_CTR\\Released_Task2-Headlines_CTR\\val.csv",
+          "test": "d:\\nya\\AIAA3102\\Final Project\\Released_Task2-Headlines_CTR\\Released_Task2-Headlines_CTR\\test.csv",
+          "target_column": "label_pairwise",
+          "columns": {
+            "text": [
+              "headline_A",
+              "headline_B"
+            ]
+          }
+        },
+        "execution": {
+          "random_seed": 42,
+          "evaluate_test": false,
+          "planner_mode": "deterministic",
+          "initial_deterministic_experiments": 5,
+          "max_experiments": 5,
+          "max_runtime_minutes": 120,
+          "no_improvement_patience": 3,
+          "minimum_improvement": 0.001,
+          "maximum_planner_errors": 2,
+          "maximum_same_experiment_errors": 2,
+          "experiment_timeout_seconds": 3600,
+          "maximum_memory_mb": 8192,
+          "maximum_cpu_threads": 8,
+          "resource_poll_interval_seconds": 0.2
+        }
+      },
+      "agent_exit_code": 0,
+      "agent_seconds": 1861.9,
+      "run_directory": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_frozen\\task2\\runs\\frozen_task2_20261130_134029_772632",
+      "test_exit_code": 0,
+      "test_seconds": 390.0,
+      "experiments": [
+        {
+          "experiment": "exp_001",
+          "adapter": "text_pair_word_tfidf_logistic",
+          "hyperparameters": {
+            "ngram_min": 1,
+            "ngram_max": 2,
+            "min_df": 2,
+            "max_df": 0.98,
+            "max_features": 50000,
+            "sublinear_tf": true,
+            "C": 1.0,
+            "max_iter": 2000
+          },
+          "validation_accuracy": 0.6829787234042554,
+          "feature_count": null
+        },
+        {
+          "experiment": "exp_002",
+          "adapter": "text_pair_char_tfidf_logistic",
+          "hyperparameters": {
+            "ngram_min": 3,
+            "ngram_max": 5,
+            "min_df": 2,
+            "max_features": 80000,
+            "sublinear_tf": true,
+            "C": 1.0,
+            "max_iter": 2000
+          },
+          "validation_accuracy": 0.6925531914893617,
+          "feature_count": null
+        },
+        {
+          "experiment": "exp_003",
+          "adapter": "text_pair_embedding_logistic",
+          "hyperparameters": {
+            "C": 10.0,
+            "max_iter": 5000,
+            "concat_tfidf": true,
+            "tfidf_max_features": 200000,
+            "embedding_cache_dir": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_frozen\\task2\\runs\\frozen_task2_20261130_134029_772632\\embedding_cache"
+          },
+          "validation_accuracy": 0.7361702127659574,
+          "feature_count": 39399
+        },
+        {
+          "experiment": "exp_004",
+          "adapter": "text_pair_embedding_logistic",
+          "hyperparameters": {
+            "C": 0.25,
+            "max_iter": 5000,
+            "concat_char_tfidf": true,
+            "char_tfidf_max_features": 20000,
+            "embedding_cache_dir": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_frozen\\task2\\runs\\frozen_task2_20261130_134029_772632\\embedding_cache"
+          },
+          "validation_accuracy": 0.7382978723404255,
+          "feature_count": 22304
+        },
+        {
+          "experiment": "exp_005",
+          "adapter": "text_pair_embedding_logistic",
+          "hyperparameters": {
+            "C": 0.5,
+            "max_iter": 5000,
+            "embedding_model": "BAAI/bge-large-en-v1.5",
+            "pair_form": "diff",
+            "concat_char_tfidf": true,
+            "char_tfidf_max_features": 20000,
+            "embedding_cache_dir": "D:\\nya\\AIAA3102\\Final Project\\final_agent\\runs_frozen\\task2\\runs\\frozen_task2_20261130_134029_772632\\embedding_cache"
+          },
+          "validation_accuracy": 0.7659574468085106,
+          "feature_count": 21024
+        }
+      ],
+      "lock": {
+        "selected_experiment": "exp_005",
+        "selected_model": "text_pretrained_embedding_logistic",
+        "validation_accuracy": 0.7659574468085106,
+        "selection_metric": "accuracy",
+        "test_used_for_selection": false,
+        "decision_threshold": 0.54,
+        "majority_baseline": {
+          "checked": true,
+          "validation_accuracy": 0.7659574468085106,
+          "majority_class_accuracy": 0.5117021276595745,
+          "margin_pp": 25.425531914893618,
+          "below_baseline": false
+        },
+        "warnings": []
+      },
+      "stop": {
+        "reason": "deterministic_mode_completed",
+        "completed_experiments": 5,
+        "llm_cost_rmb": "0.00000000"
+      },
+      "test": {
+        "accuracy": 0.7438118811881188,
+        "samples": 3232,
+        "ci": {
+          "method": "wilson_score",
+          "confidence": 0.95,
+          "samples": 3232,
+          "correct": 2404,
+          "accuracy": 0.7438118811881188,
+          "ci_low": 0.7284790404278263,
+          "ci_high": 0.7585658349333959,
+          "half_width_pp": 1.5043397252784807
+        },
+        "pr_ap": 0.8196591620843454,
+        "roc_auc": 0.8256822716431093,
+        "f1_macro": 0.7427048480513188
+      },
+      "completed": true
+    }
+  }
+}
